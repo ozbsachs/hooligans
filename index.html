@@ -94,6 +94,8 @@ section{padding:72px 0}
 .stage{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 .stage b{color:var(--paper);font-weight:700}
 .card .row .btn{padding:13px 20px;font-size:12px}
+.teaser{align-self:start}
+.teaser .body{gap:6px}
 .soon{font:700 12px/1 Mont,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:13px 0}
 
 /* how */
@@ -167,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <img class="logo" src="img/hooligans-studios-stacked-white.svg" alt="Hooligans Studios" width="560" height="189">
       <h1>Slots with <em>a mean streak.</em></h1>
-      <p>We build slots for the Engine network. Every one of them plays right here, free, with 100,000 in demo money.</p>
+      <p>We build slots for the Engine network. Every finished game plays right here, free, with 100,000 in demo money.</p>
       <a class="btn" href="#live"><span class="tri"></span>Play the games</a>
       <div class="facts" id="facts"></div>
     </div>
@@ -187,7 +189,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head reveal">
         <div><div class="kicker">Next drops</div><h2>In the workshop</h2></div>
-        <p>Where every game sits on the line from first sketch to live. Playable previews are early builds and still changing.</p>
+        <p>What's coming next. A game gets its demo here once it's finished.</p>
       </div>
       <div class="grid" id="dropList"></div>
     </div>
@@ -246,6 +248,7 @@ const CONTACT_EMAIL = '';
 // date: release date text shown on the card, e.g. 'Dec 18' or 'Jan 2027'. '' shows "Date TBA".
 // demo: folder under play/ with the 100k demo build, or '' for no demo yet.
 // oos: true only for an Only On Stake exclusive; the badge then reads "Only on Stake" instead of "Live on Engine".
+// teaser: true shows only the art and the name (no details, no demo) until the game is finished.
 const GAMES = [
   { slug:'fries', name:'FRIES', stage:5, date:'', glow:'#f2b632', demo:'fries', oos:false,
     spec:'5x4, 14 lines', rtp:'96.40%', max:'33,333x', modes:'8',
@@ -253,18 +256,15 @@ const GAMES = [
   { slug:'times-up', name:"Time's Up", stage:4, date:'', glow:'#3fb7a6', demo:'times-up',
     spec:'5x4 lines, stopwatch wilds', rtp:'96.01%', max:'33,333x',
     blurb:'Petrik the White Rabbit throws stopwatch wilds. In the bonus every watch keeps its multiplier until its time runs out.' },
-  { slug:'the-1-percent', name:'The 1 Percent', stage:3, date:'', glow:'#d9a441', demo:'the-1-percent',
+  { slug:'the-1-percent', name:'The 1 Percent', stage:3, date:'', glow:'#d9a441', demo:'', teaser:true,
     spec:'5x4, 25 lines', rtp:'97.50%', max:'33,333x',
     blurb:'He never opens his eyes and still keeps winning. Three bonuses, a Ticker in the base game, and a Bank Bailout buy.' },
-  { slug:'afterhours', name:'AFTERHOURS', stage:3, date:'', glow:'#ff3fa4', demo:'afterhours',
+  { slug:'afterhours', name:'AFTERHOURS', stage:3, date:'', glow:'#ff3fa4', demo:'', teaser:true,
     spec:'6x4 ways, tumbles', rtp:'97.80%', max:'69,420x',
     blurb:'Miami, 4am, the club is still full. Every fourth tumble hits The Drop and the multiplier lands on the whole board.' },
-  { slug:'hubris', name:'HUBRIS', stage:2, date:'', glow:'#e0672b', demo:'',
+  { slug:'hubris', name:'HUBRIS', stage:2, date:'', glow:'#e0672b', demo:'', teaser:true,
     spec:'6x6 clusters, tumbles', rtp:'96.4%', max:'15,000x',
     blurb:'Icarus flies when the tumbles stop. Suns multiply every cluster they touch, then burn out.' },
-  { slug:'mango-surf', name:'Mango Surf', stage:2, date:'', glow:'#ff9a1f', demo:'',
-    spec:'Rebuild in progress', rtp:'', max:'',
-    blurb:'Our first slot, rebuilt from the ground up. Sticker art, bigger waves.' },
 ];
 const STAGES = ['Concept','Math','Art','Polish','Engine review','Live'];
 // ---------------------------------------------------------------------------
@@ -300,6 +300,11 @@ $('#liveList').innerHTML = live.map(g => `
   </article>`).join('');
 
 $('#dropList').innerHTML = next.map(g => {
+  if (g.teaser) return `
+  <article class="card reveal teaser" style="--glow:${g.glow}">
+    <div class="art"><img src="img/${g.slug}.webp" alt="${esc(g.name)}" loading="lazy" width="1600" height="900"></div>
+    <div class="body"><h3>${esc(g.name)}</h3><span class="soon">Coming soon</span></div>
+  </article>`;
   const when = g.date ? `<span class="when" style="color:${g.glow}">${esc(g.date)}</span>` : `<span class="when tba">Date TBA</span>`;
   const bits = [g.spec, g.rtp && g.rtp + ' RTP', g.max && g.max + ' max'].filter(Boolean).join(' &middot; ');
   return `
@@ -314,8 +319,8 @@ $('#dropList').innerHTML = next.map(g => {
         <div class="track" style="margin-top:8px">${STAGES.map((_, i) => `<i class="${i <= g.stage ? 'on' : ''}"></i>`).join('')}</div>
       </div>
       <div class="row">${g.demo
-        ? `<button class="btn ghost" data-play="${g.demo}" data-name="${esc(g.name)}" data-preview="1"><span class="tri"></span>Play preview</button>`
-        : `<span class="soon">Preview soon</span>`}</div>
+        ? `<button class="btn ghost" data-play="${g.demo}" data-name="${esc(g.name)}" data-preview=""><span class="tri"></span>Play demo</button>`
+        : `<span class="soon">Demo soon</span>`}</div>
     </div>
   </article>`; }).join('');
 
@@ -346,7 +351,7 @@ $('#playerClose').onclick = () => closeDemo(false);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeDemo(false); });
 addEventListener('popstate', () => closeDemo(true));
 if (location.hash.startsWith('#play-')) { const g = GAMES.find(x => x.demo && '#play-' + x.demo === location.hash);
-  history.replaceState(null, '', location.pathname); if (g) openDemo(g.demo, g.name, g.stage < 5); }
+  history.replaceState(null, '', location.pathname); if (g) openDemo(g.demo, g.name, false); }
 
 // header line + reveal on scroll
 const topBar = $('#top'); addEventListener('scroll', () => topBar.classList.toggle('scrolled', scrollY > 8), { passive: true });
