@@ -167,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <img class="logo" src="img/hooligans-studios-stacked-white.svg" alt="Hooligans Studios" width="560" height="189">
       <h1>Slots with <em>a mean streak.</em></h1>
-      <p>We build games for engine.io and Stake. Every one of them plays right here, free, with 100,000 in demo money.</p>
+      <p>We build slots for the Engine network. Every one of them plays right here, free, with 100,000 in demo money.</p>
       <a class="btn" href="#live"><span class="tri"></span>Play the games</a>
       <div class="facts" id="facts"></div>
     </div>
@@ -176,8 +176,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="live">
     <div class="wrap">
       <div class="head reveal">
-        <div><div class="kicker">Live now</div><h2>On Stake today</h2></div>
-        <p>Real money on Stake. Demo money here. Same game, same math.</p>
+        <div><div class="kicker">Live now</div><h2>On Engine today</h2></div>
+        <p>Real money at casinos on the Engine network. Demo money here. Same game, same math.</p>
       </div>
       <div id="liveList"></div>
     </div>
@@ -245,8 +245,9 @@ const CONTACT_EMAIL = '';
 // stage: 0 Concept, 1 Math, 2 Art, 3 Polish, 4 Engine review, 5 Live
 // date: release date text shown on the card, e.g. 'Dec 18' or 'Jan 2027'. '' shows "Date TBA".
 // demo: folder under play/ with the 100k demo build, or '' for no demo yet.
+// oos: true only for an Only On Stake exclusive; the badge then reads "Only on Stake" instead of "Live on Engine".
 const GAMES = [
-  { slug:'fries', name:'FRIES', stage:5, date:'', glow:'#f2b632', demo:'fries',
+  { slug:'fries', name:'FRIES', stage:5, date:'', glow:'#f2b632', demo:'fries', oos:false,
     spec:'5x4, 14 lines', rtp:'96.40%', max:'33,333x', modes:'8',
     blurb:'Hank runs the greasiest diner in town and throws multiplier baskets at the reels. Three Rushes, sticky baskets, and Bag Or Nothing for the brave.' },
   { slug:'times-up', name:"Time's Up", stage:4, date:'', glow:'#3fb7a6', demo:'times-up',
@@ -263,7 +264,7 @@ const GAMES = [
     blurb:'Icarus flies when the tumbles stop. Suns multiply every cluster they touch, then burn out.' },
   { slug:'mango-surf', name:'Mango Surf', stage:2, date:'', glow:'#ff9a1f', demo:'',
     spec:'Rebuild in progress', rtp:'', max:'',
-    blurb:'Our first slot, rebuilt from the ground up on the new engine. Sticker art, bigger waves.' },
+    blurb:'Our first slot, rebuilt from the ground up. Sticker art, bigger waves.' },
 ];
 const STAGES = ['Concept','Math','Art','Polish','Engine review','Live'];
 // ---------------------------------------------------------------------------
@@ -282,7 +283,7 @@ $('#liveList').innerHTML = live.map(g => `
   <article class="live reveal" style="--glow:${g.glow}55">
     <div class="art" data-play="${g.demo}" data-name="${esc(g.name)}">
       <img src="img/${g.slug}.webp" alt="${esc(g.name)}" width="1600" height="900">
-      <span class="badge"><span class="dot"></span>Live on Stake</span>
+      <span class="badge"><span class="dot"></span>${g.oos ? 'Only on Stake' : 'Live on Engine'}</span>
     </div>
     <div class="body">
       <h3>${esc(g.name)}</h3>
