@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Time's Up</title>
+<meta name="description" content="Time's Up by Hooligans Studios. The White Rabbit throws his stopwatches at the reels. Fun Mode, play money only.">
+<meta name="theme-color" content="#121B24">
+<link rel="icon" href="assets/sym/watch.webp?v=7fd91458" type="image/webp">
+<style>
+/* Loading screen, the Hooligans Studios house ident (the same one the studio's other games open with). A spray can rattles,
+   then sweeps the HOOLIGANS row left to right and the STUDIOS row back, and the logo appears under its spray; then "presents",
+   the game's sign and a paint bar that follows the real loading. It is the first thing in the page and styled from here, so it
+   paints before game.css and game.js arrive. Only transform and opacity move (masks are static). --W is the logo's width;
+   everything is sized from it. Timeline after .go (s), ~1.5 s in all: can in 0-.25, rattle .03-.3, HOOLIGANS sweep .3-.78,
+   drop .78-.88, STUDIOS sweep .88-1.24, can out 1.24-1.45, presents 1.1-1.4, sign 1.18-1.53. The script below keeps the same
+   numbers (REVEAL, MIN, the dots). */
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/Montserrat-700-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/Montserrat-800-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:TUL;src:url("assets/fonts/TimesUpDisplay.woff2") format("woff2");font-display:block}
+@font-face{font-family:TUD;font-weight:100 900;src:url("assets/fonts/TimesUpDisplay.woff2") format("woff2");font-display:swap}
+#hld{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  --W:min(680px, 76vw, calc((100vh - 120px) * 1.3));--H:calc(var(--W) * .3542);--E:cubic-bezier(.42,0,.58,1);
+  /* the can's path, clamped so the whole can stays on screen on narrow phones (wide screens get the full sweep): --S is the
+     room beside the logo, the can reaches .1833W past the spray point, 8px spare. --cx1 = where the HOOLIGANS sweep ends,
+     --cx2 = where the STUDIOS sweep ends, --cxi = how far left the can comes in from (all from the logo's left edge) */
+  --S:calc((100vw - var(--W)) / 2);--cx1:min(calc(var(--W) * 1.075), calc(var(--W) * .8167 + var(--S) - 8px));
+  --cx2:max(calc(var(--W) * -.075), calc(var(--W) * .1833 + 8px - var(--S)));--cxi:max(calc(var(--W) * -.12), calc(var(--W) * .19 + 8px - var(--S)));
+  background:radial-gradient(ellipse 70% 55% at 50% 42%, rgba(111,135,148,.22), rgba(111,135,148,0) 70%),
+    linear-gradient(180deg, #1E2A33 0%, #121B24 55%, #0D1218 100%);
+  color:#fffaf0;opacity:1;transition:opacity .5s ease;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:default;
+  font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;contain:strict}
+#hld.out{opacity:0;pointer-events:none}
+#hld.out .hld-in{transform:scale(1.03);transition:transform .5s ease}
+#hld *{box-sizing:border-box}
+#hld img{display:block;max-width:none;-webkit-user-drag:none}
+#hld .hld-in{display:flex;flex-direction:column;align-items:center;width:var(--W)}
+#hld .hld-art{position:relative;width:var(--W);display:flex;flex-direction:column;align-items:center}
+#hld .hld-logo{position:relative;width:var(--W);height:var(--H)}
+#hld .hld-ghost{position:absolute;left:0;top:0;width:var(--W);height:var(--H);opacity:.07}
+#hld .hld-strip{position:absolute;left:0;right:0;overflow:hidden}
+#hld .hld-strip.t{top:0;height:72.7%}
+#hld .hld-strip.b{top:72.7%;bottom:0}
+#hld .hld-win{position:absolute;top:0;bottom:0;width:115%;will-change:transform}
+#hld .hld-cnt{position:absolute;inset:0;will-change:transform}
+#hld .hld-cnt img{position:absolute;width:var(--W);height:var(--H)}
+/* the window slides on, its content slides back the same amount, so the logo stays put and only the window's sprayed edge
+   moves. The edge is a soft fade with a few blotches ahead of it (mask layers add up) */
+#hld .t .hld-win{left:0;transform:translateX(-100%);
+  -webkit-mask:linear-gradient(90deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 89% 22%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 92% 64%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 86.5% 88%,#0c0603 0 1.8%,transparent 4.8%),radial-gradient(circle at 94% 42%,#0c0603 0 .7%,transparent 2.4%);
+  mask:linear-gradient(90deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 89% 22%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 92% 64%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 86.5% 88%,#0c0603 0 1.8%,transparent 4.8%),radial-gradient(circle at 94% 42%,#0c0603 0 .7%,transparent 2.4%)}
+#hld .t .hld-cnt{transform:translateX(100%)}
+#hld .t img{left:0;top:0}
+#hld .b .hld-win{right:0;transform:translateX(100%);
+  -webkit-mask:linear-gradient(270deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 11% 30%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 8% 75%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 13% 55%,#0c0603 0 .9%,transparent 3%);
+  mask:linear-gradient(270deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 11% 30%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 8% 75%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 13% 55%,#0c0603 0 .9%,transparent 3%)}
+#hld .b .hld-cnt{transform:translateX(-100%)}
+#hld .b img{left:calc(var(--W) * .15);top:calc(var(--H) * -.727)}
+#hld.go .t .hld-win{animation:hldWinT .48s var(--E) .3s both}
+#hld.go .t .hld-cnt{animation:hldCntT .48s var(--E) .3s both}
+#hld.go .b .hld-win{animation:hldWinB .36s var(--E) .88s both}
+#hld.go .b .hld-cnt{animation:hldCntB .36s var(--E) .88s both}
+@keyframes hldWinT{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes hldCntT{from{transform:translateX(100%)}to{transform:none}}
+@keyframes hldWinB{from{transform:translateX(100%)}to{transform:none}}
+@keyframes hldCntB{from{transform:translateX(-100%)}to{transform:none}}
+
+/* the can: c1..c3 are logo-sized boxes whose top-left corner is the spray point (the middle of the sprayed edge);
+   c1 sweeps the HOOLIGANS row, c2 drops to STUDIOS, c3 sweeps back; c4 (a point) brings the can in and out, c5 turns it */
+#hld .hld-c1,#hld .hld-c2,#hld .hld-c3{position:absolute;left:0;width:100%;height:100%;pointer-events:none}
+#hld .hld-c1{top:41.5%;transform:translateX(-7.5%)}
+#hld .hld-c2,#hld .hld-c3{top:0}
+#hld .hld-c4{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+#hld .hld-can{position:absolute;overflow:visible;width:calc(var(--W) * .2);height:calc(var(--W) * .2833);
+  left:calc(var(--W) * -.01667);top:calc(var(--W) * -.2167);transform-origin:58% 54%}
+#hld .hld-cone{opacity:0}
+#hld .hld-mist{position:absolute;left:calc(var(--W) * -.08);top:calc(var(--W) * -.08);width:calc(var(--W) * .16);height:calc(var(--W) * .16);opacity:0;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75) 0,rgba(255,240,215,.42) 30%,rgba(255,255,255,.12) 55%,rgba(255,255,255,0) 70%)}
+#hld.go .hld-c1{animation:hldC1 .48s var(--E) .3s both}
+#hld.go .hld-c2{animation:hldC2 .1s ease-in-out .78s both}
+#hld.go .hld-c3{animation:hldC3 .36s var(--E) .88s both}
+#hld.go .hld-c4{animation:hldC4 1.45s linear both,hldFlip .14s ease-in-out .76s both}
+#hld.go .hld-can{animation:hldRattle .09s linear .03s 3 both}
+#hld.go .hld-cone,#hld.go .hld-mist{animation:hldSpray 1.45s linear both}
+#hld.go .hld-mist::before{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:hldPuff .12s ease-in-out infinite alternate}
+@keyframes hldC1{from{transform:translateX(-7.5%)}to{transform:translateX(var(--cx1))}}
+@keyframes hldC2{from{transform:none}to{transform:translateY(45.4%)}}
+@keyframes hldC3{from{transform:none}to{transform:translateX(calc(var(--cx2) - var(--cx1)))}}
+@keyframes hldC4{
+  0%{opacity:0;transform:translate(var(--cxi),calc(var(--W) * .2)) rotate(-25deg)}
+  17.2%{opacity:1;transform:none}
+  85.5%{opacity:1;transform:none;animation-timing-function:ease-in}
+  100%{opacity:0;transform:translate(calc(var(--W) * -.1),calc(var(--W) * -.28)) rotate(-30deg)}}
+@keyframes hldRattle{0%,100%{transform:none}25%{transform:rotate(-14deg) translateY(-4%)}75%{transform:rotate(14deg) translateY(4%)}}
+@keyframes hldFlip{from{scale:1 1}to{scale:-1 1}}
+@keyframes hldSpray{0%,20.7%{opacity:0}22.4%,52.8%{opacity:1}54.5%,59.7%{opacity:0}61.7%,83.8%{opacity:1}85.5%,100%{opacity:0}}
+@keyframes hldPuff{from{transform:scale(.88)}to{transform:scale(1.1)}}
+
+/* paint speckles and drips (the script below places them along the sweep) */
+#hld .hld-dots{display:none}   /* Oz 2026-11-19: no speckles or drips around the logo, a cleaner screen */
+#hld .hld-dots i{position:absolute;border-radius:50%;background:var(--c,#fffaf0);transform:scale(0);opacity:0}
+#hld .hld-dots i.dr{border-radius:2px;width:3px;transform-origin:50% 0;background:#fffaf0}
+#hld .hld-dots i.dr::after{content:"";position:absolute;left:-1.5px;bottom:-3px;width:6px;height:6px;border-radius:50%;background:#fffaf0}
+#hld.go .hld-dots i{animation:hldDot .18s ease-out var(--d) both}
+#hld.go .hld-dots i.dr{animation:hldDrip .7s cubic-bezier(.55,0,.8,.6) var(--d) both}
+@keyframes hldDot{from{transform:scale(0);opacity:0}60%{transform:scale(1.35);opacity:1}to{transform:none;opacity:var(--o,1)}}
+@keyframes hldDrip{from{transform:scaleY(0);opacity:1}to{transform:none;opacity:.95}}
+
+
+/* presents + the game's sign (the studio's sign plank, the Bag symbol, the game's own lettering) */
+#hld .hld-title{display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--W) * .045)}
+#hld .hld-pres{margin:0 0 calc(var(--W) * .012);font:800 max(10px, calc(var(--W) * .028))/1 Montserrat,system-ui,sans-serif;letter-spacing:.5em;text-indent:.5em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);opacity:0}
+#hld .hld-sign{--sh:calc(var(--W) * .5 * 837 / 1024);position:relative;width:calc(var(--W) * .5);height:var(--sh);opacity:0;
+  background:linear-gradient(#6F8794,#3D5560 55%,#2c404a);border:calc(var(--sh) * .035) solid #0D1218;border-radius:calc(var(--sh) * .16);filter:drop-shadow(0 6px 5px rgba(0,0,0,.45));
+  display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--sh) * .27) calc(var(--sh) * .62) 0}
+#hld .hld-sign b{display:flex;align-items:baseline;gap:.2em;font:400 calc(var(--sh) * .34)/1 TUD,Impact,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;
+  background:linear-gradient(#FFE6A0,#F0B429 50%,#B8841A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F0B429;
+  -webkit-text-stroke:calc(var(--sh) * .022) #0D1218;filter:drop-shadow(0 calc(var(--sh) * .025) 0 #0D1218);paint-order:stroke fill}
+#hld .hld-sign.logo-sign{background:none;border:0;padding:0}
+#hld .hld-sign img{display:block;height:100%;width:auto;margin:auto}
+#hld .hld-sign small{font-size:.55em}
+#hld .hld-sign i{position:absolute;left:calc(var(--sh) * -.14);bottom:calc(var(--sh) * .02);height:calc(var(--sh) * 1.1);aspect-ratio:1;
+  background:url("assets/sym/watch.webp?v=7fd91458") center/contain no-repeat;transform:rotate(-12deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+#hld.go .hld-pres{animation:hldUp .3s ease-out 1.1s both}
+#hld.go .hld-sign{animation:hldPop .35s cubic-bezier(.3,1.5,.5,1) 1.18s both}
+@keyframes hldUp{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+@keyframes hldPop{from{opacity:0;transform:scale(.8) rotate(-3deg)}to{opacity:1;transform:none}}
+
+
+/* the paint bar: a sprayed stripe that grows with the real loading (the script below sets its scale and the tip's place) */
+#hld .hld-bar{position:relative;width:calc(var(--W) * .56);height:8px;margin-top:calc(var(--W) * .055);border-radius:99px;background:rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+#hld .hld-fill{position:absolute;inset:0;border-radius:99px;transform-origin:0 50%;transform:scaleX(.02);transition:transform .45s cubic-bezier(.25,.8,.35,1);
+  background:linear-gradient(90deg,#B8841A,#F0B429 60%,#FFE6A0)}
+#hld .hld-tip{position:absolute;left:-11px;top:-7px;width:22px;height:22px;border-radius:50%;transition:transform .45s cubic-bezier(.25,.8,.35,1);
+  background:radial-gradient(circle,rgba(255,230,160,.95) 0,rgba(240,180,41,.55) 35%,rgba(240,180,41,0) 70%)}
+#hld .hld-say{margin:12px 0 0;font:700 12px/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);min-height:1.2em}
+#hld.ready .hld-say{color:#F0B429}
+@media (max-height:420px){ #hld .hld-say{display:none} #hld .hld-bar{margin-top:calc(var(--W) * .035)} }
+
+/* the ident plays the same on every device: it no longer follows the Reduce Motion setting (see 00-config.js) */
+@keyframes hldFade{from{opacity:0}to{opacity:1}}
+
+/* the #loaderFun line (the Stake build drops it), and the slot Click To Play (or Try Again) waits in when the splash is turned off or the loading failed */
+/* hung under the column, so the logo, sign and bar sit exactly where they do in the studio's other games */
+#hld .hld-in{position:relative}
+#hld .hld-more{position:absolute;left:50%;top:100%;width:max-content;max-width:100vw;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+#hld #loaderFun{margin:10px 0 0;font:700 10px/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+#hld .hld-go{display:flex;justify-content:center;margin-top:14px}
+#hld .hld-go:empty{display:none}
+#hld.held{cursor:auto}
+#hld.held.msg .hld-say{display:block}
+@media (max-height:420px){ #hld #loaderFun{margin-top:7px} #hld .hld-go{margin-top:9px} }
+/* short frames (Popout L, phones on their side): a waiting button joins the centred stack, so it and the line under it fit */
+@media (max-height:520px){ #hld.held .hld-more{position:static;transform:none;max-width:none} }
+/* Popout S and anything this short: the whole stack is centred, so a waiting button still fits */
+@media (max-height:300px){ #hld .hld-more{position:static;transform:none;max-width:none} #hld #loaderFun{margin-top:5px} #hld .hld-go{margin-top:6px} }
+</style>
+</head>
+<body class="theme-base">
+<div id="hld" role="status" aria-live="polite" aria-label="Loading Time's Up">
+<div class="hld-in">
+<div class="hld-art">
+<div class="hld-logo">
+<img class="hld-ghost" src="assets/loader/hooligans-logo.webp?v=10e92930" alt="" draggable="false">
+<div class="hld-strip t"><div class="hld-win"><div class="hld-cnt"><img src="assets/loader/hooligans-logo.webp?v=10e92930" alt="Hooligans Studios" draggable="false" fetchpriority="high"></div></div></div>
+<div class="hld-strip b"><div class="hld-win"><div class="hld-cnt"><img src="assets/loader/hooligans-logo.webp?v=10e92930" alt="" draggable="false"></div></div></div>
+<div class="hld-dots" aria-hidden="true"></div>
+<div class="hld-c1" aria-hidden="true"><div class="hld-c2"><div class="hld-c3"><div class="hld-mist"></div><div class="hld-c4">
+<svg class="hld-can" viewBox="0 0 120 170" aria-hidden="true">
+<defs>
+<linearGradient id="hldBody" x1="0" x2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset=".22" stop-color="#ffd23f"/><stop offset=".42" stop-color="#ffb627"/><stop offset=".8" stop-color="#f06a12"/><stop offset="1" stop-color="#b8460a"/></linearGradient>
+<linearGradient id="hldMetal" x1="0" x2="1"><stop offset="0" stop-color="#8d97a3"/><stop offset=".3" stop-color="#eef2f6"/><stop offset=".6" stop-color="#b9c2cc"/><stop offset="1" stop-color="#5f6873"/></linearGradient>
+<linearGradient id="hldCone" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path class="hld-cone" d="M33 37 L-6 122 Q6 142 26 136 L36 40 Z" fill="url(#hldCone)"/>
+<g transform="translate(70 92) rotate(-28)">
+<rect x="-6" y="-70" width="12" height="11" rx="2.5" fill="#f4f1ea" stroke="#1b1420" stroke-width="2.5"/>
+<circle cx="-6" cy="-64.5" r="2.2" fill="#1b1420"/>
+<path d="M-17 -59 H17 L22 -46 H-22 Z" fill="url(#hldMetal)" stroke="#1b1420" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M-22 -46 Q-22 -50 -18 -50 H18 Q22 -50 22 -46 V52 Q22 58 16 58 H-16 Q-22 58 -22 52 Z" fill="url(#hldBody)" stroke="#1b1420" stroke-width="3" stroke-linejoin="round"/>
+<rect x="-22" y="-20" width="44" height="34" fill="#1b2a3a"/>
+<path d="M-15 2 Q-9 -10 -2 -3 Q4 3 9 -6 Q12 -11 16 -9" fill="none" stroke="#3be3ff" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M-15 9 Q-8 3 -1 8 Q6 12 15 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+<path d="M-22 -20 H22 M-22 14 H22" stroke="#1b1420" stroke-width="2.5"/>
+<rect x="-15" y="-44" width="5" height="96" rx="2.5" fill="#fff" opacity=".42"/>
+<path d="M-22 50 H22" stroke="#1b1420" stroke-width="2" opacity=".5"/>
+</g>
+</svg>
+</div></div></div></div>
+</div>
+<div class="hld-title"><p class="hld-pres">presents</p><div class="hld-sign logo-sign"><img src="assets/stage5/logo.webp?v=2b4458d2" alt="Time's Up" draggable="false"></div></div>
+</div>
+<div class="hld-bar" aria-hidden="true"><div class="hld-fill"></div><div class="hld-tip"></div></div>
+<p class="hld-say" id="loaderMsg">Heating the oil</p>
+<div class="hld-more">
+<div class="hld-go"></div>
+<div id="loaderFun">Fun Mode: play money only</div>
+</div>
+</div>
+</div>
+<script>
+// The loading screen's script. Runs right after its markup, before game.css and game.js have arrived. It starts the spray
+// reveal once the logo is in, and fills the paint bar from what the game needs before it can open: the first-spin kit
+// (game.js reports its bytes through TuLoader.track), the fonts, and the game being set up (assets in, server answered,
+// the splash drawn: TuLoader.done). The bar reaches 100% only when all of it is in and two frames have been painted
+// with it, and only then does the loader fade (never before the reveal has played, ~1.5 s), showing the feature splash.
+// If the player turned the splash off, or the loading failed, the game hands over its button (TuLoader.hold): it waits
+// under the bar and the loader stays until it is tapped. Not all in after 25 s: the loader says so and a tap reloads.
+// Space / Enter skip the rest of the reveal once everything is in; no key reaches the game while it is up.
+(function(){
+  var L = document.getElementById('hld'); if (!L) return;
+  var now = function(){ return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var reduce = false;   // the spray can plays on every device (see 00-config.js)
+  var REVEAL = reduce ? 600 : 1250, MIN = reduce ? 800 : 1550, CAP = 25000, slow = false;
+  var start = now(), t0 = 0, gone = false, shown = 0, timer = 0;
+  var fill = L.querySelector('.hld-fill'), tip = L.querySelector('.hld-tip'), say = L.querySelector('.hld-say'), bar = L.querySelector('.hld-bar'), slot = L.querySelector('.hld-go');
+
+  // ---- paint speckles and drips along the sweep: each pops when the sprayed edge passes it ----
+  var E = function(t){ return [3*(1-t)*(1-t)*t*.42 + 3*(1-t)*t*t*.58 + t*t*t, 3*(1-t)*t*t + t*t*t]; };   // cubic-bezier(.42,0,.58,1): [x, y]
+  var at = function(p){ var a = 0, b = 1; for (var i = 0; i < 18; i++){ var m = (a + b)/2; if (E(m)[1] < p) a = m; else b = m; } return E((a + b)/2)[0]; };
+  var clamp = function(v){ return Math.max(0, Math.min(1, v)); };
+  var when = function(x, row){ return row ? .88 + .36*at(clamp((1.075 - x)/1.15)) : .3 + .48*at(clamp((x + .075)/1.15)); };   // the sweeps' start and length (the CSS above)
+  var DOTS = [[.04,.3,.010,0],[.1,.12,.006,1],[.16,.78,.008,0],[.27,.06,.012,1],[.34,.62,.007,0],[.41,.16,.005,1],[.52,.04,.009,0],[.58,.7,.011,1],
+    [.66,.1,.006,0],[.73,.6,.008,1],[.8,.2,.012,0],[.88,.08,.007,1],[.95,.55,.009,0],[.98,.25,.005,1],
+    [.12,.9,.007,1],[.24,.97,.006,0],[.71,.94,.008,1],[.86,.84,.006,0],[.6,.99,.005,1]];
+  var html = '';
+  for (var i = 0; i < DOTS.length; i++){ var d = DOTS[i], row = d[1] > .74 ? 1 : 0;
+    html += '<i style="left:' + (d[0]*100) + '%;top:' + (d[1]*100) + '%;width:calc(var(--W) * ' + d[2] + ');height:calc(var(--W) * ' + d[2] + ');margin:calc(var(--W) * ' + (-d[2]/2) +
+      ') 0 0 calc(var(--W) * ' + (-d[2]/2) + ');--d:' + (when(d[0], row) + .02).toFixed(3) + 's;--c:' + (d[3] ? '#ffb627' : '#fff') + ';--o:' + (d[3] ? 1 : .85) + '"></i>'; }
+  var DRIPS = [[.215,.66,.09],[.475,.67,.06],[.835,.655,.11]];
+  for (i = 0; i < DRIPS.length; i++){ d = DRIPS[i];
+    html += '<i class="dr" style="left:' + (d[0]*100) + '%;top:' + (d[1]*100) + '%;height:calc(var(--H) * ' + d[2] + ');--d:' + (when(d[0], 0) + .14).toFixed(3) + 's"></i>'; }
+  var dots = L.querySelector('.hld-dots'); if (dots) dots.innerHTML = html;
+
+  // ---- start the reveal once the logo is here (or after 1.2 s anyway) ----
+  function go(){ if (t0 || gone) return; t0 = now(); L.classList.add('go'); }
+  var logo = L.querySelector('.hld-strip.t img');
+  if (!logo || (logo.complete && logo.naturalWidth)) go();
+  else { logo.addEventListener('load', go); logo.addEventListener('error', go); setTimeout(go, 1200); }
+
+  // ---- what the game waits for ----
+  var st = {dom: 0, img: 0, font: 0, sess: 0, paint: 0}, items = [], tracked = {}, fontsAsked = false, fontsDone = false, painting = false, setUp = false, held = null, heldText = '';
+  function domReady(){ return document.readyState !== 'loading'; }
+  // something the game needs before it opens, counted in the bar with weight w. begin(progress) returns a promise:
+  // resolved true = ready, false or rejected = failed (counted, named in state().open). It never holds the bar past
+  // TRACK_CAP: then it is counted as late (the game still opens only when it calls done or hold).
+  var TRACK_CAP = 20000;
+  function track(name, w, begin){
+    if (gone || tracked[name]) return; var o = tracked[name] = {w: w || 1, ok: 0, p: 0, u: name, t: now()}; items.push(o);
+    var fin = function(good){ if (o.ok) return; o.ok = 1; o.p = 1; o.ms = Math.round(now() - o.t); if (!good) o.failed = 1; };
+    try { Promise.resolve(begin(function(f){ if (f > o.p) o.p = Math.min(1, f); })).then(function(r){ fin(r !== false); }, function(){ fin(false); }); } catch(e){ fin(false); }
+    setTimeout(function(){ if (!o.ok){ o.ok = 1; o.failed = 1; o.late = 1; } }, Math.max(1000, TRACK_CAP - (now() - start))); }
+  // every face the first screens show text in (game.css is in once the page has been read: game.js waited for it)
+  function fonts(){
+    if (fontsAsked || !domReady()) return;
+    if (!document.fonts || !document.fonts.load){ fontsDone = true; return; }
+    fontsAsked = true; var ok = function(){ fontsDone = true; };
+    var F = ['700 1em Montserrat', '800 1em Montserrat', '400 1em Hank', '400 1em TUD', '700 1em Montserrat', '800 1em Montserrat'], P = [];
+    for (var k = 0; k < F.length; k++) P.push(document.fonts.load(F[k]).catch(function(){}));
+    Promise.all(P).then(function(){ return document.fonts.ready; }).then(ok, ok);
+  }
+  var LINES = ['Winding the watches', 'Digging the rabbit hole', 'Pouring the tea', 'Time\'s up!'];
+  function tick(){
+    if (gone) return;
+    fonts();
+    st.dom = domReady() ? 1 : 0;
+    var w = 0, wok = 0; for (var j = 0; j < items.length; j++){ w += items[j].w; wok += items[j].ok ? items[j].w : (items[j].p || 0)*items[j].w; }
+    st.img = st.dom && w ? wok / w : 0;
+    st.font = fontsDone ? 1 : 0;
+    st.sess = st.dom && setUp ? 1 : 0;
+    var all = st.dom && st.img === 1 && st.font && st.sess;
+    // painted: two frames after everything is in (the page has drawn with it), and nothing new turned up meanwhile
+    if (!all){ st.paint = 0; painting = false; }
+    else if (!st.paint && !painting){ painting = true; var n0 = items.length;
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ painting = false; if (items.length === n0) st.paint = 1; }); }); }
+    var ready = all && st.paint;
+    var p = .06 + .06*st.dom + .62*st.img + .1*st.font + .14*st.sess + .02*st.paint;
+    if (!ready) p = Math.min(p, .98);
+    if (p > shown){ shown = p; var bw = bar ? bar.offsetWidth : 0;
+      if (fill) fill.style.transform = 'scaleX(' + shown.toFixed(3) + ')'; if (tip) tip.style.transform = 'translateX(' + (bw*shown).toFixed(1) + 'px)'; }
+    var t = now();
+    // 25 s and still not all in: say so (a tap reloads) instead of opening on a half-built kitchen
+    if (!ready && !slow && !held && t - start >= CAP){ slow = true; L.classList.add('slow'); }
+    var line = ready ? 3 : st.img === 1 && st.font ? 2 : st.dom ? 1 : 0, cut = slow && !ready;
+    var tag = heldText ? 'held:' + heldText : cut ? 'slow' : String(line);
+    if (say && say.getAttribute('data-l') !== tag){ say.setAttribute('data-l', tag); say.textContent = heldText || (cut ? 'Slow connection. Tap to retry' : LINES[line]); }
+    if (ready){ L.classList.add('ready'); if (slow){ slow = false; L.classList.remove('slow'); } }
+    if (ready && t0 && t - t0 >= MIN){
+      if (!held) hide();
+      else { if (held.parentNode !== slot) slot.appendChild(held); L.classList.add('held'); }
+    }
+  }
+  function hide(){
+    if (gone) return; gone = true; clearInterval(timer);
+    if (fill) fill.style.transform = 'scaleX(1)'; if (tip && bar) tip.style.transform = 'translateX(' + bar.offsetWidth + 'px)';
+    L.classList.add('out'); L.setAttribute('aria-hidden', 'true'); L.removeAttribute('role');
+    try { dispatchEvent(new Event('tu:shown')); } catch(e){}
+    removeEventListener('keydown', keys, true);
+    setTimeout(function(){ if (L.parentNode) L.parentNode.removeChild(L); }, 650);
+  }
+  var revealed = function(){ return t0 && now() - t0 >= REVEAL; }, done = function(){ return L.classList.contains('ready'); };
+  // no key reaches the game while the loader is up; Space / Enter skip the rest of the reveal once everything is in,
+  // or press the button waiting under the bar
+  function keys(e){
+    if (gone) return;
+    var k = e.key;
+    if (k === ' ' || k === 'Spacebar' || k === 'Enter' || e.code === 'Space'){ e.preventDefault(); e.stopImmediatePropagation();
+      if (e.repeat || !revealed() || !done()) return;
+      if (!held) hide(); else if (held.parentNode === slot) held.click(); }
+  }
+  addEventListener('keydown', keys, true);
+  L.addEventListener('click', function(){ if (held) return; if (slow && !done()) location.reload(); else if (revealed() && done()) hide(); });
+  timer = setInterval(tick, 100); tick();
+  window.TuLoader = {hide: hide, track: track, up: function(){ return !gone; },
+    // the game is set up and its first screen is drawn: the loader fades once that has been painted
+    done: function(){ setUp = true; },
+    // the game needs a tap first (el: its button, text: a line for under the bar): the button waits in the loader
+    hold: function(el, text){ held = el; heldText = text || ''; setUp = true; L.classList.toggle('msg', !!heldText); if (gone) return; tick(); },
+    // the button was used to retry: back to loading
+    release: function(){ held = null; heldText = ''; setUp = false; L.classList.remove('held', 'msg', 'ready'); },
+    state: function(){ var f = []; for (var j = 0; j < items.length; j++) if (items[j].failed || !items[j].ok) f.push((items[j].failed ? 'failed ' : 'waiting ') + items[j].u); return {t0: t0, shown: shown, gone: gone, slow: slow, held: !!held, st: st, items: items.length, open: f}; }};
+})();
+</script>
+<!-- game.css comes after the loading screen, so it does not hold up the screen's first paint (an in-body stylesheet only holds what follows it) -->
+<link rel="stylesheet" href="game.css?v=47d05218">
+<div id="bgs" aria-hidden="true"><div class="bg on" data-bg="base"></div><div class="bg" data-bg="hole"></div><div class="bg" data-bg="tea"></div><div class="bg" data-bg="heads"></div><img id="sideLogo" alt="" hidden><div id="bgfx"><i class="fx-fog fx-fog1"></i><i class="fx-fog fx-fog2"></i><i class="fx-moon"></i><b class="fx-motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></div><div id="heat"></div></div>
+
+<div id="app">
+  <header id="top">
+    <div id="title"><img id="logoImg" alt="Time's Up" hidden><span class="t1 standin">TIME'S UP</span></div>
+    <div id="fun" title="All money in this game is play money">Fun Mode: play money</div>
+  </header>
+
+  <div id="stageBox"><div id="stage">
+    <main id="boardArea">
+      <div id="boardFit">
+        <div id="boardFrame">
+          <div id="rushbar" aria-live="polite"></div>
+          <div id="board">
+            <div id="reels"></div>
+            <div id="cells"></div>
+            <div id="baskets"></div>
+            <div id="boardOverlay" aria-live="polite"></div>
+          </div>
+          <img id="frameImg" alt="" draggable="false">
+          <div id="clipLayer" aria-hidden="true"></div>
+          <div id="lineLabel"></div>
+        </div>
+      </div>
+      <div id="winTicket"><div class="lbl">WIN</div><div class="val" id="win">0.00</div></div>
+    </main>
+
+    <section id="hankStage" aria-hidden="true">
+      <div id="hank"><img id="hankStill" alt=""><div id="bubble"></div></div>
+    </section>
+
+    <aside id="side">
+      <button id="btnBuy" class="buysign" aria-label="Features"><img id="buyArt" alt=""><span></span></button>
+    </aside>
+  </div></div>
+
+  <footer id="hud" aria-label="Game controls">
+    <button id="btnRules" class="hb stone" aria-label="Info: rules, settings and menu"></button>
+    <button id="btnSound" class="hb stone" aria-label="Sound" aria-pressed="false"></button>
+    <div id="balTicket">
+      <div class="lbl">BALANCE</div><div class="val" id="balance" data-amount="0">...</div>
+      <button id="btnAdd" class="addbtn" aria-label="Add play money">+</button>
+    </div>
+    <div id="betTicket">
+      <div class="betbox"><div class="lbl">BET</div><div class="val" id="bet">...</div></div>
+      <div class="betstack"><button id="betDown" aria-label="Lower bet"></button><button id="betUp" aria-label="Raise bet"></button></div>
+    </div>
+    <div id="spinWrap"><button id="spin" aria-label="Spin"><span id="spinT">Spin</span><small id="spinS"></small></button></div>
+    <button id="btnAuto" class="hb ic-auto" aria-label="Autoplay" aria-pressed="false"><span id="autoN"></span></button>
+    <button id="btnTurbo" class="hb stone" aria-label="Turbo" aria-pressed="false"></button>
+  </footer>
+</div>
+
+<div id="fly" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="assertive"></div>
+<div id="clipHost" aria-hidden="true"></div>
+
+<div id="modalBuy" class="modal" role="dialog" aria-modal="true" aria-label="Features menu"><div class="sheet wide dtboard">
+  <div class="sheethd"><h2>Features</h2><button class="close" data-close>Close</button></div>
+  <div class="betnote" id="buyNote"></div>
+  <div id="cards"></div>
+  <div id="confirm"></div>
+</div></div>
+
+<div id="modalAdd" class="modal" role="dialog" aria-modal="true" aria-label="Add play money"><div class="sheet">
+  <div class="sheethd"><h2>Add Play Money</h2><button class="close" data-close>Close</button></div>
+  <p class="plain">This is Fun Mode. The money is pretend, costs nothing and can never be cashed out.</p>
+  <p id="addBal" class="addbal"></p>
+  <div id="deposits"></div>
+</div></div>
+
+<div id="modalRules" class="modal" role="dialog" aria-modal="true" aria-label="Rules"><div class="sheet wide">
+  <div class="sheethd"><h2>How It Works</h2><button class="close" data-close>Close</button></div>
+  <nav class="itabs" aria-label="Info"><button data-go="modalRules" class="on" aria-current="page">Rules</button><button id="btnSettings" data-go="modalSet">Settings</button><button id="btnMenu" data-go="modalMenu">Menu</button></nav>
+  <div id="rules"></div>
+</div></div>
+
+<div id="modalMenu" class="modal" role="dialog" aria-modal="true" aria-label="Menu"><div class="sheet">
+  <div class="sheethd"><h2>Menu</h2><button class="close" data-close>Close</button></div>
+  <nav class="itabs" aria-label="Info"><button data-go="modalRules">Rules</button><button data-go="modalSet">Settings</button><button data-go="modalMenu" class="on" aria-current="page">Menu</button></nav>
+  <button id="btnHistory" class="mrow"><span>My History</span><i aria-hidden="true"></i></button>
+  <section class="mcard"><h3>Wallet</h3><p class="mnote">Play money only.</p><div id="menuDeps"></div><p class="mnote" id="menuSid"></p></section>
+  <section class="mcard"><h3>This Spin</h3><p id="menuLast">Pick a bet and spin.</p></section>
+  <section class="mcard"><h3>More</h3><div class="mlinks">
+    <button id="btnPreview" class="chunk">Preview: Now Or Never Max Win</button>
+    <a class="chunk" href="https://ozbsachs.github.io/mango-surf/">Play Mango Surf</a>
+    <a class="chunk" href="https://ozbsachs.github.io/sk8-sesh/">Play Sk8 Sesh</a>
+  </div></section>
+</div></div>
+
+<div id="modalSet" class="modal" role="dialog" aria-modal="true" aria-label="Settings"><div class="sheet">
+  <div class="sheethd"><h2>Settings</h2><button class="close" data-close>Close</button></div>
+  <nav class="itabs" aria-label="Info"><button data-go="modalRules">Rules</button><button data-go="modalSet" class="on" aria-current="page">Settings</button><button data-go="modalMenu">Menu</button></nav>
+  <div class="st-row"><span class="st-l ic-sfx">Sound effects</span><button id="setSfx" class="st-tog" aria-label="Sound effects" aria-pressed="false"><span id="setSfxW">OFF</span></button>
+    <input id="setVol" class="st-vol" type="range" min="0" max="100" aria-label="Sound effects volume"></div>
+  <div class="st-row st-auto"><span class="st-l ic-auto"><span>Autoplay<small>10, 25, 50 or 100 spins</small></span></span><button id="btnAutoSet" class="autostone" aria-label="Start autoplay"><i aria-hidden="true"></i><span>Start</span></button></div>
+  <div class="st-row sp"><span class="st-l ic-speed">Spin speed</span><div class="st-seg" role="group" aria-label="Spin speed"><button data-turbo="0">Normal</button><button data-turbo="1">Turbo</button><button data-turbo="2">Super</button></div></div>
+  <p class="st-note">Every result is decided by the server. Speed only changes the animation.</p>
+</div></div>
+
+<div id="modalAuto" class="modal" role="dialog" aria-modal="true" aria-label="Autoplay"><div class="sheet">
+  <div class="sheethd"><h2>Autoplay</h2><button class="close" data-close>Close</button></div>
+  <p class="plain">Play automatically at <b id="autoCost"></b> per spin. Autoplay stops when a bonus starts, when you press Stop, or when the balance runs low.</p>
+  <p class="plain">How many spins?</p>
+  <div id="autoPick"><button class="chunk go" data-n="10">10</button><button class="chunk" data-n="25">25</button><button class="chunk" data-n="50">50</button><button class="chunk" data-n="100">100</button></div>
+</div></div>
+
+<div id="modalHist" class="modal" role="dialog" aria-modal="true" aria-label="My history"><div class="sheet wide">
+  <div class="sheethd"><h2>My History</h2><button class="close" data-close>Close</button></div>
+  <div id="hist"></div>
+</div></div>
+
+<div id="loader">
+  <div id="intro" hidden>
+    <div id="introIn">
+      <div id="loaderPlate"><div id="loaderTitle"><span class="t1 standin">TIME'S UP</span></div></div>
+      <div id="introRules"></div>
+      <div id="introWin"><span>Win up to</span> <b id="introMax">33,333x</b></div>
+      <div id="introFoot">
+        <div id="introGoSlot"><button id="loaderGo" class="chunk go" hidden>Click To Play</button></div>
+        <label id="introSkip"><input type="checkbox" id="introSkipBox"><span>Don't show again</span></label>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="demo-rgs.js?v=demo1"></script>
+<script src="game.js?v=32008eba"></script>
+</body>
+</html>
