@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="The 1 Percent by Hooligans Studios. The richest man in the building is asleep, and he is still winning.">
+<title>The 1 Percent</title>
+<link rel="stylesheet" href="game.css?v=e3853163">
+</head>
+<body>
+<div id="bg"><div id="room"></div><div id="bgBonus"></div></div>
+<div id="loot"></div>
+<div id="stage">
+  <img id="logo" alt="The 1 Percent" draggable="false">
+  <div id="board">
+    <img id="frame" alt="" draggable="false"><div id="blamps"></div>
+    <div id="plaque"><div id="ticker"><div id="tape"></div><div id="tstop"></div></div></div>
+    <div id="well"><div id="reels"></div><div id="fx"></div><div id="cells"></div><svg id="lines" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="symfx"></canvas><div id="lamts"></div><div id="banner" hidden></div></div>
+  </div>
+  <img id="ledge" alt="" draggable="false">
+  <div id="hud">
+    <button id="bBuy" class="hb" aria-label="Buy bonus"><img id="iArrow" alt="" draggable="false"><span id="buyPlate"><span id="buyW1">BUY</span><span id="buyW2">BONUS</span></span></button>
+    <div id="panel">
+      <img id="iDeck" alt="" draggable="false"><i id="deckFix" hidden></i>
+      <button id="bInfo" class="pk" aria-label="Menu, rules and paytable"><img id="kMenu" class="ki" alt="" draggable="false"></button>
+      <div class="ro" id="roBal"><span class="lab">BALANCE</span><span class="val" id="vBal"></span></div>
+      <button id="bBet" class="pk" aria-label="Lower the bet"><img id="kMinus" class="ki" alt="" draggable="false"></button>
+      <div class="ro" id="roBet" role="button" tabindex="0" aria-label="Choose the bet"><span class="lab" id="labBet">BET</span><span class="val" id="vBet"></span></div>
+      <button id="bBetUp" class="pk" aria-label="Raise the bet"><img id="kPlus" class="ki" alt="" draggable="false"></button>
+      <div class="ro" id="roWin"><span class="lab">WIN</span><span class="val" id="vWin"></span></div>
+      <button id="bSound" class="pk" aria-pressed="true" aria-label="Sound"><img id="kSound" class="ki on" alt="" draggable="false"><img id="kMuted" class="ki off" alt="" draggable="false"><span class="sr" id="bSoundT">SOUND ON</span></button>
+    </div>
+    <button id="bSpin" class="hb" aria-label="Spin"><img id="iSpin" alt="" draggable="false"></button>
+    <i id="spinIcon"></i>
+    <button id="bAuto" class="hb" aria-label="Autoplay"><img id="iAuto" alt="" draggable="false"><i id="autoDot"></i><b id="autoN"></b></button>
+    <button id="bTurbo" class="hb" aria-label="Speed"><img id="iTurbo" alt="" draggable="false"><span id="bolts"></span></button>
+  </div>
+  <div id="side">
+    <div id="bonusBox" hidden>
+      <div class="bb-name" id="bbName"></div>
+      <div class="bb-row"><span id="bbLab1"></span><b id="bbVal1"></b></div>
+      <div class="bb-row"><span>TOTAL WIN</span><b id="bbTotal"></b></div>
+      <div class="bb-row" id="bbRow3"><span id="bbLab3"></span><b id="bbVal3"></b></div>
+      <div id="bbList"></div>
+      <div class="bb-note" id="bbNote"></div>
+    </div>
+    <div id="replayInfo" hidden></div>
+    <div id="modeTag" hidden></div>
+  </div>
+  <img id="chairGround" class="manbox" alt="" draggable="false">
+  <div id="shHeels" class="manbox"></div>
+  <div id="man" class="manbox"><img id="manBase" alt="" draggable="false"></div>
+  <div id="manFeet" class="manbox"><img id="manShoes" alt="" draggable="false"></div>
+</div>
+
+<div id="card" hidden>
+  <canvas id="cardRays" width="1024" height="1024"></canvas>
+  <canvas id="cardFx"></canvas>
+  <div id="cardLoot"></div>
+  <div id="cardPanel">
+    <div class="c-top" id="cardTop"></div>
+    <div class="c-art" id="cardArt" hidden></div>
+    <div class="c-name" id="cardName"></div>
+    <div class="c-pay" id="cardPayRow"><span id="cardPayLab"></span> <span id="cardPay"></span></div>
+    <div class="c-sub" id="cardSub"></div>
+    <div class="c-note" id="cardNote"></div>
+    <div class="c-btn" id="cardBtn"></div>
+  </div>
+</div>
+<div id="sess" hidden></div>
+
+<div id="modalBuy" class="modal" role="dialog" aria-modal="true" aria-label="Bonus menu"><div class="sheet wide">
+  <div class="sheethd"><h2>Buy Bonus</h2><button class="close" data-close>Close</button></div>
+  <p class="plain b-bar"><span>Bet <b id="buyBet"></b></span><span>Balance <b id="buyBal"></b></span><span class="b-tip">Tap i on a card for the details</span></p>
+  <div id="buyList"></div>
+</div></div>
+
+<div id="modalConfirm" class="modal" role="dialog" aria-modal="true" aria-label="Confirm"><div class="sheet">
+  <div class="sheethd"><h2 id="cfName"></h2><button class="close" data-close>Close</button></div>
+  <p class="plain" id="cfWhat"></p>
+  <div id="cfBetRow"><button class="chunk small" id="cfDown" aria-label="Lower the bet">-</button><div><span>BET</span><b id="cfBet"></b></div><button class="chunk small" id="cfUp" aria-label="Raise the bet">+</button></div>
+  <div id="cfPriceRow"><span id="cfPriceLab">PRICE</span><b id="cfPrice"></b></div>
+  <p class="plain warn" id="cfWarn" hidden>Not enough balance for this bet.</p>
+  <div class="row2"><button class="chunk" id="cfNo" data-close>Never Mind</button><button class="chunk go" id="cfYes">Buy</button></div>
+</div></div>
+
+<div id="modalBet" class="modal" role="dialog" aria-modal="true" aria-label="Choose the bet"><div class="sheet">
+  <div class="sheethd"><h2>Bet</h2><button class="close" data-close>Close</button></div>
+  <p class="plain">Balance <b id="betBal"></b></p>
+  <div id="betPick"></div>
+</div></div>
+
+<div id="modalAuto" class="modal" role="dialog" aria-modal="true" aria-label="Autoplay"><div class="sheet">
+  <div class="sheethd"><h2>Autoplay</h2><button class="close" data-close>Close</button></div>
+  <p class="plain">Play automatically at <b id="autoCost"></b> per spin. Autoplay stops when a bonus starts, when you press Stop, or when the balance runs low.</p>
+  <p class="plain">How many spins?</p>
+  <div id="autoPick"></div>
+</div></div>
+
+<div id="modalRules" class="modal" role="dialog" aria-modal="true" aria-label="Menu, rules and paytable"><div class="sheet wide tall">
+  <div class="sheethd"><h2>Menu And Rules</h2><button class="close" data-close>Close</button></div>
+  <div id="settings">
+    <div class="set-row"><span>SOUND</span><button id="setSound" class="switch" role="switch" aria-checked="true" aria-label="Sound"><i></i></button></div>
+    <label class="set-row"><span>MUSIC</span><input id="setMusic" type="range" min="0" max="100" step="5" aria-label="Music volume"></label>
+    <label class="set-row"><span>EFFECTS</span><input id="setSfx" type="range" min="0" max="100" step="5" aria-label="Effects volume"></label>
+    <div class="set-row" id="setFullRow"><span>FULL SCREEN</span><button id="setFull" class="switch" role="switch" aria-checked="false" aria-label="Full screen"><i></i></button></div>
+  </div>
+  <div id="rules"></div>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="speedTag" role="status" aria-live="polite" hidden></div>
+<div id="fatal" hidden><div id="fatalCard"><div id="fatalText"></div><button id="fatalBtn" class="chunk go">Reload</button></div></div>
+<div id="rotate" hidden><span id="rotText">Turn your phone sideways for a wider board</span></div>
+<div id="loader"><div id="loaderIn"><div id="loaderName">THE 1 PERCENT</div><div id="loaderBar"><i id="loaderFill"></i></div><div id="loaderMsg">Loading</div></div></div>
+<script src="game.js?v=dce5223b"></script>
+</body>
+</html>

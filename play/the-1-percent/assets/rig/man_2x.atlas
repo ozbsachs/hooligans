@@ -1,0 +1,31 @@
+man_2x.webp
+size: 1024, 2048
+filter: Linear, Linear
+arm_l
+bounds: 624, 1199, 283, 300
+arm_r
+bounds: 2, 1515, 155, 201
+chair
+bounds: 2, 2, 773, 838
+eyes_open
+bounds: 139, 1718, 132, 79
+face_awake
+bounds: 497, 1515, 171, 182
+hands
+bounds: 808, 1515, 200, 121
+head
+bounds: 159, 1515, 185, 194
+head_shadow
+bounds: 670, 1515, 136, 141
+legs
+bounds: 2, 1199, 620, 314
+mouth_grin
+bounds: 273, 1718, 121, 79
+neck
+bounds: 2, 1718, 135, 101
+shoes
+bounds: 2, 842, 305, 355
+tie
+bounds: 346, 1515, 149, 192
+torso
+bounds: 309, 842, 517, 346

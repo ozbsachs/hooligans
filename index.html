@@ -62,6 +62,7 @@ section{padding:72px 0}
 
 /* live feature */
 .live{display:grid;grid-template-columns:1.35fr 1fr;border-radius:var(--r);overflow:hidden;background:var(--ink2);box-shadow:0 0 0 1px var(--line),0 30px 80px -30px var(--glow,#000)}
+.live + .live{margin-top:22px}
 .live .art{position:relative;min-height:340px;cursor:pointer}
 .live .art img{width:100%;height:100%;object-fit:cover}
 .live .body{padding:34px 34px 30px;display:flex;flex-direction:column;gap:18px}
@@ -94,8 +95,11 @@ section{padding:72px 0}
 .stage{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 .stage b{color:var(--paper);font-weight:700}
 .card .row .btn{padding:13px 20px;font-size:12px}
-.teaser{align-self:start}
-.teaser .body{gap:6px}
+.mystery{align-self:start}
+.mystery .body{gap:6px}
+.when.wip{color:#141210;background:var(--hot)}
+.card .art.q{display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1f1f23,#0b0b0c 70%)}
+.card .art.q span{font:800 clamp(72px,9vw,120px)/1 Mont,sans-serif;color:var(--glow);opacity:.85;text-shadow:0 0 40px var(--glow)}
 .soon{font:700 12px/1 Mont,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:13px 0}
 
 /* how */
@@ -188,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head reveal">
         <div><div class="kicker">Next drops</div><h2>In the workshop</h2></div>
-        <p>What's coming next. A game gets its demo here once it's finished.</p>
+        <p>What's coming next. WIP games play as early preview builds and still change.</p>
       </div>
       <div class="grid" id="dropList"></div>
     </div>
@@ -227,23 +231,22 @@ const CONTACT_EMAIL = '';
 // date: release date text shown on the card, e.g. 'Dec 18' or 'Jan 2027'. '' shows "Date TBA".
 // demo: folder under play/ with the 100k demo build, or '' for no demo yet.
 // oos: true only for an Only On Stake exclusive; the badge then reads "Only on Stake" instead of "Live on Engine".
-// teaser: true shows only the art and the name (no details, no demo) until the game is finished.
+// wip: true marks a game still being built (WIP chip, demo opens as a preview build).
+// mystery: true shows a locked "?" card with no name and no art (title TBD).
 const GAMES = [
   { slug:'fries', name:'FRIES', stage:5, date:'', glow:'#f2b632', demo:'fries', oos:false,
     spec:'5x4, 14 lines', rtp:'96.40%', max:'33,333x', modes:'8',
     blurb:'Hank runs the greasiest diner in town and throws multiplier baskets at the reels. Three Rushes, sticky baskets, and Bag Or Nothing for the brave.' },
-  { slug:'times-up', name:"Time's Up", stage:4, date:'Out Dec 9', glow:'#3fb7a6', demo:'times-up',
-    spec:'5x4 lines, stopwatch wilds', rtp:'96.01%', max:'33,333x',
+  { slug:'times-up', name:"Time's Up", stage:5, date:'', glow:'#3fb7a6', demo:'times-up', oos:false,
+    spec:'5x4 lines, stopwatch wilds', rtp:'96.01%', max:'33,333x', modes:'6',
     blurb:'Petrik the White Rabbit throws stopwatch wilds. In the bonus every watch keeps its multiplier until its time runs out.' },
-  { slug:'the-1-percent', name:'The 1 Percent', stage:3, date:'', glow:'#d9a441', demo:'', teaser:true,
-    spec:'5x4, 25 lines', rtp:'97.50%', max:'33,333x',
+  { slug:'the-1-percent', name:'The 1 Percent', stage:3, wip:true, glow:'#d9a441', demo:'the-1-percent',
+    spec:'5x4, 25 lines', rtp:'96.50%', max:'33,333x',
     blurb:'He never opens his eyes and still keeps winning. Three bonuses, a Ticker in the base game, and a Bank Bailout buy.' },
-  { slug:'afterhours', name:'AFTERHOURS', stage:3, date:'', glow:'#ff3fa4', demo:'', teaser:true,
-    spec:'6x4 ways, tumbles', rtp:'97.80%', max:'69,420x',
+  { slug:'afterhours', name:'AFTERHOURS', stage:3, wip:true, glow:'#ff3fa4', demo:'afterhours',
+    spec:'6x4 ways, tumbles', rtp:'96.50%', max:'69,420x',
     blurb:'Miami, 4am, the club is still full. Every fourth tumble hits The Drop and the multiplier lands on the whole board.' },
-  { slug:'hubris', name:'HUBRIS', stage:2, date:'', glow:'#e0672b', demo:'', teaser:true,
-    spec:'6x6 clusters, tumbles', rtp:'96.4%', max:'15,000x',
-    blurb:'Icarus flies when the tumbles stop. Suns multiply every cluster they touch, then burn out.' },
+  { slug:'tbd', mystery:true, stage:1, glow:'#e0672b' },
 ];
 const STAGES = ['Concept','Math','Art','Polish','Engine review','Live'];
 // ---------------------------------------------------------------------------
@@ -279,12 +282,12 @@ $('#liveList').innerHTML = live.map(g => `
   </article>`).join('');
 
 $('#dropList').innerHTML = next.map(g => {
-  if (g.teaser) return `
-  <article class="card reveal teaser" style="--glow:${g.glow}">
-    <div class="art"><img src="img/${g.slug}.webp" alt="${esc(g.name)}" loading="lazy" width="1600" height="900"></div>
-    <div class="body"><h3>${esc(g.name)}</h3><span class="soon">Coming soon</span></div>
+  if (g.mystery) return `
+  <article class="card reveal mystery" style="--glow:${g.glow}">
+    <div class="art q"><span>?</span></div>
+    <div class="body"><h3>TBD</h3><span class="soon">Next drop</span></div>
   </article>`;
-  const when = g.date ? `<span class="when" style="color:${g.glow}">${esc(g.date)}</span>` : `<span class="when tba">Date TBA</span>`;
+  const when = g.wip ? `<span class="when wip">WIP</span>` : g.date ? `<span class="when" style="color:${g.glow}">${esc(g.date)}</span>` : `<span class="when tba">Date TBA</span>`;
   const bits = [g.spec, g.rtp && g.rtp + ' RTP', g.max && g.max + ' max'].filter(Boolean).join(' &middot; ');
   return `
   <article class="card reveal" style="--glow:${g.glow}">
@@ -298,7 +301,7 @@ $('#dropList').innerHTML = next.map(g => {
         <div class="track" style="margin-top:8px">${STAGES.map((_, i) => `<i class="${i <= g.stage ? 'on' : ''}"></i>`).join('')}</div>
       </div>
       <div class="row">${g.demo
-        ? `<button class="btn ghost" data-play="${g.demo}" data-name="${esc(g.name)}" data-preview=""><span class="tri"></span>Play demo</button>`
+        ? `<button class="btn ghost" data-play="${g.demo}" data-name="${esc(g.name)}" data-preview="${g.wip ? 1 : ''}"><span class="tri"></span>${g.wip ? 'Play preview' : 'Play demo'}</button>`
         : `<span class="soon">Demo soon</span>`}</div>
     </div>
   </article>`; }).join('');
