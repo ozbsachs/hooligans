@@ -1,0 +1,49 @@
+{
+ "game": "BACKSPIN",
+ "version": "1.1",
+ "target": 0.964,
+ "note": "Astra's demo numbers unless listed in 'changes'. Weights index h1,h2,h3,h4,h5,l1,l2,l3,l4,l5. Book keys 'branch:variant' play the branch with mode.variants[variant] laid over the mode's params.",
+ "changes": [
+  "v1.0 floors: every Soundcheck, Double Drop, Lost Tape (and v1.1 Final Press) round pays at least 20x in total",
+  "v1.0 natural.capture 0.10 -> 0.135 (spun-in recording Wild chance per reel per spin; Oz accepted 2026-12-15)",
+  "v1.0 buy.capture 0.10 -> 0.0979 (pays for the 20x floor in the 100x Soundcheck buy)",
+  "v1.0 tapeWeights (spun-in) reshaped toward 10x-25x tapes (same 13 tape values)",
+  "v1.1 5 records trigger THE FINAL PRESS (spun-in only) instead of Double Drop; Double Drop is exactly 4 records",
+  "v1.1 Final Press: 1 in 40,000 spins in BASE and BOOST, recording Wild (stamp) chance 4% per reel per spin",
+  "v1.1 Spin/Boost crown board (1 in 8M / 4M) removed; Final Press is the road to 5,000x",
+  "v1.1 LOSTTAPE 75x buy: Astra's tape weights, new-tape chance solved between 3.4% (the spun-in rate) and 3.6%, full vault 1 in 100,000",
+  "v1.1 DOUBLEDROP 160x buy: recording Wild chance solved between 9.5% and 10.5%, crown flip board 1 in 50,000"
+ ],
+ "shared": {
+  "weights": [3, 4, 6, 7, 9, 12, 13, 14, 15, 17],
+  "recWeights": [9, 20, 20, 17, 16, 5, 4, 4, 3, 2],
+  "dropWeights": [9, 20, 20, 17, 16, 5, 4, 4, 3, 2],
+  "tapeValues": [1, 2, 3, 4, 5, 10, 15, 20, 25, 50, 75, 100, 250],
+  "tapeWeights": [4, 8, 8, 9, 16, 17, 14, 10, 7, 4, 2, 1.2, 0.25],
+  "baseWild": 0.1,
+  "scratch": 0.1,
+  "newTape": 0.034,
+  "pressCapture": 0.04,
+  "floors": { "bonus": 2000, "double": 2000, "hidden": 2000, "press": 2000 }
+ },
+ "natural": { "capture": 0.135 },
+ "buy": { "capture": 0.0979 },
+ "tapebuy": { "tapeWeights": [8, 14, 12, 10, 18, 15, 9, 6, 4, 2, 1, 0.8, 0.2] },
+ "doublebuy": { "capture": 0.0975 },
+ "modes": {
+  "BASE":       { "cost": 1,   "params": "natural", "solve": "record", "double": 0.161922143454, "hidden": 0.001, "press": 0.000025 },
+  "BOOST":      { "cost": 2,   "params": "natural", "solve": "record", "double": 0.161922143454, "hidden": 0.001, "press": 0.000025 },
+  "LOSTTAPE":   { "cost": 75,  "params": "tapebuy", "solve": "mix", "a": "hidden:lo", "b": "hidden:hi", "fixed": { "vault": 0.00001 },
+                  "variants": { "lo": { "newTape": 0.034 }, "hi": { "newTape": 0.036 } } },
+  "SOUNDCHECK": { "cost": 100, "params": "buy",     "solve": "mix", "a": "bonus", "b": "double", "fixed": { "dropcrown": 0.0000125 } },
+  "DOUBLEDROP": { "cost": 160, "params": "doublebuy", "solve": "mix", "a": "double:lo", "b": "double:hi", "fixed": { "flipcrown": 0.00002 },
+                  "variants": { "lo": { "capture": 0.095 }, "hi": { "capture": 0.105 } } }
+ },
+ "books": {
+  "BASE":       { "plain": 300000, "bonus": 70000, "double": 35000, "hidden": 30000, "press": 20000 },
+  "BOOST":      { "plain": 300000, "bonus": 70000, "double": 35000, "hidden": 30000, "press": 20000 },
+  "LOSTTAPE":   { "hidden:lo": 90000, "hidden:hi": 90000, "vault": 40 },
+  "SOUNDCHECK": { "bonus": 120000, "double": 60000, "dropcrown": 40 },
+  "DOUBLEDROP": { "double:lo": 90000, "double:hi": 90000, "flipcrown": 40 }
+ }
+}

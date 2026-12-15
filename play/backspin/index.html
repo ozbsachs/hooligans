@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Backspin · Hooligans Studios</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(motion/LilitaOne-latin.woff2) format('woff2');font-display:swap}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#170F2E;color:#fff0c2}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#load{display:grid;position:absolute;inset:0;place-content:center;justify-items:center;gap:1rem;font:clamp(25px,5vw,70px) 'Lilita One',sans-serif;background:#170F2E}
+progress{accent-color:#30e3ce;width:100%;height:.25em}
+</style></head>
+<body><canvas id="c" tabindex="0" aria-label="Backspin. Press space to spin or stop."></canvas>
+<div id="load">BACKSPIN<progress value="0" max="1"></progress></div>
+<script src="motion/engine/config.js"></script><script src="motion/engine/math.js"></script>
+<script src="motion/host.js"></script><script src="motion/reels.js"></script><script src="motion/awards.js"></script>
+<script src="motion/sound.js"></script><script src="motion/press.js"></script><script src="motion/master.js"></script><script src="motion/scene.js"></script><script src="motion/menu.js"></script><script src="motion/game.js"></script></body></html>

@@ -685,7 +685,7 @@
   "f": "man.webp",
   "w": 1500,
   "h": 1212,
-  "src": "hero/man-A-cut.png"
+  "src": "hero/man-A-cut-pass6b.png"
  },
  "sym0": {
   "f": "sym0.webp",
@@ -709,53 +709,53 @@
   "name": "GOLD WATCH"
  },
  "sym3": {
-  "f": "sym3.webp",
+  "f": "sym3-r8.webp",
   "w": 360,
-  "h": 353,
-  "src": "symbols/cigar-box-cut.png",
-  "name": "CIGAR BOX"
+  "h": 437,
+  "src": "symbols/royal-A-cut.png",
+  "name": "ACE"
  },
  "sym4": {
-  "f": "sym4.webp",
+  "f": "sym4-r8.webp",
   "w": 360,
-  "h": 396,
-  "src": "symbols/gold-pen-cut.png",
-  "name": "GOLD PEN"
+  "h": 478,
+  "src": "symbols/royal-K-cut.png",
+  "name": "KING"
  },
  "sym5": {
-  "f": "sym5.webp",
+  "f": "sym5-r8.webp",
   "w": 360,
-  "h": 287,
-  "src": "symbols/cufflinks-cut.png",
-  "name": "CUFFLINKS"
+  "h": 495,
+  "src": "symbols/royal-Q-cut.png",
+  "name": "QUEEN"
  },
  "sym6": {
-  "f": "sym6.webp",
+  "f": "sym6-r8.webp",
   "w": 360,
-  "h": 299,
-  "src": "symbols/business-card-cut.png",
-  "name": "BUSINESS CARD"
+  "h": 573,
+  "src": "symbols/royal-J-cut.png",
+  "name": "JACK"
  },
  "sym7": {
-  "f": "sym7.webp",
+  "f": "sym7-r8.webp",
   "w": 360,
-  "h": 393,
-  "src": "symbols/espresso-cup-cut.png",
-  "name": "ESPRESSO"
+  "h": 343,
+  "src": "symbols/royal-10-cut.png",
+  "name": "TEN"
  },
  "sym8": {
-  "f": "sym8.webp",
+  "f": "sym8-r8.webp",
   "w": 360,
   "h": 443,
-  "src": "symbols/whisky-neat-cut.png",
+  "src": "symbols/whisky-w-cut.png",
   "name": "WHISKY"
  },
  "sym9": {
-  "f": "sym9.webp",
+  "f": "sym9-r8.webp",
   "w": 360,
-  "h": 604,
-  "src": "symbols/ph-button-cut.png",
-  "name": "PENTHOUSE BUTTON"
+  "h": 326,
+  "src": "symbols/scatter-fs-a-cut.png",
+  "name": "SCATTER"
  },
  "sym10": {
   "f": "sym10.webp",

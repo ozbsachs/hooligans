@@ -1224,46 +1224,46 @@
   "h": 248,
   "src": "ui/deck-desktop.png",
   "bal": [
-   0.0284,
-   0.129,
-   0.3912,
-   0.4153
+   0.0355,
+   0.1653,
+   0.3754,
+   0.3306
   ],
   "bet": [
-   0.4235,
-   0.129,
-   0.2319,
-   0.4153
+   0.429,
+   0.1653,
+   0.2177,
+   0.3306
   ],
   "win": [
-   0.6593,
-   0.129,
-   0.3123,
-   0.4153
+   0.6664,
+   0.1653,
+   0.2965,
+   0.3306
   ],
   "menu": [
-   0.03,
-   0.5645,
-   0.2303,
-   0.2742
+   0.0339,
+   0.5887,
+   0.22,
+   0.2258
   ],
   "minus": [
-   0.2666,
-   0.5645,
-   0.2303,
-   0.2742
+   0.2752,
+   0.5887,
+   0.2161,
+   0.2258
   ],
   "plus": [
-   0.5032,
-   0.5645,
-   0.2303,
-   0.2742
+   0.5071,
+   0.5887,
+   0.2208,
+   0.2258
   ],
   "sound": [
-   0.7397,
-   0.5645,
-   0.2303,
-   0.2742
+   0.7437,
+   0.5887,
+   0.2208,
+   0.2258
   ]
  },
  "deckPhone": {
@@ -1278,10 +1278,10 @@
    0.36
   ],
   "bal": [
-   0.1756,
-   0.11,
-   0.6489,
-   0.38
+   0.1833,
+   0.15,
+   0.6311,
+   0.29
   ],
   "sound": [
    0.83,
@@ -1290,16 +1290,16 @@
    0.36
   ],
   "bet": [
-   0.0311,
-   0.51,
-   0.4111,
-   0.38
+   0.0378,
+   0.55,
+   0.3944,
+   0.29
   ],
   "win": [
-   0.4478,
-   0.51,
-   0.5211,
-   0.38
+   0.4556,
+   0.55,
+   0.5033,
+   0.29
   ]
  },
  "iconMenu": {
@@ -1343,5 +1343,585 @@
    1.0757,
    0.5062
   ]
+ },
+ "wild_w_mark": {
+  "f": "wild_w_mark.webp",
+  "w": 360,
+  "h": 440,
+  "src": "layers/whisky-painted/w_mark.png",
+  "layer": "wild"
+ },
+ "ovTitle1": {
+  "f": "ov/title1.webp",
+  "w": 1303,
+  "h": 436,
+  "src": "overlay/title-hostile-takeover.webp"
+ },
+ "ovLine1": {
+  "f": "ov/line1.webp",
+  "w": 1181,
+  "h": 118,
+  "src": "overlay/title-hostile-takeover-line.webp"
+ },
+ "ovTitle2": {
+  "f": "ov/title2.webp",
+  "w": 1330,
+  "h": 702,
+  "src": "overlay/title-super-takeover.webp"
+ },
+ "ovLine2": {
+  "f": "ov/line2.webp",
+  "w": 1057,
+  "h": 131,
+  "src": "overlay/title-super-takeover-line.webp"
+ },
+ "ovTitle3": {
+  "f": "ov/title3.webp",
+  "w": 1973,
+  "h": 890,
+  "src": "overlay/title-epic-takeover.webp"
+ },
+ "ovLine3": {
+  "f": "ov/line3.webp",
+  "w": 973,
+  "h": 131,
+  "src": "overlay/title-epic-takeover-line.webp"
+ },
+ "ovPlate": {
+  "f": "ov/plate.webp",
+  "w": 1200,
+  "h": 360,
+  "src": "overlay/plate-banner.webp",
+  "slice": 150,
+  "gold": {
+   "top": 0.1872,
+   "h": 1.5911,
+   "space": 0.3005,
+   "g": {
+    "0": [
+     "0",
+     0.7241,
+     0.6059,
+     -0.0739
+    ],
+    "1": [
+     "1",
+     0.5714,
+     0.6059,
+     0
+    ],
+    "2": [
+     "2",
+     0.6749,
+     0.6059,
+     -0.0493
+    ],
+    "3": [
+     "3",
+     0.7044,
+     0.6059,
+     -0.064
+    ],
+    "4": [
+     "4",
+     0.7291,
+     0.6059,
+     -0.0788
+    ],
+    "5": [
+     "5",
+     0.6995,
+     0.6059,
+     -0.064
+    ],
+    "6": [
+     "6",
+     0.7143,
+     0.6059,
+     -0.069
+    ],
+    "7": [
+     "7",
+     0.67,
+     0.6059,
+     -0.0493
+    ],
+    "8": [
+     "8",
+     0.734,
+     0.6059,
+     -0.0788
+    ],
+    "9": [
+     "9",
+     0.7094,
+     0.6059,
+     -0.069
+    ],
+    "A": [
+     "A",
+     0.9754,
+     0.8473,
+     -0.0788
+    ],
+    "B": [
+     "B",
+     0.8768,
+     0.7488,
+     -0.0788
+    ],
+    "C": [
+     "C",
+     0.9754,
+     0.8473,
+     -0.0788
+    ],
+    "D": [
+     "D",
+     0.9852,
+     0.8571,
+     -0.0788
+    ],
+    "E": [
+     "E",
+     0.8571,
+     0.7291,
+     -0.0788
+    ],
+    "F": [
+     "F",
+     0.8571,
+     0.7291,
+     -0.0788
+    ],
+    "G": [
+     "G",
+     1.0148,
+     0.8867,
+     -0.0788
+    ],
+    "H": [
+     "H",
+     0.9557,
+     0.8276,
+     -0.0788
+    ],
+    "I": [
+     "I",
+     0.6059,
+     0.4778,
+     -0.0788
+    ],
+    "J": [
+     "J",
+     0.6404,
+     0.5123,
+     -0.0788
+    ],
+    "K": [
+     "K",
+     1.0197,
+     0.8916,
+     -0.0788
+    ],
+    "L": [
+     "L",
+     0.867,
+     0.7389,
+     -0.0788
+    ],
+    "M": [
+     "M",
+     1.266,
+     1.1379,
+     -0.0788
+    ],
+    "N": [
+     "N",
+     1.0099,
+     0.8818,
+     -0.0788
+    ],
+    "O": [
+     "O",
+     1.0197,
+     0.8916,
+     -0.0788
+    ],
+    "P": [
+     "P",
+     0.8768,
+     0.7488,
+     -0.0788
+    ],
+    "Q": [
+     "Q",
+     1.0197,
+     0.8916,
+     -0.0788
+    ],
+    "R": [
+     "R",
+     0.9655,
+     0.8374,
+     -0.0788
+    ],
+    "S": [
+     "S",
+     0.7094,
+     0.5813,
+     -0.0788
+    ],
+    "T": [
+     "T",
+     0.8719,
+     0.7438,
+     -0.0788
+    ],
+    "U": [
+     "U",
+     0.8966,
+     0.7685,
+     -0.0788
+    ],
+    "V": [
+     "V",
+     0.9507,
+     0.8227,
+     -0.0788
+    ],
+    "W": [
+     "W",
+     1.266,
+     1.1379,
+     -0.0788
+    ],
+    "X": [
+     "X",
+     1.0049,
+     0.8768,
+     -0.0788
+    ],
+    "Y": [
+     "Y",
+     0.9606,
+     0.8325,
+     -0.0788
+    ],
+    "Z": [
+     "Z",
+     0.798,
+     0.67,
+     -0.0788
+    ],
+    "x": [
+     "times",
+     0.6946,
+     0.5665,
+     -0.0788
+    ],
+    "$": [
+     "dollar",
+     0.7192,
+     0.5911,
+     -0.0788
+    ],
+    ".": [
+     "period",
+     0.399,
+     0.2709,
+     -0.0788
+    ],
+    ",": [
+     "comma",
+     0.399,
+     0.2709,
+     -0.0788
+    ]
+   }
+  }
+ },
+ "ovTag": {
+  "f": "ov/tag.webp",
+  "w": 240,
+  "h": 148,
+  "src": "overlay/plate-tag.webp",
+  "slice": 60
+ },
+ "ovYes": {
+  "f": "ov/yes.webp",
+  "w": 659,
+  "h": 118,
+  "src": "overlay/word-approved-green.webp"
+ },
+ "ovNo": {
+  "f": "ov/no.webp",
+  "w": 625,
+  "h": 117,
+  "src": "overlay/word-declined-red.webp"
+ },
+ "ovG_0": {
+  "f": "ov/g/0.webp",
+  "w": 147,
+  "h": 323,
+  "src": "overlay/glyphs/0.webp"
+ },
+ "ovG_1": {
+  "f": "ov/g/1.webp",
+  "w": 116,
+  "h": 323,
+  "src": "overlay/glyphs/1.webp"
+ },
+ "ovG_2": {
+  "f": "ov/g/2.webp",
+  "w": 137,
+  "h": 323,
+  "src": "overlay/glyphs/2.webp"
+ },
+ "ovG_3": {
+  "f": "ov/g/3.webp",
+  "w": 143,
+  "h": 323,
+  "src": "overlay/glyphs/3.webp"
+ },
+ "ovG_4": {
+  "f": "ov/g/4.webp",
+  "w": 148,
+  "h": 323,
+  "src": "overlay/glyphs/4.webp"
+ },
+ "ovG_5": {
+  "f": "ov/g/5.webp",
+  "w": 142,
+  "h": 323,
+  "src": "overlay/glyphs/5.webp"
+ },
+ "ovG_6": {
+  "f": "ov/g/6.webp",
+  "w": 145,
+  "h": 323,
+  "src": "overlay/glyphs/6.webp"
+ },
+ "ovG_7": {
+  "f": "ov/g/7.webp",
+  "w": 136,
+  "h": 323,
+  "src": "overlay/glyphs/7.webp"
+ },
+ "ovG_8": {
+  "f": "ov/g/8.webp",
+  "w": 149,
+  "h": 323,
+  "src": "overlay/glyphs/8.webp"
+ },
+ "ovG_9": {
+  "f": "ov/g/9.webp",
+  "w": 144,
+  "h": 323,
+  "src": "overlay/glyphs/9.webp"
+ },
+ "ovG_A": {
+  "f": "ov/g/A.webp",
+  "w": 198,
+  "h": 323,
+  "src": "overlay/glyphs/A.webp"
+ },
+ "ovG_B": {
+  "f": "ov/g/B.webp",
+  "w": 178,
+  "h": 323,
+  "src": "overlay/glyphs/B.webp"
+ },
+ "ovG_C": {
+  "f": "ov/g/C.webp",
+  "w": 198,
+  "h": 323,
+  "src": "overlay/glyphs/C.webp"
+ },
+ "ovG_D": {
+  "f": "ov/g/D.webp",
+  "w": 200,
+  "h": 323,
+  "src": "overlay/glyphs/D.webp"
+ },
+ "ovG_E": {
+  "f": "ov/g/E.webp",
+  "w": 174,
+  "h": 323,
+  "src": "overlay/glyphs/E.webp"
+ },
+ "ovG_F": {
+  "f": "ov/g/F.webp",
+  "w": 174,
+  "h": 323,
+  "src": "overlay/glyphs/F.webp"
+ },
+ "ovG_G": {
+  "f": "ov/g/G.webp",
+  "w": 206,
+  "h": 323,
+  "src": "overlay/glyphs/G.webp"
+ },
+ "ovG_H": {
+  "f": "ov/g/H.webp",
+  "w": 194,
+  "h": 323,
+  "src": "overlay/glyphs/H.webp"
+ },
+ "ovG_I": {
+  "f": "ov/g/I.webp",
+  "w": 123,
+  "h": 323,
+  "src": "overlay/glyphs/I.webp"
+ },
+ "ovG_J": {
+  "f": "ov/g/J.webp",
+  "w": 130,
+  "h": 323,
+  "src": "overlay/glyphs/J.webp"
+ },
+ "ovG_K": {
+  "f": "ov/g/K.webp",
+  "w": 207,
+  "h": 323,
+  "src": "overlay/glyphs/K.webp"
+ },
+ "ovG_L": {
+  "f": "ov/g/L.webp",
+  "w": 176,
+  "h": 323,
+  "src": "overlay/glyphs/L.webp"
+ },
+ "ovG_M": {
+  "f": "ov/g/M.webp",
+  "w": 257,
+  "h": 323,
+  "src": "overlay/glyphs/M.webp"
+ },
+ "ovG_N": {
+  "f": "ov/g/N.webp",
+  "w": 205,
+  "h": 323,
+  "src": "overlay/glyphs/N.webp"
+ },
+ "ovG_O": {
+  "f": "ov/g/O.webp",
+  "w": 207,
+  "h": 323,
+  "src": "overlay/glyphs/O.webp"
+ },
+ "ovG_P": {
+  "f": "ov/g/P.webp",
+  "w": 178,
+  "h": 323,
+  "src": "overlay/glyphs/P.webp"
+ },
+ "ovG_Q": {
+  "f": "ov/g/Q.webp",
+  "w": 207,
+  "h": 323,
+  "src": "overlay/glyphs/Q.webp"
+ },
+ "ovG_R": {
+  "f": "ov/g/R.webp",
+  "w": 196,
+  "h": 323,
+  "src": "overlay/glyphs/R.webp"
+ },
+ "ovG_S": {
+  "f": "ov/g/S.webp",
+  "w": 144,
+  "h": 323,
+  "src": "overlay/glyphs/S.webp"
+ },
+ "ovG_T": {
+  "f": "ov/g/T.webp",
+  "w": 177,
+  "h": 323,
+  "src": "overlay/glyphs/T.webp"
+ },
+ "ovG_U": {
+  "f": "ov/g/U.webp",
+  "w": 182,
+  "h": 323,
+  "src": "overlay/glyphs/U.webp"
+ },
+ "ovG_V": {
+  "f": "ov/g/V.webp",
+  "w": 193,
+  "h": 323,
+  "src": "overlay/glyphs/V.webp"
+ },
+ "ovG_W": {
+  "f": "ov/g/W.webp",
+  "w": 257,
+  "h": 323,
+  "src": "overlay/glyphs/W.webp"
+ },
+ "ovG_X": {
+  "f": "ov/g/X.webp",
+  "w": 204,
+  "h": 323,
+  "src": "overlay/glyphs/X.webp"
+ },
+ "ovG_Y": {
+  "f": "ov/g/Y.webp",
+  "w": 195,
+  "h": 323,
+  "src": "overlay/glyphs/Y.webp"
+ },
+ "ovG_Z": {
+  "f": "ov/g/Z.webp",
+  "w": 162,
+  "h": 323,
+  "src": "overlay/glyphs/Z.webp"
+ },
+ "ovG_times": {
+  "f": "ov/g/times.webp",
+  "w": 141,
+  "h": 323,
+  "src": "overlay/glyphs/times.webp"
+ },
+ "ovG_dollar": {
+  "f": "ov/g/dollar.webp",
+  "w": 146,
+  "h": 323,
+  "src": "overlay/glyphs/dollar.webp"
+ },
+ "ovG_period": {
+  "f": "ov/g/period.webp",
+  "w": 81,
+  "h": 323,
+  "src": "overlay/glyphs/period.webp"
+ },
+ "ovG_comma": {
+  "f": "ov/g/comma.webp",
+  "w": 81,
+  "h": 323,
+  "src": "overlay/glyphs/comma.webp"
+ },
+ "stoneCard": {
+  "f": "stoneCard.webp",
+  "w": 506,
+  "h": 346,
+  "src": "phaseS17/art/stone-card-A.png (cut from white, trimmed, 0.5x)"
+ },
+ "cardTicker": {
+  "f": "cardTicker.webp",
+  "w": 804,
+  "h": 1323,
+  "src": "internal (magenta keyed, despilled, trimmed)"
+ },
+ "cardTakeover": {
+  "f": "cardTakeover.webp",
+  "w": 824,
+  "h": 1323,
+  "src": "internal (magenta keyed, despilled, trimmed)"
+ },
+ "cardMaxwin": {
+  "f": "cardMaxwin.webp",
+  "w": 805,
+  "h": 1323,
+  "src": "internal (magenta keyed, despilled, trimmed)"
  }
 }

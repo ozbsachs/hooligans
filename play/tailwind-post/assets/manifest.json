@@ -1,0 +1,1551 @@
+[
+  {
+    "prompt": "Keep this exact wide 2560x1440 scene pixel-aligned including all three airships, skyline, dock, windsock and parcels. Change only the time to midnight. Quiet dark indigo and plum sky with a crescent moon at upper right, warm amber lanterns hanging under the right awning, town windows lit in warm gold. No stars. Dark low contrast centre. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full bleed eye level composition. Keep contrast restrained. No characters, symbols, reels, border, words or UI.",
+    "inputs": [
+      "bg-sources/bg_land.png"
+    ],
+    "description": "Night flight over the lantern-lit cargo dock",
+    "source": "bg-sources/bg_bonus_land.png",
+    "path": "bg/bg_bonus_land.png",
+    "size": [
+      2560,
+      1440
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Keep this exact tall 1440x2560 portrait scene pixel-aligned including all three airships, skyline, dock, windsock and parcels. Change only the time to midnight. Quiet dark indigo and plum sky with a crescent moon at upper right, warm amber lanterns hanging under the right awning, town windows lit in warm gold. No stars. Dark low contrast upper middle. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full bleed eye level composition. Keep contrast restrained. No characters, symbols, reels, border, words or UI.",
+    "inputs": [
+      "bg-sources/bg_port.png"
+    ],
+    "description": "Night flight above the town and lantern-lit dock",
+    "source": "bg-sources/bg_bonus_port.png",
+    "path": "bg/bg_bonus_port.png",
+    "size": [
+      1440,
+      2560
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Repaint the supplied skyport from inside its secret high-security mail vault hangar, 2560x1440 landscape. Match exactly the line weight and style. Keep the familiar wood landing platform and parcels low right. Replace the vista with a dark, vast, calm, deep plum steel hangar interior and an enormous circular brass-rimmed closed vault door in shadow. Huge industrial brass gears and teal steel beams only on extreme edges. A single black and gold strapped secret parcel near right edge, warm directional sunlight spilling through a high left arched window showing a distant airship. Keep center very dark, mostly empty. No extra ornaments. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full bleed eye level composition. Keep contrast restrained. No characters, symbols, reels, border, words or UI.",
+    "inputs": [
+      "bg-sources/bg_land.png"
+    ],
+    "description": "Secret mail vault inside the hangar",
+    "source": "bg-sources/bg_hidden_land.png",
+    "path": "bg/bg_hidden_land.png",
+    "size": [
+      2560,
+      1440
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Recompose this exact secret vault hangar painting for a tall 1440x2560 portrait background. Maintain the broad planes of the closed circular vault door, very dark and unobtrusive in the upper middle. Keep the arched window with a tiny airship at the extreme top left. Huge gears frame the edges, black and gold parcel on the vacant landing dock at bottom right. Same ink, shading and colours. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full bleed eye level composition. Keep contrast restrained. No characters, symbols, reels, border, words or UI.",
+    "inputs": [
+      "bg-sources/bg_hidden_land.png"
+    ],
+    "description": "Secret mail vault behind the lower cargo platform",
+    "source": "bg-sources/bg_hidden_port.png",
+    "path": "bg/bg_hidden_port.png",
+    "size": [
+      1440,
+      2560
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Edit the supplied sunset skyport painting into a 2560x1440 wide background. Remove the red panda pilot completely including scarf and tail. Repaint the space behind him. Keep the empty wood dock floor and rail on the right, left red striped airship, seaside cliff towns, awning and cargo parcels. Clear the central 55 percent for calm dark teal distant shadowed mountain planes with very little detail. Keep the strongest colours near the left and right edges. Simplify shapes and strengthen ink. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full bleed eye level composition. Keep contrast restrained. No characters, symbols, reels, border, words or UI.",
+    "inputs": [
+      "masters/world.png"
+    ],
+    "description": "Sunset cargo dock above the cliffside skyport",
+    "source": "bg-sources/bg_land.png",
+    "path": "bg/bg_land.png",
+    "size": [
+      2560,
+      1440
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Recompose this exact sunset skyport scene as a tall 1440x2560 portrait painting. Fit the whole striped airship in the upper left corner. Keep the upper middle dark and open with a calm teal sky and distant mountains. Cluster the town at bottom left, and keep the vacant landing dock for the pilot and parcels at bottom right. Same shapes, colours, ink, shading. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full bleed eye level composition. Keep contrast restrained. No characters, symbols, reels, border, words or UI.",
+    "inputs": [
+      "bg-sources/bg_land.png"
+    ],
+    "description": "Sunset cargo dock with a tall expanse of open sky",
+    "source": "bg-sources/bg_port.png",
+    "path": "bg/bg_port.png",
+    "size": [
+      1440,
+      2560
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Composite 13 symbols at 160 pixels over the central landscape crop.",
+    "inputs": [
+      "assets/bg/bg_land.png",
+      "assets/symbols/"
+    ],
+    "description": "Reel size review contact.png",
+    "path": "contact.png",
+    "size": [
+      800,
+      480
+    ],
+    "alpha": "no",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "prompt": "Composite 13 symbols at 160 pixels over the central landscape crop. Convert to greyscale.",
+    "inputs": [
+      "assets/bg/bg_land.png",
+      "assets/symbols/"
+    ],
+    "description": "Reel size review contact_grey.png",
+    "path": "contact_grey.png",
+    "size": [
+      800,
+      480
+    ],
+    "alpha": "no",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "prompt": "Horizontal widescreen 16:9 full bleed. Replace scene with a blank dark teal enamel destination sign covering middle 65% of image with brass wing corners, flanked by golden tickets and airships lifting off against a peach sky. No pilot. Empty centre for overlay. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/splash_1.png"
+    ],
+    "description": "Night Mail start plate",
+    "path": "feature/bonus_intro.png",
+    "size": [
+      1600,
+      900
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Horizontal widescreen 16:9 full bleed. Replace scene with a grand empty dark teal scoreboard taking middle 65%, brass edged, overflowing bags of gold along bottom, striped dirigible docking by lantern light in blue twilight. No characters. Empty centre for overlay. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/splash_1.png"
+    ],
+    "description": "Night Mail total plate",
+    "path": "feature/bonus_outro.png",
+    "size": [
+      1600,
+      900
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Vertical 3:4. Keep identical frame. Replace art with a flat blank deep teal lacquer notice board with two crossed gold blank boarding tickets pinned at very top, airmail envelopes tucked at bottom corners only. Leave central 70 percent clear for UI. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/splash_1.png"
+    ],
+    "description": "Free spins purchase confirmation",
+    "path": "feature/buy_card.png",
+    "size": [
+      720,
+      960
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Draw a puffy cream cloud with a large central billow, clustered smaller curls and a cool turquoise underside. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Isolate on a transparent 128 \u00d7 128 canvas.",
+    "description": "Hand-drawn vector particle, cloud puff",
+    "inputs": [
+      "fx-sources/cloud_puff.svg"
+    ],
+    "source": "fx-sources/draw.py",
+    "path": "feature/fx/cloud_puff.png",
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "prompt": "Draw a round honey brass coin with a milled lower edge and a stamped folded paper aeroplane crest. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Isolate on a transparent 128 \u00d7 128 canvas.",
+    "description": "Hand-drawn vector particle, coin",
+    "inputs": [
+      "fx-sources/coin.svg"
+    ],
+    "source": "fx-sources/draw.py",
+    "path": "feature/fx/coin.png",
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "prompt": "Draw a curling cream scrap of airmail paper with one vermilion stripe and an amber fold. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Isolate on a transparent 128 \u00d7 128 canvas.",
+    "description": "Hand-drawn vector particle, paper scrap",
+    "inputs": [
+      "fx-sources/paper_scrap.svg"
+    ],
+    "source": "fx-sources/draw.py",
+    "path": "feature/fx/paper_scrap.png",
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "prompt": "Draw a narrow four-point courier glint with concave sides, amber edge and cream centre. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Isolate on a transparent 128 \u00d7 128 canvas.",
+    "description": "Hand-drawn vector particle, spark",
+    "inputs": [
+      "fx-sources/spark.svg"
+    ],
+    "source": "fx-sources/draw.py",
+    "path": "feature/fx/spark.png",
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "prompt": "Draw a gold five-point star with a folded bevel, bright upper-left facets and darker amber undersides. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Isolate on a transparent 128 \u00d7 128 canvas.",
+    "description": "Hand-drawn vector particle, star",
+    "inputs": [
+      "fx-sources/star.svg"
+    ],
+    "source": "fx-sources/draw.py",
+    "path": "feature/fx/star.png",
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "prompt": "Horizontal widescreen 16:9 full bleed. Replace scene with a massive brass circular safe door swung open left revealing mountains of gold and a black parcel with red ribbon in the secret airship hangar, teal shadows, no characters. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/splash_1.png"
+    ],
+    "description": "Locked Hold reveal",
+    "path": "feature/hidden_reveal.png",
+    "size": [
+      1600,
+      900
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Create a vertical 3:4 fully painted framed illustration for a sky courier adventure. The red panda pilot in the reference leans exuberantly from a single striped red and cream dirigible gondola waving a fan of three blank golden boarding passes above sunset cliff towns. Strong diagonal closeup, wind in scarf. Narrow continuous flat teal lacquer border with clipped brass corner guards flush to all four canvas edges. No lettering or marks. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "masters/world.png",
+      "masters/pilot.png"
+    ],
+    "description": "Night Mail free spins",
+    "path": "feature/splash_1.png",
+    "size": [
+      720,
+      960
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Vertical 3:4. Preserve exact narrow frame. Replace scene with closeup of a leather gloved paw thrusting a brass throttle forward to twin upward arrow chevrons. A racing red striped airship banking upward behind against teal sky. No pilot face. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/splash_1.png"
+    ],
+    "description": "Priority Dispatch ante",
+    "path": "feature/splash_2.png",
+    "size": [
+      720,
+      960
+    ],
+    "alpha": "no"
+  },
+  {
+    "prompt": "Vertical 3:4. Preserve exact narrow frame. Replace scene with a mysterious black lacquer parcel with huge brass lock and red ribbon on a plinth before a closed round vault door in a shadowy teal airship hangar. No characters. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/splash_1.png"
+    ],
+    "description": "Locked Hold mystery bonus",
+    "path": "feature/splash_3.png",
+    "size": [
+      720,
+      960
+    ],
+    "alpha": "no"
+  },
+  {
+    "description": "Goggles down",
+    "prompt": "Edit only this exact red panda courier's pose. Anticipation pose. Pull his two goggles down over his eyes, leave NO goggles atop cap. Lean forward slightly toward screen left with focused expression. Preserve the entire lower half from the belt down pixel-identically, same foot positions, dimensions, clothing, bag and stripes, same scale and placement. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full body on square 1536 by 1536 transparent canvas. All extremities within margins, no extra objects, ground or shadow.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "path": "mascot/anticipation.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": "yes"
+  },
+  {
+    "description": "Double fist cheer",
+    "prompt": "Edit only this exact red panda courier's pose. Huge celebration pose. Both arms thrown up in a wide victorious V, eyes squeezed shut and mouth wide in ecstatic laughter. Preserve the entire lower half from the belt down pixel-identically, same foot positions, dimensions, clothing, bag and stripes, same scale and placement. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full body on square 1536 by 1536 transparent canvas. All extremities within margins, no extra objects, ground or shadow.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "path": "mascot/bigwin.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": "yes"
+  },
+  {
+    "description": "Idle courier",
+    "prompt": "No generation. Idle courier from the approved pilot with edge cleanup and registration.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "path": "mascot/idle.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": "yes"
+  },
+  {
+    "description": "Idle layer, coat, neck wrap, satchel and fixed boots (back to front, layer 4 of 4)",
+    "prompt": "No generation. Idle layer, coat, neck wrap, satchel and fixed boots from the approved pilot with edge cleanup and registration.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "path": "mascot/mascot_body.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": "yes"
+  },
+  {
+    "description": "Idle layer, pilot head, pivot (450,322) (back to front, layer 3 of 4)",
+    "prompt": "No generation. Idle layer, pilot head, pivot (450,322) from the approved pilot with edge cleanup and registration.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "path": "mascot/mascot_head.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": "yes"
+  },
+  {
+    "description": "Idle layer, trailing scarf, pivot (552,371) (back to front, layer 2 of 4)",
+    "prompt": "No generation. Idle layer, trailing scarf, pivot (552,371) from the approved pilot with edge cleanup and registration.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "path": "mascot/mascot_scarf.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": "yes"
+  },
+  {
+    "description": "Idle layer, behind satchel, pivot (609,660) (back to front, layer 1 of 4)",
+    "prompt": "No generation. Idle layer, behind satchel, pivot (609,660) from the approved pilot with edge cleanup and registration.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "path": "mascot/mascot_tail.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": "yes"
+  },
+  {
+    "description": "Single fist pump",
+    "prompt": "Edit only this exact red panda courier's pose. Win pose. Raise just his screen-left arm in an excited fist pump, mouth open in a confident grin, other hand on hip. Preserve the entire lower half from the belt down pixel-identically, same foot positions, dimensions, clothing, bag and stripes, same scale and placement. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Full body on square 1536 by 1536 transparent canvas. All extremities within margins, no extra objects, ground or shadow.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "path": "mascot/win.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": "yes"
+  },
+  {
+    "description": "Pocket Airship",
+    "prompt": "Design one premium slot symbol from our two reference images. A plump pocket-size red and cream striped courier airship, huge round brass nose cap on left, compact teal gondola with two gold portholes, simple red tail fins. Slight high angle three-quarter front view, tilted upwards toward left. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/world.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h1_detail: Translate 6 px right and 4 px up and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h1.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h1_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Pocket Airship base under brass nose highlight",
+    "prompt": "Design one premium slot symbol from our two reference images. A plump pocket-size red and cream striped courier airship, huge round brass nose cap on left, compact teal gondola with two gold portholes, simple red tail fins. Slight high angle three-quarter front view, tilted upwards toward left. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/world.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h1_detail: Translate 6 px right and 4 px up and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h1_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h1_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Pocket Airship moving brass nose highlight",
+    "prompt": "Design one premium slot symbol from our two reference images. A plump pocket-size red and cream striped courier airship, huge round brass nose cap on left, compact teal gondola with two gold portholes, simple red tail fins. Slight high angle three-quarter front view, tilted upwards toward left. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/world.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h1_detail: Translate 6 px right and 4 px up and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h1_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h1_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Pilot Goggles",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a pair of the red panda pilot's flight goggles alone. Oversized twin sea-glass turquoise lenses with thick brass rims and cream diagonal shine streaks, dark leather strap behind them. No cap. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h2_detail: Slide both 5 px down-right and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h2.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h2_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Pilot Goggles base under paired white lens reflections",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a pair of the red panda pilot's flight goggles alone. Oversized twin sea-glass turquoise lenses with thick brass rims and cream diagonal shine streaks, dark leather strap behind them. No cap. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h2_detail: Slide both 5 px down-right and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h2_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h2_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Pilot Goggles moving paired white lens reflections",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a pair of the red panda pilot's flight goggles alone. Oversized twin sea-glass turquoise lenses with thick brass rims and cream diagonal shine streaks, dark leather strap behind them. No cap. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h2_detail: Slide both 5 px down-right and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h2_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h2_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Brass Compass",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a circular brass pocket compass alone with top loop, teal dial with four plain tick marks, a single chunky red and cream compass needle with brass central pivot. No letters, no symbols, no numbers, no compass rose, no chain. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h3_detail: Swing 12 degrees either way around (254,294) over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h3.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h3_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Brass Compass base under compass needle",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a circular brass pocket compass alone with top loop, teal dial with four plain tick marks, a single chunky red and cream compass needle with brass central pivot. No letters, no symbols, no numbers, no compass rose, no chain. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h3_detail: Swing 12 degrees either way around (254,294) over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h3_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h3_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Brass Compass moving compass needle",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a circular brass pocket compass alone with top loop, teal dial with four plain tick marks, a single chunky red and cream compass needle with brass central pivot. No letters, no symbols, no numbers, no compass rose, no chain. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h3_detail: Swing 12 degrees either way around (254,294) over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h3_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h3_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Mail Satchel",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a chestnut saddle leather courier's satchel alone, broad curved flap, a chunky golden buckle centred on its strap and two cream envelopes sticking out at jaunty angles from top, no shoulder strap. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h4_detail: Rock 15 degrees either way around (205,400) over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h4.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h4_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Mail Satchel base under turquoise clasp",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a chestnut saddle leather courier's satchel alone, broad curved flap, a chunky golden buckle centred on its strap and two cream envelopes sticking out at jaunty angles from top, no shoulder strap. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h4_detail: Rock 15 degrees either way around (205,400) over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h4_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h4_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Mail Satchel moving turquoise clasp",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a chestnut saddle leather courier's satchel alone, broad curved flap, a chunky golden buckle centred on its strap and two cream envelopes sticking out at jaunty angles from top, no shoulder strap. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h4_detail: Rock 15 degrees either way around (205,400) over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h4_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h4_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Sealed Parcel",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a square wrapped delivery parcel alone made from golden tan kraft paper with intersecting teal ribbon and a large vermilion red circular wax seal on its front, embossed with a raised simple heart. No bow. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h5_detail: Pulse to 108% around (207,291) and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h5.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h5_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Sealed Parcel base under embossed heart",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a square wrapped delivery parcel alone made from golden tan kraft paper with intersecting teal ribbon and a large vermilion red circular wax seal on its front, embossed with a raised simple heart. No bow. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h5_detail: Pulse to 108% around (207,291) and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h5_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h5_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Sealed Parcel moving embossed heart",
+    "prompt": "Edit the first reference, keeping exactly its illustration style, line weight, lighting, proportion and palette. Replace the entire airship with a square wrapped delivery parcel alone made from golden tan kraft paper with intersecting teal ribbon and a large vermilion red circular wax seal on its front, embossed with a raised simple heart. No bow. One premium slot symbol. Slight high angle three-quarter front view. Simplify into candy-chunky iconic proportions, thick dark outer ink like a screen print, readable at 64px. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects. Square, isolated on transparent background, centred, fill 80%. No character, airship, ground shadow, scenery, frame, lettering or extra ornament.",
+    "inputs": [
+      "masters/highs/h1.png",
+      "masters/pilot.png"
+    ],
+    "motion": "h5_detail: Pulse to 108% around (207,291) and back over a 4600 ms idle with 2% parent lift and 100 ms detail lag. Land 1000 ms with 6% squash in 90 ms, lift, hold 500 ms and settle. Win 2500 ms with two 400 ms detail accents and return to rest.",
+    "path": "symbols/h5_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/h5_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "prompt": "Keep the identical outline, lighting and style of the reference but replace the entire subject with one mysterious near black lacquered cube parcel with broad ornate gold straps, a large gold padlock with keyhole in front and crimson ribbon bow on top. Three quarter front slightly high angle. Square isolated object on transparent background at 80 percent. No other objects, face, frame or ground shadow. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/wild.png"
+    ],
+    "description": "hidden composite",
+    "motion": "Padlock rocks 5 degrees each way around the shackle over 800 ms",
+    "pivot": [
+      210,
+      241
+    ],
+    "path": "symbols/hidden.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/hidden_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "prompt": "Keep the identical outline, lighting and style of the reference but replace the entire subject with one mysterious near black lacquered cube parcel with broad ornate gold straps, a large gold padlock with keyhole in front and crimson ribbon bow on top. Three quarter front slightly high angle. Square isolated object on transparent background at 80 percent. No other objects, face, frame or ground shadow. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/wild.png"
+    ],
+    "description": "hidden body",
+    "motion": "Padlock rocks 5 degrees each way around the shackle over 800 ms",
+    "pivot": [
+      210,
+      241
+    ],
+    "path": "symbols/hidden_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/hidden_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "prompt": "Keep the identical outline, lighting and style of the reference but replace the entire subject with one mysterious near black lacquered cube parcel with broad ornate gold straps, a large gold padlock with keyhole in front and crimson ribbon bow on top. Three quarter front slightly high angle. Square isolated object on transparent background at 80 percent. No other objects, face, frame or ground shadow. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/wild.png"
+    ],
+    "description": "hidden detail",
+    "motion": "Padlock rocks 5 degrees each way around the shackle over 800 ms",
+    "pivot": [
+      210,
+      241
+    ],
+    "path": "symbols/hidden_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/hidden_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "Carved A composite",
+    "prompt": "Hand-cut rank A from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #F65B2D. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l1.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l1_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved A body",
+    "prompt": "Hand-cut rank A from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #F65B2D. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l1_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l1_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved A detail",
+    "prompt": "Hand-cut rank A from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #F65B2D. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l1_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l1_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved K composite",
+    "prompt": "Hand-cut rank K from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #FFAB25. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l2.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l2_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved K body",
+    "prompt": "Hand-cut rank K from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #FFAB25. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l2_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l2_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved K detail",
+    "prompt": "Hand-cut rank K from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #FFAB25. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l2_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l2_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Q composite",
+    "prompt": "Hand-cut rank Q from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #16A9A9. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l3.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l3_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Q body",
+    "prompt": "Hand-cut rank Q from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #16A9A9. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l3_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l3_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Q detail",
+    "prompt": "Hand-cut rank Q from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #16A9A9. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l3_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l3_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved J composite",
+    "prompt": "Hand-cut rank J from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #E65D37. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l4.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l4_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved J body",
+    "prompt": "Hand-cut rank J from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #E65D37. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l4_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l4_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved J detail",
+    "prompt": "Hand-cut rank J from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #E65D37. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l4_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l4_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved 10 composite",
+    "prompt": "Hand-cut rank 10 from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #1E90A7. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l5.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l5_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved 10 body",
+    "prompt": "Hand-cut rank 10 from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #1E90A7. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l5_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l5_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved 10 detail",
+    "prompt": "Hand-cut rank 10 from the shared A profile in ranks.py. Dark casting, brass chamfer, paired rivets and faceted enamel #1E90A7. Upper bevel highlights isolated at full registration. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "ranks.py",
+      "assets/symbols/l1.png"
+    ],
+    "motion": "Upper bevel highlights hold on land, then fade from 100 to 35 to 100 percent over 700 ms on win.",
+    "path": "symbols/l5_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/l5_detail.png",
+    "idle": "Hold still",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest.",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "prompt": "Keep the identical outline, lighting and style of the reference but replace the entire subject with one oversized brilliant gold airship boarding ticket tilted diagonally up right, with deep semicircular notches in both ends and one big embossed red dirigible silhouette in the middle, no writing or numbers. Three quarter front slightly high angle. Square isolated object on transparent background at 80 percent. No other objects, face, frame or ground shadow. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/wild.png"
+    ],
+    "description": "scatter composite",
+    "motion": "Dirigible stamp rises 5 px and pitches 3 degrees over 400 ms then returns",
+    "pivot": [
+      245,
+      246
+    ],
+    "path": "symbols/scatter.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/scatter_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "prompt": "Keep the identical outline, lighting and style of the reference but replace the entire subject with one oversized brilliant gold airship boarding ticket tilted diagonally up right, with deep semicircular notches in both ends and one big embossed red dirigible silhouette in the middle, no writing or numbers. Three quarter front slightly high angle. Square isolated object on transparent background at 80 percent. No other objects, face, frame or ground shadow. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/wild.png"
+    ],
+    "description": "scatter body",
+    "motion": "Dirigible stamp rises 5 px and pitches 3 degrees over 400 ms then returns",
+    "pivot": [
+      245,
+      246
+    ],
+    "path": "symbols/scatter_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/scatter_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "prompt": "Keep the identical outline, lighting and style of the reference but replace the entire subject with one oversized brilliant gold airship boarding ticket tilted diagonally up right, with deep semicircular notches in both ends and one big embossed red dirigible silhouette in the middle, no writing or numbers. Three quarter front slightly high angle. Square isolated object on transparent background at 80 percent. No other objects, face, frame or ground shadow. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "source/wild.png"
+    ],
+    "description": "scatter detail",
+    "motion": "Dirigible stamp rises 5 px and pitches 3 degrees over 400 ms then returns",
+    "pivot": [
+      245,
+      246
+    ],
+    "path": "symbols/scatter_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/scatter_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "prompt": "Square transparent reel symbol. Isolate just this exact smiling red panda pilot head, ears, goggles and yellow scarf knot as a bold head emblem with two short outstretched golden wings. Three quarter front slight high angle. Fill 80 percent. No body, plaque, ground shadow or frame. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "description": "wild composite",
+    "motion": "Goggle reflection slides 4 px along the lens, returns over 800 ms",
+    "pivot": [
+      266,
+      101
+    ],
+    "path": "symbols/wild.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/wild_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "prompt": "Square transparent reel symbol. Isolate just this exact smiling red panda pilot head, ears, goggles and yellow scarf knot as a bold head emblem with two short outstretched golden wings. Three quarter front slight high angle. Fill 80 percent. No body, plaque, ground shadow or frame. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "description": "wild body",
+    "motion": "Goggle reflection slides 4 px along the lens, returns over 800 ms",
+    "pivot": [
+      266,
+      101
+    ],
+    "path": "symbols/wild_body.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/wild_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "prompt": "Square transparent reel symbol. Isolate just this exact smiling red panda pilot head, ears, goggles and yellow scarf knot as a bold head emblem with two short outstretched golden wings. Three quarter front slight high angle. Fill 80 percent. No body, plaque, ground shadow or frame. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "masters/pilot.png"
+    ],
+    "description": "wild detail",
+    "motion": "Goggle reflection slides 4 px along the lens, returns over 800 ms",
+    "pivot": [
+      266,
+      101
+    ],
+    "path": "symbols/wild_detail.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha": "yes",
+    "moving_layer": "symbols/wild_detail.png",
+    "idle": "4600 ms staggered breath, 2% lift, detail lags 100 ms.",
+    "land": "1000 ms, compress 6% in 90 ms, lift, hold 500 ms, settle.",
+    "win": "2500 ms, accent detail and return to rest."
+  },
+  {
+    "description": "128 px corner_tl from skyport frame.",
+    "prompt": "128 px corner_tl from skyport frame. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "assets/ui/reel_frame.png"
+    ],
+    "path": "ui/frame_corner_tl.png",
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "128 px edge_left from skyport frame.",
+    "prompt": "128 px edge_left from skyport frame. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "assets/ui/reel_frame.png"
+    ],
+    "path": "ui/frame_edge_left.png",
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "128 px edge_top from skyport frame.",
+    "prompt": "128 px edge_top from skyport frame. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "assets/ui/reel_frame.png"
+    ],
+    "path": "ui/frame_edge_top.png",
+    "size": [
+      128,
+      128
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab blank for separate icons.",
+    "prompt": "Carved Slab blank for separate icons. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/_blank-square.png"
+    ],
+    "path": "ui/kit/_blank-square.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab ante_off in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab ante_off in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/_blank-square.png"
+    ],
+    "path": "ui/kit/ante_off.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab ante_on in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab ante_on in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/_blank-square.png"
+    ],
+    "path": "ui/kit/ante_on.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab auto in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab auto in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/auto.png"
+    ],
+    "path": "ui/kit/auto.png",
+    "size": [
+      140,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab buyh in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab buyh in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/buyh.png"
+    ],
+    "path": "ui/kit/buyh.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_ante_off in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_ante_off in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/_blank-square.png"
+    ],
+    "path": "ui/kit/icon_ante_off.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_ante_on in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_ante_on in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/_blank-square.png"
+    ],
+    "path": "ui/kit/icon_ante_on.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_auto in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_auto in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/auto.png"
+    ],
+    "path": "ui/kit/icon_auto.png",
+    "size": [
+      140,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_buyh in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_buyh in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/buyh.png"
+    ],
+    "path": "ui/kit/icon_buyh.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_menu in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_menu in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/menu.png"
+    ],
+    "path": "ui/kit/icon_menu.png",
+    "size": [
+      141,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_minus in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_minus in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/minus.png"
+    ],
+    "path": "ui/kit/icon_minus.png",
+    "size": [
+      140,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_plus in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_plus in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/plus.png"
+    ],
+    "path": "ui/kit/icon_plus.png",
+    "size": [
+      141,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_sound in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_sound in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/sound.png"
+    ],
+    "path": "ui/kit/icon_sound.png",
+    "size": [
+      141,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_spin in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_spin in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/spin.png"
+    ],
+    "path": "ui/kit/icon_spin.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab icon_turbo in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab icon_turbo in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/turbo.png"
+    ],
+    "path": "ui/kit/icon_turbo.png",
+    "size": [
+      140,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab menu in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab menu in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/menu.png"
+    ],
+    "path": "ui/kit/menu.png",
+    "size": [
+      141,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab minus in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab minus in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/minus.png"
+    ],
+    "path": "ui/kit/minus.png",
+    "size": [
+      140,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab plus in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab plus in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/plus.png"
+    ],
+    "path": "ui/kit/plus.png",
+    "size": [
+      141,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab sound in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab sound in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/sound.png"
+    ],
+    "path": "ui/kit/sound.png",
+    "size": [
+      141,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab spin in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab spin in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/spin.png"
+    ],
+    "path": "ui/kit/spin.png",
+    "size": [
+      290,
+      289
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Carved Slab turbo in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry.",
+    "prompt": "Carved Slab turbo in teal and brass. recolor.py 186 38 1.1 0.96 1.08 1.05. Wordless spin and toggle geometry. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [
+      "../50-slot-ui-kits/carved-slab/neutral/turbo.png"
+    ],
+    "path": "ui/kit/turbo.png",
+    "size": [
+      140,
+      140
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Flat logo_plate with lacquered teal wood rails, brass guards and rivets.",
+    "prompt": "Flat logo_plate with lacquered teal wood rails, brass guards and rivets. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [],
+    "path": "ui/logo_plate.png",
+    "size": [
+      1200,
+      400
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Flat panel with lacquered teal wood rails, brass guards and rivets.",
+    "prompt": "Flat panel with lacquered teal wood rails, brass guards and rivets. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [],
+    "path": "ui/panel.png",
+    "size": [
+      540,
+      144
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Dark teal well with subtle horizontal wood grain.",
+    "prompt": "Dark teal well with subtle horizontal wood grain. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [],
+    "path": "ui/reel_bg.png",
+    "size": [
+      1200,
+      960
+    ],
+    "alpha": "no",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  },
+  {
+    "description": "Flat reel_frame with lacquered teal wood rails, brass guards and rivets.",
+    "prompt": "Flat reel_frame with lacquered teal wood rails, brass guards and rivets. Painted cartoon skyport art with chunky silhouettes and thick plum ink #291C35 contours twice the inner line weight. Three crisp cel steps, warm upper-left key and cool right rim. Deep teal #12606A lacquer, sea glass #65D4CF, vermilion #E85432, honey brass #FFB635, cream #FFF0C2 and saddle leather #924428. Use broad planes and small hard highlights. No text, glow, sparkles, flares, tile, grain or photo effects.",
+    "inputs": [],
+    "path": "ui/reel_frame.png",
+    "size": [
+      1400,
+      1150
+    ],
+    "alpha": "yes",
+    "method": "Direct construction. Prompt field records the drawing or assembly instructions."
+  }
+]
