@@ -5486,7 +5486,7 @@ const test=location.search.includes('test'),testSeed=new URLSearchParams(locatio
 let busy=false,seedCount=0,start=performance.now(),played=0,lastTime=start,ci=0,idx=0,wait=0,plan,paid=true,loaded=0,dirty=true,freeze=false,demo=false
 let hover='',pressed='',count=0,preview=null
 window.ART={}
-const M={t:0,phase:'load',auto:0,count:10,mobile:false,bet:1,balance:1000000,mode:'base',sound:true,music:80,effects:80,turbo:false,superTurbo:false,speed:0,speedLabel:'Normal',speedAt:-5000,panel:'',bets,slider,factor,affords,low:matchMedia('(prefers-reduced-motion:reduce)').matches,page:0,skipIntro:false,selected:'beach',test,board:D.initial,last:0,round:null,btn,now:start}
+const M={t:0,phase:'load',auto:0,count:10,mobile:false,bet:1,balance:10000000,mode:'base',sound:true,music:80,effects:80,turbo:false,superTurbo:false,speed:0,speedLabel:'Normal',speedAt:-5000,panel:'',bets,slider,factor,affords,low:matchMedia('(prefers-reduced-motion:reduce)').matches,page:0,skipIntro:false,selected:'beach',test,board:D.initial,last:0,round:null,btn,now:start}
 const speeds=['Normal','Turbo','Super Turbo'],channels=['music','effects']
 const restore={music:80,effects:80}
 try{
@@ -5735,7 +5735,7 @@ function action(id){
   focus('play')
  }
  else if(id==='return'&&M.phase==='summary'){S.cancel();home()}
- else if(id==='refill'){M.balance=1000000;focus('idle')}
+ else if(id==='refill'){M.balance=10000000;focus('idle')}
  else if(id.startsWith('dev-')&&test)begin(id.slice(4),true)
  else if(id.startsWith('page'))M.page=+id.slice(4)
  else if(id.startsWith('count'))M.count=+id.slice(5)
