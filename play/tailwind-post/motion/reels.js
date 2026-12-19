@@ -77,11 +77,11 @@
     return discs[key]=c;
   }
   const STAG=70;
-  // Line win: spring to ~1.14x with a lift, settle to ~1.06x, then breathe.
+  // Line win (v10 H1): a damped spring to ~1.21x, settling at ~1.16x, then a slow breathe. Staggered along the line by STAG.
   function linePop(age){
-    const rise=ease(age/110),fall=smooth((age-110)/190),hold=clamp((age-330)/160);
-    const wave=hold*Math.sin((age-330)*.011);
-    return [1+.14*rise-.08*fall+.016*wave,rise-.45*fall+.1*wave];
+    const sp=1-Math.exp(-age/110)*Math.cos(age*.021),hold=clamp((age-420)/160);
+    const wave=hold*Math.sin((age-420)*.011);
+    return [1+.17*sp+.018*wave,.8*sp-.1+.12*wave];
   }
   // Ticket celebration: bounce, a few degrees of wiggle, held light.
   function ticketPop(age){
@@ -103,8 +103,8 @@
   function rayBurst(){
     if(rayArt)return rayArt;
     const S=256,c=sheet(S),g=c.getContext('2d'),n=14,h=S/2;
-    const r=g.createRadialGradient(h,h,S*.05,h,h,h);
-    r.addColorStop(0,'rgba(255,244,180,1)');r.addColorStop(.6,'rgba(255,196,80,.8)');r.addColorStop(1,'rgba(255,150,40,0)');
+    const r=g.createRadialGradient(0,0,S*.05,0,0,h);   // v13: centred on the burst (the context is translated before the fill)
+    r.addColorStop(0,'rgba(255,244,180,.9)');r.addColorStop(.45,'rgba(255,206,96,.5)');r.addColorStop(.8,'rgba(255,170,60,.12)');r.addColorStop(1,'rgba(255,150,40,0)');
     g.fillStyle=r;g.translate(h,h);
     for(let i=0;i<n;i++){
       g.beginPath();g.moveTo(0,0);g.arc(0,0,h,i*tau/n-tau/n*.27,i*tau/n+tau/n*.27);g.closePath();g.fill();
@@ -135,7 +135,12 @@
   }
   const parts=Object.create(null), exposures=Object.create(null);
   const ids=['h1','h2','h3','h4','h5','wild','hidden','scatter','l1','l2','l3','l4','l5'];
-  const size=id=>id[0]==='l'?1:id==='scatter'?1.125:id==='wild'?1.11:1.095;
+  // v12 J2: visible width (alpha bounds, fraction of the 512 art) of every symbol. At rest a symbol is at most REST of the
+  // column pitch wide, and any pop is capped so its visible width never passes POP of the pitch: no neighbour overlap.
+  const VW={l1:.822,l2:.795,l3:.801,l4:.779,l5:.889,h1:.807,h2:.807,h3:.58,h4:.762,h5:.807,wild:.811,scatter:.811,hidden:.715};
+  const REST=.86,POP=.975;
+  const size=id=>Math.min(id[0]==='l'?1:id==='scatter'?1.125:id==='wild'?1.11:1.095,REST/(VW[id]||.8));
+  const fit=(id,k,cap=POP)=>Math.min(k,cap/(VW[id]||.8));
   function sheet(w=512,h=w) {
     const c=document.createElement('canvas');
     c.width=w; c.height=h;
@@ -526,14 +531,17 @@
     if(!head)return;
     const g=f.ctx,u=f.board.cell;
     g.save();g.lineCap='round';g.lineJoin='round';
-    trace(f,cells,0,head,'rgba(41,28,53,.55)',.104);
-    trace(f,cells,0,head,'#e8741f',.082);
-    trace(f,cells,0,head,'#ffb527',.062);
-    trace(f,cells,0,head,'#fff2b8',.044);
+    // v12 J2: heavier line with a dark under-stroke so overlapping lines stay readable
+    // with a floor in css pixels so a small screen keeps a followable line
+    const cu=Math.max(.01,g.getTransform().a/(window.devicePixelRatio||1))*u,wd=(r,mn)=>Math.max(r,mn/cu);
+    trace(f,cells,0,head,'rgba(22,12,36,.82)',wd(.134,9));
+    trace(f,cells,0,head,'#d9601a',wd(.098,6.8));
+    trace(f,cells,0,head,'#ffb527',wd(.076,5.2));
+    trace(f,cells,0,head,'#fff2b8',wd(.052,3.6));
     if(!f.reduce){
       const run=local<span?head:((local-span)/760)%1;
       const lead=Math.max(0,run-.14);
-      trace(f,cells,lead,run,'rgba(255,255,236,.95)',.03);
+      trace(f,cells,lead,run,'rgba(255,255,236,.95)',.036);
       const tip=pointAt(f,cells,run);
       glow(g,'hot','rgba(255,255,240,1)','rgba(255,214,110,.5)',tip[0],tip[1],u*.34,1);
     }
@@ -606,7 +614,7 @@
       active|=mask(cells);lineBits|=mask(cells);
       cells.forEach(([c,r],j)=>{const n=4*c+r;arrival[n]=Math.min(arrival[n],STAG*j);});
     }
-    const top=[],tags=[];
+    const top=[],under=[],tags=[];
     // Trigger: board dim, punch-in toward the trigger cells, staggered pops.
     const tOrder=new Int8Array(20).fill(-1);let tCount=0,zx=0,zy=0;
     if(trigger){
@@ -627,7 +635,7 @@
     const strength=lane?smooth((t-lane.anticStart)/145)*smooth((lane.stop-t)/105):0;
     g.save();g.beginPath();
     // Winners spring past the cell edge, so the clip only holds while reels roll.
-    const pad=trigger?.3:.1;
+    const pad=trigger?.3:win?.2:.1;
     if(spin)g.rect(x,y,5*u,4*u);else g.rect(x-pad*u,y-pad*u,(5+2*pad)*u,(4+2*pad)*u);
     g.clip();
     if(zoom){g.translate(zx,zy);g.scale(1+zoom,1+zoom);g.translate(-zx,-zy);}
@@ -677,6 +685,7 @@
           const p=ticketPop(tAge);k=size(id)*p[0];rot=p[1];lift=p[2]*.6;
           halo=smooth(tAge/140)*(.72+.28*Math.sin(tAge*.012));
         }else if(lit&&!f.reduce)halo=strength*(.6+.3*Math.sin(t*.012));
+        k=fit(id,k,big?1.05:POP);
         const press=pinned||id[0]==='l'?0:settle;
         const py=cy+(pinned?0:bounce*u)-lift*u*.05;
         const j=stamps.findIndex(d=>d.col===c&&d.row===r);
@@ -684,16 +693,17 @@
         const action=pinned?impact:lag;
         const soften=focus>=0&&landed&&!lit&&!pinned;
         const dim=trigger?(isTicket?0:tdim):dimLines&&!isLine&&!isTicket&&!pinned?dimLines:0;
-        const paint=()=>{
-          if(big){
+        // v13: trigger rays and glow are painted before every trigger symbol, so no burst washes over a neighbour
+        const rays=()=>{
             if(tg>=0){
-              const ra=clamp(tg/120),rr=u*1.9*(.8+.2*ease(tg/200));
+              const ra=.62*clamp(tg/120),rr=u*1.35*(.8+.2*ease(tg/200));
               g.save();g.globalAlpha*=ra;g.translate(cx,cy);g.rotate(f.reduce?0:tg*.00055);
               g.drawImage(rayBurst(),-rr,-rr,rr*2,rr*2);g.restore();
             }
-            glow(g,'warm','rgba(255,250,214,1)','rgba(255,196,80,.85)',cx,cy,u*(1.12+.1*Math.sin(t*.014)),halo);
-          }
-          else if(halo>0)glow(g,'warm','rgba(255,244,196,1)','rgba(255,190,70,.72)',cx,cy,u*(.98+.08*Math.sin(t*.011)),halo);
+            glow(g,'warm','rgba(255,250,214,1)','rgba(255,196,80,.85)',cx,cy,u*(.92+.07*Math.sin(t*.014)),halo*.6);
+        };
+        const paint=()=>{
+          if(!big&&halo>0)glow(g,'warm','rgba(255,244,196,1)','rgba(255,190,70,.72)',cx,cy,u*(.98+.08*Math.sin(t*.011)),halo);
           const fade=(soften?1-.24*strength:1)*(1-dim);
           if(fade<1){g.save();g.globalAlpha*=fade;}
           sprite(f,id,n,cx,py,u*k*(1+.067*press),u*k*(1-.102*press),big&&tg>=0?tg:age,action,lit,j>=0,rot);
@@ -701,9 +711,9 @@
           if(pinned||(landed&&(fresh&bit)))locks(f,cx,cy,u,pinned?pulse(impact/265):pulse(lag/310));
         };
         if(big){
-          top.push(paint);
+          under.push(rays);top.push(paint);
           const ta=f.reduce?1e5:tg-110;
-          if(ta>=0)tags.push(()=>{
+          if(ta>=0&&id!=='wild')tags.push(()=>{   // v13: the wild keeps its own WILD lettering clear
             const e=clamp(ta/150),sc=ta>=150?1:1+.6*(1-e)*(1-e)-.12*Math.sin(e*Math.PI)*e; // slam with a little bounce
             const w=u*.92,h=w*112/384;
             g.save();g.globalAlpha*=clamp(ta/60);
@@ -715,6 +725,7 @@
       }
       if(c===focus)anticipation(f,left,y,u,strength);
     }
+    for(const paint of under)paint();
     for(const paint of top)paint();
     for(const paint of tags)paint();
     for(let i=first;i<last;i++)payline(f,wins[i].cells,local);

@@ -26,7 +26,9 @@
     if(state.pose!==pose){
       state={pose,at:t,start:t,prev:state.out,out:state.out};
     }
-    let age=f.reduce?600:(t-state.start)*rate;
+    // v10 H1: the win / big-win pose starts ~70 ms into its own clock, so the arm is already rising on the first win frame.
+    const lead=!f.reduce&&(pose==='win'||pose==='bigwin')?70:0;
+    let age=f.reduce?600:(t-state.start)*rate+lead;
     const v={...idle};
     const brace=hump(0,86,192,age),release=hump(102,266,450,age);
     const laugh=sin(age-180,382)*ramp(245,440,age)*(1-ramp(975,1710,age));
@@ -94,12 +96,12 @@
       }
     }
     // Tween every pose change over about 240 ms: back-ease for overshoot, plus a dip before it.
-    const u=ramp(0,pose==='idle'?300:240,age);
+    const u=ramp(0,pose==='idle'?300:lead?170:240,age-lead*.6);
     const blend=f.reduce?1:1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2);
     for(const k of Object.keys(v))v[k]=state.prev[k]*(1-blend)+blend*v[k];
     v.left=Math.min(1.1,v.left);v.right=Math.min(1.1,v.right);
     state.out={...v};state.at=t;actors.set(id,state);
-    if(!f.reduce&&pose!=='idle')v.sq+=-.03*hump(0,70,170,age)+.026*hump(110,200,360,age);
+    if(!f.reduce&&pose!=='idle')v.sq+=-.036*hump(0,70,170,age-lead)+.03*hump(110,200,360,age-lead);
     if(f.reduce)return {...v,wind:0,tail:0,sq:0,sw:0};
     // Follow-through on the loose attachments is separate from the shoulder motion.
     if(state.trail==null)state.trail=[state.prev.tail,state.prev.wind,0,t];
@@ -151,13 +153,13 @@
     }else{
       cell(c,atlas,'clear');
       // The brow loops turn to face the viewer as they pass the temple.
-      const w=ramp(.44,.855,visor);
+      const w=visor>=.6?1:0;   // v13: one pair of goggles at a time
       c.save();
       joint(c,606,236,-42*visor,-2*visor,-11*visor,1,1-.15*visor);
-      cell(c,atlas,'strap',1-ramp(.56,1,w));c.restore();
+      cell(c,atlas,'strap',1-w);c.restore();
       c.save();
       joint(c,410,96,-6*visor,-39*visor,94*visor,1+.025*visor,1+.12*visor);
-      cell(c,atlas,'goggles',1-ramp(.8,1,w));c.restore();
+      cell(c,atlas,'goggles',1-w);c.restore();
       c.save();
       c.translate(72+42*(1-visor),-78-95*(1-visor));
       cell(c,atlas,'glassStrap',w);cell(c,atlas,'eyeGlass',w);c.restore();
@@ -192,8 +194,8 @@
     cell(c,atlas,right?'right':'left');
     c.translate(ex,ey);c.rotate((elbow-shoulder)*rad);
     c.scale(foreshorten,foreshorten);c.translate(-ex,-ey);
-    const swap=ramp(.52,.74,u);
-    cell(c,atlas,right?'rightCuff':'leftCuff',1-ramp(.49,1,swap));
+    const swap=u>=.5?1:0;   // v13: a clean cut between the two painted hands, never a see-through mix
+    if(!swap)cell(c,atlas,right?'rightCuff':'leftCuff');
     if(swap>0){
       c.translate(ex,ey);c.rotate(((right?160:-179))*rad);c.scale(.92,.92);
       c.translate(right?-622:-217,right?-308:-305);
@@ -296,6 +298,7 @@
       c.drawImage(letter,-width/2,-width/2,width,width);c.restore();
     }
     c.restore();layer(near);
+    // v13: the painted dock stays in every scene; the flat v12 slabs looked worse than the art they covered.
   };
   // Mask the two painted feathers away from the lettering. Only their tips hinge.
   let badgeTex=null;

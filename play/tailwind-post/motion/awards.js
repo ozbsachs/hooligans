@@ -385,10 +385,13 @@
     const {ctx:c,W,H,port,t,reduce}=f;
     f.presentation(f.mode==='hidden',true);
     const width=W*(port?.86:.53), z=Math.min(width/920,H/1080);
-    c.save();c.translate(W/2,H*.5);c.scale(z,z);
-    lamps(f,t,4,1.05,t,-.04*H/z);
-    flotilla(f,t,4,W/z,H/z,true);
-    c.restore();
+    // v12 J1: a round that paid less than its price gets a calm card: the amount, no sun rays, coin fountain or shower.
+    if(!f.calm){
+      c.save();c.translate(W/2,H*.5);c.scale(z,z);
+      lamps(f,t,4,1.05,t,-.04*H/z);
+      flotilla(f,t,4,W/z,H/z,true);
+      c.restore();
+    }
     // The title springs in with an overshoot, then breathes while the total counts.
     const p=punch(t,5,reduce), ty=H*.395;
     c.save();c.translate(W/2,ty+p.dy*z+75*z);c.rotate(p.rot);c.scale(p.s,p.s);
@@ -446,13 +449,13 @@
   function upgrade(f,t,alpha){
     const {ctx:c,W,H,board,port,reduce}=f;
     const scale=Math.min(port?W/1240:W/1680,H/1010), width=W/scale;
-    const line1='ROUTE UPGRADE', line2='+'+f.extra+' FREE SPINS';
+    const line1='ROUTE UPGRADE', line2='+'+f.extra+' FREE SPINS', line3=f.minStamp?'MIN STAMP NOW '+f.minStamp+'×':'';
     const maxPlate=width*.94;
     let T=Math.max(88,Math.min(150,60/scale)), S=T*1.08;
     const need=Math.max(runWidth(line1,T),runWidth(line2,S))+170;
     if(need>maxPlate){const q=(maxPlate-170)/(need-170);S*=q;T*=q}
     const pw=Math.min(maxPlate,Math.max(runWidth(line1,T),runWidth(line2,S))+170);
-    const ph=(S+T)*.98+150, p=punch(t,3,reduce);
+    const U=line3?T*.72:0, ph=(S+T+U*1.12)*.98+150, p=punch(t,3,reduce);
     c.save();
     c.save();c.globalAlpha*=alpha*.56;c.fillStyle='#1A102C';c.fillRect(-W,-H,3*W,3*H);c.restore();
     c.globalAlpha*=alpha;
@@ -461,7 +464,8 @@
     c.translate(0,p.dy);c.rotate(p.rot*.5);c.scale(p.s,p.s);
     panel(f,0,0,pw,ph,true);
     f.text(line1,0,-ph/2+68+T*.5,T,pw-130);
-    f.text(line2,0,ph/2-68-S*.5,S,pw-110);
+    f.text(line2,0,ph/2-68-U*1.12-S*.5,S,pw-110);
+    if(line3)f.text(line3,0,ph/2-62-U*.5,U,pw-130);
     c.restore();
     if(!reduce){
       c.save();c.globalAlpha*=alpha;c.translate(board.x+2.5*board.cell,board.y+2*board.cell);c.scale(scale,scale);
@@ -475,21 +479,38 @@
   // v9 D7: the NICE WIN plate is a compact two-line plate that sits in a board row with no winning
   // symbol (or the row with the fewest), never over the symbols the line runs through.
   function compact(f,t,alpha){
-    const {ctx:c,board,reduce}=f, u=board.cell, cnt=[0,0,0,0];
-    const hit=(cells)=>{for(const q of cells||[])if(q[1]>=0&&q[1]<4)cnt[q[1]]++;};
-    for(const w of f.wins||[])hit(w.cells);
-    hit(f.scatterCells);
-    // prefer free rows nearest the middle (rows 1, 2), then the outer rows
-    let row=-1,best=1e9;
-    for(const r of [1,2,0,3]){const s=cnt[r]*10+(r===1||r===2?0:1);if(s<best){best=s;row=r}}
+    const {ctx:c,board,reduce}=f, u=board.cell;
+    // v10 H1: the plate is ~3.1u x .9u. Take the first row whose rectangle holds no winning symbol and no stretch of the payline;
+    // if every row is touched, sit just above the board's top edge.
+    const hw=1.8, hh=.52, cells=[], segs=[];
+    for(const w of f.wins||[]){const q=w.cells||[];for(let i=0;i<q.length;i++){cells.push(q[i]);if(i)segs.push([q[i-1],q[i]]);}}
+    for(const q of f.scatterCells||[])cells.push(q);
+    const free=cy=>{                       // cy in cell units from the board top; plate spans x 2.5+-hw
+      for(const q of cells)if(Math.abs(q[0]+.5-2.5)<hw+.43&&Math.abs(q[1]+.5-cy)<hh+.43)return false;
+      for(const [m,n] of segs)for(let i=0;i<=16;i++){
+        const x=m[0]+.5+(n[0]-m[0])*i/16,y=m[1]+.5+(n[1]-m[1])*i/16;
+        if(Math.abs(x-2.5)<hw+.06&&Math.abs(y-cy)<hh+.06)return false;
+      }
+      return true;
+    };
+    let row=-1,cyU=-hh-.04;
+    for(const r of [1,2,0,3])if(free(r+.5)){row=r;cyU=r+.5;break;}
+    // v13: with every row touched, a one-line plate covers the title badge completely (no stray letters either side).
+    const badge=row<0;
+    if(badge)cyU=Math.max(-.32,(6+.27*u-board.y)/u);
     const p=punch(t,1,reduce), k=u/150;
     c.save();c.globalAlpha*=alpha;
-    c.translate(board.x+2.5*u,board.y+(row+.5)*u+p.dy*k);
+    c.translate(board.x+2.5*u,board.y+cyU*u+p.dy*k);
     c.scale(k*p.s,k*p.s);c.rotate(p.rot*.5);
+    if(badge){
+      panel(f,0,0,330,80,false);
+      f.text('NICE WIN  '+f.money(f.count),0,2,36,290);
+      c.restore();return;
+    }
     const pw=470,ph=132;
     panel(f,0,0,pw,ph,false);
-    f.text('NICE WIN',0,-35,44,pw*.5);
-    count(f,22,70,pw*.72,f.end);
+    f.text('NICE WIN',0,-28,33,pw*.5);   // v15: both lines clear the gold trim
+    count(f,17,52,pw*.72,f.end);
     c.restore();
   }
   tp.awards=function awards(f){
@@ -497,8 +518,9 @@
     if(phase==='outro'){c.save();total(f);c.restore();return}
     const extra=phase==='retrigger';
     const target=extra?1:({nice:1,big:2,mega:3,epic:4,max:5}[tier]||0);
-    if(!extra&&(phase!=='win'||!target||f.t<400||f.t>=f.duration))return;
-    const t=f.t-(extra?0:400), alpha=sat(t/85)*sat((f.duration-f.t)/220);
+    const lead=f.lead==null?400:f.lead;   // v12 J1: the capped spin's banner starts at once (lead 0), its lines already played
+    if(!extra&&(phase!=='win'||!target||f.t<lead||f.t>=f.duration))return;
+    const t=f.t-(extra?0:lead), alpha=sat(t/85)*sat((f.duration-f.t)/220);
     if(alpha<=0)return;
     if(extra){upgrade(f,t,alpha);return}
     let rank=target;

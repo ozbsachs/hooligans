@@ -3970,6 +3970,7 @@ UI.fitBuy = function () { const list = $('buyList'), n = list.children.length; i
 };
 addEventListener('resize', () => setTimeout(() => { UI.zoom(); UI.fitBuy(); }, 120));
 
+const buyPic = k => V5 && /^T\d$/.test(k) ? tierBuyPic(+k[1]) : BUY_PIC[k] && ART[BUY_PIC[k]] ? `<span class="b-pic b-object"><img alt="" draggable="false" src="${artUrl(BUY_PIC[k])}"></span>` : '';   // the buy card's own picture, for the confirm screen
 let confirmMode = null;
 UI.openConfirm = function (k) {
   if (S.armed === k) { S.armed = null; UI.draw(); UI.renderBuy(); return; }   // CANCEL leaves the menu open. No confirmation or charge.
@@ -3977,7 +3978,9 @@ UI.openConfirm = function (k) {
 };
 UI.renderConfirm = function () {
   const k = confirmMode; if (!k) return; const m = MODE[k], price = UI.priceOf(k), arm = ARMABLE.has(k), poor = price > S.balance;
-  $('cfName').textContent = m.label; $('cfWhat').textContent = buyText(k);
+  $('cfName').textContent = m.label;
+  const pic = V7 ? buyPic(k) : '';   // Oz 2026-12-19: the confirm is the buy's picture, its bet and its price. No words: what the buy does is on the rules page. Older maths keep the paragraph.
+  $('modalConfirm').classList.toggle('cf-art', !!pic); $('cfPic').innerHTML = pic; $('cfWhat').hidden = !!pic; $('cfWhat').textContent = pic ? '' : buyText(k);
   $('cfBet').textContent = fmtMoney(S.bet); $('cfPrice').textContent = fmtMoney(price); $('cfPriceLab').textContent = arm ? 'PRICE PER SPIN' : 'PRICE, PAID ON SPIN';   /* Phase O: nothing is taken at the confirm */
   $('cfYes').textContent = arm ? 'Switch On' : `Buy for ${fmtMoney(price)}`; $('cfYes').disabled = poor; $('cfWarn').hidden = !poor;
   $('cfDown').disabled = S.levels.indexOf(S.bet) <= 0; $('cfUp').disabled = S.levels.indexOf(S.bet) >= S.levels.length - 1;

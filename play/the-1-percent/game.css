@@ -2133,3 +2133,22 @@ body.amb-off[data-bonus]:not(.qa-still) #room .rp, body.amb-off[data-bonus]:not(
    No seal and no ice: it is a plain bonus glass, never a deal. It lands with the weight every glass has. */
 .gl.gold .wg :is(.glass-back, .glass-front) { opacity: .96; filter: sepia(1) saturate(2.3) hue-rotate(-12deg) brightness(1.1); }
 .gl.gold .wg .w-mark { filter: sepia(1) saturate(2.8) hue-rotate(-12deg) brightness(1.18); }
+
+/* The buy confirm screen (Oz 2026-12-19: "make it the image", then "remove the words ... put it in rules"): the buy's own picture, the bet, the price, two keys. */
+#cfPic { display: none; }
+#modalConfirm.cf-art #cfWhat { display: none; }
+#modalConfirm.cf-art .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; align-items: center; }
+#modalConfirm.cf-art .sheet > * { grid-column: 1 / -1; min-width: 0; }
+#modalConfirm.cf-art #cfPic { display: flex; grid-row: 2; height: 208px; min-height: 0; width: min(100%, 280px); justify-self: center; padding: 8px 0 4px; }
+#modalConfirm.cf-art #cfPic > .b-pic { flex: 1 1 auto; width: 100%; height: 100%; }
+#modalConfirm.cf-art #cfBetRow { grid-column: 1; grid-row: 3; margin: 6px 0 4px; gap: 8px; justify-self: center; }
+#modalConfirm.cf-art #cfBetRow div { min-width: 84px; flex: 0 0 auto; }
+#modalConfirm.cf-art #cfPriceRow { grid-column: 2; grid-row: 3; margin: 6px 0 4px; }
+#modalConfirm.cf-art #cfPriceRow b { font-size: 25px; }
+@media (max-width: 430px) { #modalConfirm.cf-art #cfPic { height: 190px; } #modalConfirm.cf-art #cfBetRow { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; } #modalConfirm.cf-art #cfPriceRow { grid-column: 1 / -1; grid-row: 4; margin: 2px 0 4px; } }
+@media (max-height: 460px) { #modalConfirm.cf-art #cfPic { height: 132px; padding: 2px 0; } #modalConfirm.cf-art :is(#cfBetRow, #cfPriceRow) { margin: 3px 0 1px; } #modalConfirm.cf-art #cfPriceRow b { font-size: 20px; } }
+body.popout #modalConfirm.cf-art .sheet { grid-template-rows: auto auto auto auto; align-items: center; }
+body.popout #modalConfirm.cf-art #cfPic { height: 82px; padding: 0; width: min(100%, 200px); }
+body.popout #modalConfirm.cf-art :is(#cfBetRow, #cfPriceRow) { grid-row: 3; align-self: center; }
+body.popout #modalConfirm.cf-art #cfBetRow { justify-self: stretch; gap: 1px; margin: 0; } body.popout #modalConfirm.cf-art #cfBetRow div { min-width: 0; flex: 1; }
+body.popout #modalConfirm.cf-art #cfPriceRow { margin: 0; } body.popout #modalConfirm.cf-art #cfPriceRow b { font-size: 16px; }

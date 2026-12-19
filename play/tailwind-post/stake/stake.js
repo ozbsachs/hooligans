@@ -200,19 +200,24 @@ const css = `
 .stk-btn{min-width:150px;padding:12px 22px;border:5px solid #291c35;border-radius:18px;background:linear-gradient(#2aa3a8,#136069);color:#fff;font:26px 'Lilita One',sans-serif;cursor:pointer;-webkit-text-stroke:1px #291c35;paint-order:stroke fill}
 .stk-btn.hot{background:linear-gradient(#ffd45a,#e08a1e)}
 .stk-btn:focus-visible{outline:4px solid #fff0c2;outline-offset:2px}
-.stk-rules{width:min(94vw,980px);height:88vh;max-height:none;display:flex;flex-direction:column;text-align:left;padding:20px 12px 16px 26px}
-.stk-rules .stk-scroll{overflow:auto;flex:1;padding-right:14px;font:17px/1.45 system-ui,'Segoe UI',Arial,sans-serif;color:#fff6d6}
-.stk-rules h2{text-align:center}
-.stk-rules h3{font:400 24px 'Lilita One',sans-serif;color:#ffc83a;margin:18px 0 6px}
-.stk-rules table{border-collapse:collapse;margin:6px 0 10px;min-width:60%}
-.stk-rules td,.stk-rules th{border:1px solid rgba(255,240,194,.35);padding:4px 10px;text-align:center}
-.stk-rules th{color:#5fe3d6;font-weight:600}
-.stk-rules ul{margin:4px 0 8px;padding-left:22px}.stk-rules li{margin:3px 0}
+@font-face{font-family:'Lilita One';src:url(motion/LilitaOne-latin.woff2) format('woff2');font-display:swap}
+.stk-rules{width:min(94vw,980px);height:88vh;max-height:none;display:flex;flex-direction:column;text-align:left;padding:20px 14px 16px 18px;background:linear-gradient(#1f8f95,#124a57 42%,#0e3b49);box-shadow:inset 0 0 0 3px #2aa3a8,inset 0 0 0 5px #291c35,inset 0 0 0 7px #e8a63a,0 14px 0 #291c35,0 20px 40px rgba(0,0,0,.5)}
+.stk-rules .stk-scroll{overflow:hidden auto;overflow-wrap:anywhere;flex:1;margin:4px 6px 0 6px;padding:6px 16px 10px 16px;font:17px/1.5 system-ui,'Segoe UI',Arial,sans-serif;color:#fff6d6;background:rgba(4,26,38,.42);border:2px solid rgba(255,200,58,.4);border-radius:12px;scrollbar-color:#e8a63a rgba(4,26,38,.6);scrollbar-width:thin}
+.stk-rules .stk-scroll b{color:#ffe9a8}
+.stk-rules h2{text-align:center;letter-spacing:.04em;color:#ffc83a;-webkit-text-stroke:2px #291c35;paint-order:stroke fill;text-shadow:0 3px 0 #291c35}
+.stk-rules h3{font:400 25px 'Lilita One','Arial Black',Impact,sans-serif;letter-spacing:.03em;color:#ffc83a;-webkit-text-stroke:1.2px #291c35;paint-order:stroke fill;margin:20px 0 8px;padding-bottom:4px;border-bottom:2px solid rgba(255,200,58,.45)}
+.stk-rules h3:first-child{margin-top:8px}
+.stk-rules table{max-width:100%;border-collapse:separate;border-spacing:0;margin:8px 0 12px;min-width:60%;border:2px solid rgba(255,200,58,.5);border-radius:10px;overflow:hidden;background:rgba(4,26,38,.35)}
+.stk-rules td,.stk-rules th{border-bottom:1px solid rgba(255,240,194,.2);padding:5px 12px;text-align:center}
+.stk-rules tr:last-child td{border-bottom:0}
+.stk-rules tr:nth-child(even) td{background:rgba(255,240,194,.05)}
+.stk-rules th{font:400 17px 'Lilita One','Arial Black',Impact,sans-serif;letter-spacing:.04em;color:#5fe3d6;background:rgba(4,26,38,.6);border-bottom:2px solid rgba(255,200,58,.5)}
+.stk-rules ul{margin:4px 0 8px;padding-left:22px}.stk-rules li{margin:4px 0}.stk-rules li::marker{color:#ffc83a}
 .stk-rules .stk-row{padding-top:12px}
 .stk-disc{font-size:14px;opacity:.85}
 #stkReplay{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:40;max-width:94vw;padding:6px 16px;border:3px solid #291c35;border-radius:14px;background:rgba(18,74,87,.92);color:#fff6d6;font:clamp(13px,1.8vw,18px)/1.3 'Lilita One',sans-serif;text-align:center;pointer-events:none;display:none}
 html.stk-replay #stkReplay{display:block}
-@media (max-height:420px){.stk-box{padding:8px 12px 8px;border-width:3px;border-radius:12px;box-shadow:0 4px 0 #291c35}.stk-box h2{font-size:16px;margin:0 0 4px;-webkit-text-stroke:1px #291c35}.stk-box p{font-size:12px;margin:0 0 6px}.stk-btn{min-width:70px;padding:3px 10px;border-width:3px;border-radius:9px;font-size:13px}.stk-row{gap:6px}.stk-rules{height:94vh;padding:6px 6px 6px 12px}.stk-rules .stk-scroll{font-size:11px;line-height:1.35;padding-right:6px}.stk-rules h3{font-size:14px;margin:8px 0 3px}.stk-rules td,.stk-rules th{padding:1px 4px}.stk-rules .stk-row{padding-top:4px}.stk-disc{font-size:10px}}
+@media (max-height:420px){.stk-box{padding:8px 12px 8px;border-width:3px;border-radius:12px;box-shadow:0 4px 0 #291c35}.stk-box h2{font-size:16px;margin:0 0 4px;-webkit-text-stroke:1px #291c35}.stk-box p{font-size:12px;margin:0 0 6px}.stk-btn{min-width:70px;padding:3px 10px;border-width:3px;border-radius:9px;font-size:13px}.stk-row{gap:6px}.stk-rules{height:94vh;padding:6px 6px 6px 10px;box-shadow:inset 0 0 0 2px #2aa3a8,inset 0 0 0 3px #291c35,inset 0 0 0 4px #e8a63a,0 4px 0 #291c35}.stk-rules .stk-scroll{font-size:11px;line-height:1.35;padding:2px 8px 4px 8px;margin:2px 2px 0}.stk-rules h3{font-size:14px;margin:8px 0 3px;padding-bottom:2px}.stk-rules th{font-size:11px}.stk-rules td,.stk-rules th{padding:1px 4px}.stk-rules .stk-row{padding-top:4px}.stk-disc{font-size:10px}}
 @media (max-height:500px){#stkReplay{top:2px;max-width:min(94vw,560px);padding:2px 10px;border-width:2px;border-radius:9px;font-size:clamp(8px,1.9vh,13px)}}`;
 let veil, box, resolveModal = null;
 function ensureDom() {

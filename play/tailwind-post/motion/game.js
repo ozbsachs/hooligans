@@ -212,7 +212,7 @@ function makeLayout(o) {
   const start=a+aux+spacer;
   l.seams.push(start);
   l.compact=cut;
-  l.labelSize=Math.max((sh?8:13.5)*px,p.h*.176);
+  l.labelSize=Math.max((sh?9.5:13.5)*px,p.h*.176);
   function slider(x1,x2,y,s){
     btn('minus',x1+s/2,y,s);btn('plus',x2-s/2,y,s);
     l.slider=box((x1+x2)/2,y,x2-x1-2*s,s);
@@ -264,7 +264,7 @@ function txt(s, x, y, size, o) {
   const sh = (o.shadow != null ? o.shadow : 0.07) * sz;
   if (sh > 0) { ctx.strokeStyle = P.shadow; ctx.lineWidth = ow * 1.45; ctx.strokeText(s, x, y + sh); }
   ctx.strokeStyle = o.outline || P.outline; ctx.lineWidth = ow * 1.45; ctx.strokeText(s, x, y);
-  const numeric=/\d/.test(s)&&!/[a-z]{4,}/i.test(s)&&sz>=25;
+  const numeric=!o.plain&&/\d/.test(s)&&!/[a-z]{4,}/i.test(s)&&sz>=25;
   if(numeric){
     ctx.lineWidth=Math.max(1,sz*.051);ctx.strokeStyle='#9C4727';ctx.strokeText(s,x,y+sz*.035);
     ctx.lineWidth=sz*.027;ctx.strokeStyle='#FFF3CE';ctx.strokeText(s,x,y-sz*.012);
@@ -287,7 +287,7 @@ function wrap(s, maxW, size) {
 }
 function para(s, x, y, maxW, size, lh, o) {
   o = o || {}; if (window.STK) s = STK.text(s); const lines = wrap(s, maxW, size);
-  lines.forEach((ln, i) => txt(ln, x, y + i * lh, size, Object.assign({ ow: 0.14, shadow: 0.05, fill: ['#ffffff', '#e8efff'] }, o)));
+  lines.forEach((ln, i) => txt(ln, x, y + i * lh, size, Object.assign({ plain: true, ow: 0.14, shadow: 0.05, fill: ['#ffffff', '#e8efff'] }, o)));
   return lines.length * lh;
 }
 function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
@@ -382,15 +382,28 @@ async function presentSpin(ev,bet,mult,addBalance,accumBase=0){
   const capped=!!ev.capped||x>=CFG.maxWinX;
   let tier=capped?'max':x>=CFG.epicWinX?'epic':x>=CFG.megaWinX?'mega':x>=CFG.bigWinX?'big':x>=CFG.popWinX?'nice':'small';
   // Feature spins: a full takeover only from BIG up. Smaller wins read as "WIN $x" in the plaque.
-  if(inFeature&&tier==='nice')tier='small';
+  // v10 H1: inside a feature a full takeover only from MEGA up, and only when it outranks every takeover already shown this feature (the MAX WIN cap is untouched).
+  let demoted=false;
+  // v12 J1: a bought feature earns a full takeover only once the round total so far exceeds the price paid; below it the spin stays a plaque line.
+  const buyLow=!!G.buyMode&&Object.hasOwn(M.buyModes,G.buyMode)&&!capped&&Math.round((accumBase+total)*100)/100<=Math.round(M.buyModes[G.buyMode]*bet*100)/100;
+  const buyPeak=buyLow&&inFeature&&x>=CFG.bigWinX;   // v15: a big spin in a bought feature gets the compact NICE WIN plate, never a takeover, while the round is below its price
+  if(buyPeak)tier='nice';
+  else if(buyLow&&(tier==='big'||tier==='mega'||tier==='epic')){tier='small';demoted=true;}
+  if(buyLow&&inFeature&&!buyPeak&&tier==='nice')tier='small';
+  if(inFeature&&!capped&&!buyLow){
+    if(G.featFor!==G.fsInfo){G.featFor=G.fsInfo;G.featTop=0;}
+    const rk={mega:3,epic:4}[tier]||0;
+    if(rk>G.featTop)G.featTop=rk;
+    else{demoted=tier==='big'||tier==='mega'||tier==='epic';tier='small';}
+  }
   const grand=tier!=='small'&&tier!=='nice';
   // MAX WIN: slow award clock so each tier step gets about 0.75 s, then a 2.5 s roll to the cap and a 3.5 s hold.
   const maxSlow=capped&&!reduce, mr=0.55;
-  const end=maxSlow?2040+Math.round(2500*mr):{small:350,nice:1000,big:2050,mega:2350,epic:2630,max:3100}[tier];
+  const end=maxSlow?2040+Math.round(2500*mr):{small:demoted?650:350,nice:1000,big:2050,mega:2350,epic:2630,max:3100}[tier];
   // The capped spin's banner shows the capped ROUND total, never the last spin's own win.
   const cap=Math.round(CFG.maxWinX*bet*100)/100;
   const amount=capped?Math.max(total,cap):total;
-  const dur=maxSlow?end+Math.round(3500*mr)+220:grand?end+1550:tier==='nice'?1750:1200;
+  const dur=maxSlow?end+Math.round(3500*mr)+220:grand?end+1550:tier==='nice'?1750:demoted?1500:inFeature?700:1200;   // v12 J1: a plain feature-spin win holds 0.7 s, not 1.2 s, once the lines have drawn
   // Feature banners play faster so none holds the screen for more than about 2.2 s (the MAX WIN banner is exempt).
   const rate=maxSlow?mr:inFeature&&grand?Math.max(speed(),dur/2200):speed();
   // Count-up keyframes: the banner rank can never sit below the tier the shown amount belongs to.
@@ -400,12 +413,15 @@ async function presentSpin(ev,bet,mult,addBalance,accumBase=0){
   if(target&&maxSlow){
     // The banner counts the ROUND total from where it stood before this spin up to the cap.
     // v9 D1: the spin's own win lines already played in their own scene; the banner now counts the round up from 0 through every tier.
-    const b0=0, d=amount-b0, w=[0,0,.02,.05,.1,.3], cu=[0,0,380,790,1210,1640];
-    pts=[[0,b0],[400,b0]];
-    for(let r=2;r<=5;r++)pts.push([400+cu[r],b0+d*w[r]]);
+    // v12 J1: the banner starts at once (lead 0) at the round total from before this spin and climbs through every tier above it, one step each ~430 ms, to the cap.
+    const b0=Math.min(accumBase,amount);
+    pts=[[0,b0]];
+    let last=b0,n=0;
+    for(const r of [2,3,4])if(thr[r]*bet>b0+.004){n++;pts.push([n*430,thr[r]*bet]);last=thr[r]*bet;}
+    pts.push([(n+1)*430,last+(amount-last)*.3]);
     pts.push([end,amount]);
   }else if(target){
-    pts=[[0,0]];
+    pts=[[0,capped?Math.min(accumBase,amount):0]];
     if(reduce)pts.push([400,amount]);
     else for(let r=1;r<=target;r++)pts.push([400+(r>1?[0,0,380,790,1210,1640][r]:0),Math.min(amount,thr[r]*bet)]);
     pts.push([Math.max(end,pts[pts.length-1][0]+200),amount]);
@@ -414,28 +430,28 @@ async function presentSpin(ev,bet,mult,addBalance,accumBase=0){
   // v9 D1: a capped spin first plays its OWN win lines at its own amount (HUD WIN counts the spin's win), then the MAX WIN banner.
   if(capped){
     pose('win');G.bannerAmt=-1;
-    const own=Math.round((accumBase+total)*100)/100;
-    await play('win',reduce?800:1500,{
-      tier:'small',amount:total,base:accumBase,begin:0,end:reduce?200:900,pts:null,capped:false,
+    // v12 J1: the plaque shows this spin's own win while HUD WIN holds the round total from before the spin (holdHud); no pause before the banner.
+    await play('win',reduce?800:1100,{
+      tier:'small',amount:total,base:accumBase,begin:0,end:reduce?200:800,pts:null,capped:false,holdHud:true,
       wins:ev.wins,scatterCells:ev.scatterWin?ev.scatterCells:noCells
     },speed());
-    G.winShown=own;
+    G.winShown=accumBase;
   }
   pose(grand?'bigwin':'win');
   const sp={
-    tier,amount,base:capped?Math.round((accumBase+total)*100)/100:accumBase,begin:grand?450:tier==='nice'?400:0,end,pts,capped,
+    tier,amount,base:accumBase,begin:grand?450:tier==='nice'?400:0,end,pts,capped,lead:maxSlow?0:400,
     wins:capped?noCells:ev.wins,scatterCells:capped?noCells:ev.scatterWin?ev.scatterCells:noCells
   };
   // v8 D4: knots that map scene time to the banner clock so the rank (label) follows the amount shown.
   if(target&&!reduce){
-    const cuts=[0,0,380,790,1210,1640];sp.warp=[];
+    const cuts=[0,0,380,790,1210,1640],L0=sp.lead;sp.warp=[];
     for(let r=1;r<=target;r++){
       let tc=dur;
       for(let q=0;q<=dur;q+=4)if(winCount(sp,q)>=Math.min(thr[r]*bet,amount)-.004){tc=q;break;}
-      sp.warp.push([Math.max(400,tc),400+cuts[r]]);
+      sp.warp.push([Math.max(L0,tc),L0+cuts[r]]);
     }
     // entering above NICE: start 130 ms into that rank so the previous-rank ghost of the rank-up spring is not drawn
-    for(let i=sp.warp.length-1;i>0;i--)if(sp.warp[i][0]<=400){sp.warp[i][1]+=130;break;}
+    for(let i=sp.warp.length-1;i>0;i--)if(sp.warp[i][0]<=L0){sp.warp[i][1]+=130;break;}
   }
   G.bannerAmt=target&&!(inFeature&&tier==='small')?amount:-1;
   await play('win',dur,sp,rate);
@@ -446,7 +462,7 @@ async function presentSpin(ev,bet,mult,addBalance,accumBase=0){
 function winCount(s,t){
   const p=s.pts;
   if(!p){const k=sat((t-s.begin)/(s.end-s.begin));return s.amount*(1-(1-k)**2);}
-  if(t<=0)return 0;
+  if(t<=0)return p[0][1];
   for(let i=1;i<p.length;i++){
     if(t<=p[i][0]){
       const u=sat((t-p[i-1][0])/(p[i][0]-p[i-1][0]));
@@ -499,7 +515,8 @@ async function feature(hidden,bet,reason,src){
     }else{
       const drops=r.drops.slice().sort((a,b)=>b.col-a.col);
       const after=strings(r.grid);
-      await play('drop',1120+220*(drops.length-1),{drops,after});
+      // v12 J1: every beat (stamp landing 580 ms + 220 ms apart, meter token, route upgrade) is kept; the tail after the last landing is 400 ms, not 540, and the scene clock runs 1.2x
+      await play('drop',980+220*(drops.length-1),{drops,after},speed()*1.2);
       const prevChips=G.route;
       G.shown=after;G.stamps=r.stamps;G.route=st.collected;G.level=st.level;
       // v9 F3 D5: a visible beat each time stamps count toward the next 3/6/9 tier
@@ -510,17 +527,20 @@ async function feature(hidden,bet,reason,src){
     await presentSpin(r.ev,bet,1,false,carry);
     if(r.retrig&&!st.capped){
       G.displaySpins+=r.retrig;
-      pose('win');await play('retrigger',1550,{extra:r.retrig});pose('idle');
+      pose('win');await play('retrigger',1750,{extra:r.retrig,minStamp:[2,3,5,10][Math.min(3,st.level||0)]});pose('idle');
     }
-    await wait(TM().gapFS);
+    await wait(Math.min(TM().gapFS,G.speed==='normal'?300:G.speed==='turbo'?180:100));   // v12 J1: no idle board between free spins (was 700 ms at normal speed)
   }
-  G.pres=null;pose('bigwin');
+  G.pres=null;
   // TOTAL WIN = the full round payout (trigger-spin win + feature), the same figure the HUD ends on.
   const cap0=Math.round(CFG.maxWinX*bet*100)/100;
   const roundTotal=st.capped?cap0:Math.min(cap0,Math.round((baseWin+st.total)*100)/100);
   const cost=(G.buyMode&&M.buyModes[G.buyMode]?M.buyModes[G.buyMode]:G.ante?CFG.anteCost:1)*bet;
   const noCount=st.capped||Math.abs((G.bannerAmt||0)-roundTotal)<.005;   // v8 D4: no second count-up after a banner that already showed the total
-  await play('outro',Infinity,{amount:roundTotal,roundX:roundTotal/bet,cost,noCount},1);
+  // v12 J1: a round that paid less than its price (the buy price, or the spin cost for a natural trigger) gets a calm TOTAL WIN: no fountain, no shower, the mascot not cheering.
+  const calm=roundTotal+.005<cost;
+  pose(calm?'idle':'bigwin');
+  await play('outro',Infinity,{amount:roundTotal,roundX:roundTotal/bet,cost,noCount,calm},1);
   G.balance+=baseWin+st.total;   // v9 D2: trigger-spin win + feature, credited once at round end
   await wipe(()=>{
     G.winShown=roundTotal;G.mode='base';G.bgKey='base';G.fsInfo=null;G.route=G.level=0;
@@ -557,7 +577,7 @@ function updateScene(){
     G.stamps=s.drops.slice(0,n);
   }else if(s.phase==='win'){
     s.count=winCount(s,t);
-    G.winShown=s.capped?Math.max(s.base,s.count):s.base+s.count;
+    G.winShown=s.holdHud?s.base:s.capped?s.count:s.base+s.count;   // v12 J1: the capped banner's HUD WIN is the banner's own count
     if(t>=s.duration)pose('idle');
   }else if(s.phase==='outro'){
     s.count=s.noCount?s.amount:s.amount*easeOut(t/1600);
@@ -586,7 +606,7 @@ function frameInfo(){
     spins:s?.spins,isHidden:!!s?.hidden,phase:s?.phase||'idle',t:s?(NOW-s.start)*s.rate:0,duration:s?.duration||0,
     reels:G.reels,sticky:G.sticky,newSticky:G.newSticky,stamps:G.stamps,drops:s?.drops||noCells,prior:s?.prior||noCells,tease:G.tease,
     wins:s?.wins||noCells,scatterCells:s?.scatterCells||noCells,triggerCells:s?.triggerCells||noCells,
-    amount:s?.amount||0,count:s?.count||0,tier:s?.tier||'small',extra:s?.extra||0,end:s?.end||0,
+    amount:s?.amount||0,count:s?.count||0,tier:s?.tier||'small',extra:s?.extra||0,minStamp:s?.minStamp||0,end:s?.end||0,lead:s?.lead,calm:!!s?.calm,
     sound:G.sound,splash:G.splash,rate:s?.rate||speed(),reduce,img:I,draw:drawImg,money:fmt,
     text:(str,x,y,sz,maxW,o={})=>txt(str,x,y,sz,{maxW,fill:[o.top||'#fff7d4',o.bottom||'#ffb635'],ow:typeof o.outline==='number'?o.outline:.102,outline:o.stroke||'#291c35'})
   };
@@ -786,7 +806,7 @@ function railPart(theme,i,x,y,w,h){
       ctx.save();
       if(side<0){ctx.translate(1536,0);ctx.scale(-1,1)}
       const delay=side<0?96:0;
-      const lift=impulse((t+7930-delay)%8740,1750);
+      const lift=0;   // v14: the frame moves only with the reels and wins
       const catchUp=brake(side===1?0:4);
       const event=scene?.phase==='win'||scene?.phase==='trigger'?impulse(elapsed()-delay,940):0;
       ctx.translate(364,110);ctx.rotate(.105*lift-.082*catchUp+.142*event);
@@ -796,8 +816,8 @@ function railPart(theme,i,x,y,w,h){
     // Two collars ride a fixed rail. Stretch only the clear lengths of metal
     // between collars. Top and bottom corners stay registered to the board.
     const left=i===3;
-    const a=(left?1:-1)*(6.5*impulse((t+(left?1700:4050))%7223,1320)+10*brake(left?0:4));
-    const b=(left?-1:1)*(5.5*impulse((t+(left?1470:3785))%7223,1260)+8*brake(left?1:3));
+    const a=(left?1:-1)*(10*brake(left?0:4));
+    const b=(left?-1:1)*(8*brake(left?1:3));
     const from=[0,308,464,812,965,1244],to=[0,308+a,464+a,812+b,965+b,1244];
     const pad=Math.min(2,.62*1244/(h*SC*DPR));
     for(let j=0;j<5;j++){
@@ -910,7 +930,7 @@ function drawBg(theme=skyKey(G.bgKey), hostDock=true) {
   prop('cloud',.14+.055*Math.sin(t*TAU/41000),phone?.18:freight?.582:.48,phone?.48:.39);
   prop('ship',(phone?.14:freight?.164:.115)+(freight?.019:.031)*Math.sin(t*TAU/31700),
     (phone?.135:freight?.525:.38)+.006*Math.sin(t*TAU/7500),phone?.22:freight?.097:.14);
-  TP.porch(ctx,I,{x,y,w,h,sceneH,phone,theme,t,ground,foot,sc:SC*DPR});
+  TP.porch(ctx,I,{x,y,w,h,sceneH,phone,theme,t,ground,foot,sc:SC*DPR,m:hostDock&&!G.splash?L.mascot:null});
   dockTag(t,foot,x,y,w,h,phone);
   if(theme==='hold'){
     ctx.fillStyle='rgba(91,44,65,.46)';ctx.fillRect(x,y,w,h);
@@ -939,6 +959,7 @@ function cutPath(x,y,w,h,d){
 // A runner rides the existing brass lip. Its tail folds as it reaches the stop.
 // Local coordinates make the clock stable through zoom, entrance and tap.
 function railCatch(x,y,w,h,d,index){
+  return;   // v14: UI never idles (Oz 12-18), so no travelling clip on the gold trim
   if(reduce||d<4)return;
   const axle=Math.abs(Math.round(x+w*.5))+index*1451;
   const seed=Math.abs((x+w*.5)*11+(y+h*.5)*7+index*1451);
@@ -958,6 +979,7 @@ function railCatch(x,y,w,h,d,index){
 
 // Most of each cycle is at rest. An initial pull is followed by a short recoil.
 function keyKick(period,delay,len){
+  return 0;   // v14: UI never idles (Oz 12-18); buttons move only when pressed or changed
   const t=((NOW-G.bootAt+period-delay)%period)/len;
   return smooth(t/.37)-1.18*smooth((t-.37)/.40)+.18*smooth((t-.77)/.23);
 }
@@ -1049,6 +1071,7 @@ function animateSeal(){
   g.fillRect(0,0,192,192);g.restore();
 }
 function carryLine(i,rows,x,y,w,h){
+  return;   // v14: UI never idles
   if(reduce)return;
   // Trace one paid path at a time. Nothing on the illustrated line disappears.
   const t=((NOW-G.menu.t0-460+10500-i*525)%10500)/870;
@@ -1090,9 +1113,9 @@ function wideBtn(x,y,w,h,label,fn,o){
 function dimAll(a) { ctx.save(); ctx.fillStyle = 'rgba(4,8,20,' + a + ')'; ctx.fillRect(-OX / SC, -OY / SC, W / SC, H / SC); ctx.restore(); }
 
 const SPLASH=()=>[
-  {ph:'drop',t:'NIGHT MAIL',d:'Parcel Drop: 3+ tickets start 10 free spins. Wild stamps add on a line.'},
-  {ph:'express',t:'ANTE 3×',d:'Ante (Priority Dispatch): a 3× bet doubles your Night Mail chance.'},
-  {ph:'vault',t:'LOCKED HOLD',d:'Interest: locked wilds gain +1× each spin. Win up to 5,000×.'}
+  {ph:'drop',t:'NIGHT MAIL',d:'Parcel Drop: 3+ tickets start 10 free spins. Wild stamps add on a line.',s:'3+ tickets start 10 free spins.'},
+  {ph:'express',t:'ANTE 3×',d:'Ante (Priority Dispatch): a 3× bet doubles your Night Mail chance.',s:'A 3× bet doubles Night Mail chance.'},
+  {ph:'vault',t:'LOCKED HOLD',d:'Interest: locked wilds gain +1× each spin. Win up to 5,000×.',s:'Locked wilds gain +1× each spin.'}
 ];
 function framedSky(key,x,y,w,h,drift=0){
   const im=I(key);if(!im)return;
@@ -1134,7 +1157,7 @@ function cardFace(item,x,y,w,h){
 }
 const routes=[
   {mode:'BONUS',name:'NIGHT MAIL',line:'10 FREE SPINS · 1–3 WILDS EACH SPIN',sky:'crossing'},
-  {mode:'SUPER',name:'SUPER NIGHT MAIL',line:'10 FREE SPINS · 3 STAMPS AT 3× · 2–3 WILDS EACH SPIN',sky:'depot'},
+  {mode:'SUPER',name:'SUPER NIGHT MAIL',line:'10 FREE SPINS · 3 STAMPS AT 3× · 2–3 WILDS EACH SPIN',sky:'crossing'},
   {mode:'HOLD',name:'LOCKED HOLD',line:'8 FREE SPINS · WILDS LOCK AND GROW',sky:'depot'}
 ];
 function routeImage(opt,x,y,w,h,t){
@@ -1195,9 +1218,15 @@ function drawBuy(f){
     routeImage(opt,ix,iy,iw,ih,t+i*228);
     const tx=horizontal?x+w*.67:cx,tw=horizontal?w*.523:w*.823;
     const label=choice?opt.line:opt.name;
-    txt(label,tx,y+h*(choice?.61:horizontal?.197:.552),choice?(port?53:41):horizontal?65:52,{maxW:tw});
+    txt(label,tx,y+h*(choice?.61:horizontal?.197:.532),choice?(port?53:41):horizontal?65:52,{maxW:tw});
     const line=choice?(opt.mode==='HOLD'?'Held wilds gain +1× per later spin. Minimum 30×.':opt.mode==='SUPER'?'Starts at 3×. Reach the 10× minimum by spin 3.':'Every 3 stamps adds 2 spins and boosts the minimum.'):opt.line;
-    caption(line,tx,y+h*(choice?.69:horizontal?.364:.649),port?39:30,tw,'#fff2d4');
+    if(choice)caption(line,tx,y+h*.69,port?39:30,tw,'#fff2d4');
+    else{
+      // v12 J2: two readable lines instead of one line squeezed to ~9 px
+      const cut=line.lastIndexOf(' · '),fs=port?39:30;
+      caption(line.slice(0,cut),tx,y+h*(horizontal?.325:.612),fs,tw,'#fff2d4');
+      caption(line.slice(cut+3),tx,y+h*(horizontal?.415:.68),fs,tw,'#fff2d4');
+    }
     txt(price+'×  •  '+fmt(cost),tx,y+h*(choice?.817:horizontal?.535:.757),port?61:49,{maxW:tw,ow:.109});
     if(!choice){
       const choose=()=>{m.choice=opt.mode;m.t0=NOW;};
@@ -1235,7 +1264,7 @@ function featureCards(x,y,w,h,brief){
     {art:'ante',title:brief?T.ante+' '+CFG.anteCost+'×':T.ante+' (PRIORITY DISPATCH) '+CFG.anteCost+'×',
      body:brief?'Bet '+CFG.anteCost+'× per spin. Night Mail is more likely. Bonus buy is unavailable while on.'
        :'Turn on to bet '+CFG.anteCost+'× per spin. Night Mail is more likely. Bonus buy is unavailable while on.'},
-    {art:{mode:'SUPER',sky:'depot'},title:'BONUS BUY',
+    {art:{mode:'SUPER',sky:'crossing'},title:'BONUS BUY',
      body:brief?'Night Mail 100×. Super Night Mail 300×: 3 stamps at 3×. Locked Hold 505×: 8 free spins.'
        :'Night Mail 100×: 10 free spins, 1–3 wilds each spin. Super Night Mail 300×: 10 free spins, 3 stamps at 3×, 2–3 wilds each spin. Locked Hold 505×: 8 free spins, wilds lock and grow.'},
     {art:{mode:'HOLD',sky:'depot'},title:T.hidden+'  •  INTEREST',
@@ -1284,16 +1313,17 @@ function drawMenuShort() {
     const ids=['h1','h2','h3','h4','h5','l1','l2','l3','l4','l5','wild','scatter','hidden'];
     ids.forEach((id,i)=>{
       const c=i%cols, r=Math.floor(i/cols), x=c*cwid, y=cy0+r*chei, wide=id==='hidden'?2:1;
-      const ss=Math.min(chei*.74,cwid*.4), tx=x+ss+10, tw2=cwid*wide-ss-16, fs=Math.min(22,chei*.18);
+      // v11 H2 D3: pays and captions about 10 css px where the cell allows (symbol a little smaller, text gets the room).
+      const ss=Math.min(chei*.74,cwid*.34), tx=x+ss+8, tw2=cwid*wide-ss-10, fs=Math.min(40,(chei-6)/4-4,cwid*.15);
       drawSymbol(id,x+ss/2+4,y+chei*.5,ss*1.08,{});
-      const ty=y+chei*.5-1.5*(fs+4)+fs*.5;
+      const nl=(id==='wild'||id==='scatter')?4:3, ty=y+chei*.5-nl*(fs+4)/2+(fs+4)/2;
       const line=(s,n,f,col)=>txt(s,tx,ty+n*(fs+4),f,{align:'left',ow:.14,shadow:.04,maxW:tw2,fill:col||['#fff','#cfe']});
       if(id==='hidden'){line('LOCKED PARCEL',0,fs);line('3 ON REELS 1, 3, 5',1,fs*.82,[P.labelBet,P.labelBet]);line('STARTS '+NAMES.hidden,2,fs*.82,[P.labelBet,P.labelBet]);}
       else if(id==='scatter'){[5,4,3].forEach((n,j)=>line(n+'  '+fmt(CFG.scatterPays[n]*bet),j,fs));line('ANYWHERE',3,fs*.82,[P.labelBet,P.labelBet]);}
       else{const pays=id==='wild'?CFG.pays[CFG.wildPaysAs]:CFG.pays[id];[2,1,0].forEach((j,n)=>line((j+3)+'  '+fmt(pays[j]*lb),n,fs));if(id==='wild')line('SUBSTITUTES',3,fs*.82,[P.labelBet,P.labelBet]);}
     });
     caption('20 AIRSHIPS PAY 5,000x   •   ROUND LIMIT 5,000x',vw/2,vh-44,24,vw*.96,P.gold);
-    txt('PAYS SHOWN FOR CURRENT BET '+fmt(bet)+'. WILD SUBSTITUTES FOR ALL BUT SCATTER AND LOCKED PARCEL.',vw/2,vh-15,20,{ow:.12,shadow:.03,maxW:vw*.98,fill:['#cfe9ff','#8fb4d8']});
+    txt('PAYS SHOWN FOR CURRENT BET '+fmt(bet)+'. WILD SUBSTITUTES FOR ALL BUT SCATTER AND LOCKED PARCEL.',vw/2,vh-14,22,{ow:.12,shadow:.03,maxW:vw*.98,fill:['#cfe9ff','#8fb4d8']});
   }else if(m.tab===1){
     featureCards(0,cy0,vw,chh,true);
   }else{
@@ -1314,17 +1344,59 @@ function drawMenuShort() {
   ctx.restore();
   for(let i=n0;i<mhits.length;i++){const h=mhits[i];h.x=ix+h.x*z;h.y=iy+h.y*z;h.w*=z;h.h*=z;}
 }
+// v11 H2 D3: phone paytable. Two columns, pays about 12 css px, the Locked Parcel on its own full-width row.
+// Same text as the wide paytable; the footer is laid out from the bottom so nothing leaves the panel.
+function payPhone(x0,y0,w,h,E,bet,lb){
+  const ids=['h1','h2','h3','h4','h5','l1','l2','l3','l4','l5','wild','scatter','hidden'];
+  const t1='Night Mail: 1–3 wilds each spin. Stamps add on a line. Three stamps raise the minimum and add two spins, up to three times.';
+  const t2='Locked Hold starts on 3 locked parcels (reels 1, 3, 5), wilds on reels 2–4 with 2 tickets, or 5 tickets. Locked wilds gain +1× each later spin.';
+  const cw2=w-40, lhF=34, n1=E-96, n2=E-62;
+  const L1=wrap(t1,cw2,30).length, L2=wrap(t2,cw2,30).length;
+  const p2=n1-40-(L2-1)*lhF, p1=p2-42-(L1-1)*lhF, gb=p1-118-10;
+  caption('20 AIRSHIPS PAY 5,000x',SW/2,p1-92,44,w,P.gold);
+  caption('ROUND LIMIT 5,000x',SW/2,p1-50,36,w,P.gold);
+  para(t1,SW/2,p1,cw2,30,lhF);
+  para(t2,SW/2,p2,cw2,30,lhF);
+  txt('PAYS SHOWN FOR CURRENT BET '+fmt(bet)+'.',SW/2,n1,28,{ow:.12,shadow:.03,maxW:w-110,fill:['#cfe9ff','#8fb4d8']});
+  txt('WILD SUBSTITUTES FOR ALL BUT SCATTER AND LOCKED PARCEL.',SW/2,n2,28,{ow:.12,shadow:.03,maxW:w-110,fill:['#cfe9ff','#8fb4d8']});
+  const rows=7, rowH=(gb-y0)/rows, gx=24, cwid=(w-gx)/2;
+  const fs=Math.min(38,(rowH-12)/4.8), lh=fs*1.26;
+  ids.forEach((id,i)=>{
+    const wide=id==='hidden', c=wide?0:i%2, r=wide?6:Math.floor(i/2);
+    const x=x0+c*(cwid+gx), cy=y0+r*rowH+rowH/2, cell=wide?w:cwid;
+    const ss=Math.min(rowH*.7,cwid*.34), tx=x+ss+16, tw=cell-ss-22;
+    drawSymbol(id,x+ss/2+6,cy,ss*1.08,{});
+    const n=(id==='wild'||id==='scatter')?4:3, ty=cy-n*lh/2+lh/2;
+    const line=(s,k,f,col)=>txt(s,tx,ty+k*lh,f,{align:'left',ow:.14,shadow:.04,maxW:tw,fill:col||['#fff','#cfe']});
+    if(id==='hidden'){
+      line('LOCKED PARCEL',0,fs);
+      line('3 ON REELS 1, 3, 5',1,fs*.86,[P.labelBet,P.labelBet]);
+      line('STARTS '+NAMES.hidden,2,fs*.86,[P.labelBet,P.labelBet]);
+    }else if(id==='scatter'){
+      [5,4,3].forEach((q,j)=>line(q+'  '+fmt(CFG.scatterPays[q]*bet),j,fs));
+      line('ANYWHERE',3,fs*.86,[P.labelBet,P.labelBet]);
+    }else{
+      const pays=id==='wild'?CFG.pays[CFG.wildPaysAs]:CFG.pays[id];
+      [2,1,0].forEach((j,k)=>line((j+3)+'  '+fmt(pays[j]*lb),k,fs));
+      if(id==='wild')line('SUBSTITUTES',3,fs*.86,[P.labelBet,P.labelBet]);
+    }
+  });
+}
 function drawMenu() {
   if(L.short){drawMenuShort();return;}
   dimAll(0.82);
-  const m = G.menu, bx = 70, by = orient === 'land' ? 50 : 90, bw = SW - 140, bh = SH - (orient === 'land' ? 100 : 180);
+  // v11 H2 D3: on a phone the menu panel uses the whole visible height (the stage is letterboxed) so the paytable can be set larger.
+  const phone = orient === 'port' && W < 600, vTop = -OY / SC, vSpan = H / SC;
+  const m = G.menu, bx = 70, by = phone ? vTop + 56 : orient === 'land' ? 50 : 90, bw = SW - 140, bh = phone ? vSpan - 112 : SH - (orient === 'land' ? 100 : 180);
   panelBox(bx, by, bw, bh);
   const tabs = (window.STK && STK.live ? ['PAYTABLE', 'FEATURES', 'PAYLINES', 'GAME INFO'] : ['PAYTABLE  •  WIN UP TO 5,000x', 'FEATURES', 'PAYLINES']); const tw = (bw - 200 - 10 * (tabs.length - 3)) / tabs.length;
   tabs.forEach((t, i) => wideBtn(bx + 40 + i * (tw + 10), by + 30, tw, 80, t, () => { if (i === 3) STK.openRules(); else m.tab = i; }, { hot: m.tab === i }));
   wideBtn(bx + bw - 130, by + 30, 90, 80, 'X', () => { G.menu = null; });
   const cx0 = bx + 40, cy0 = by + 140, cw = bw - 80, chh = bh - 180;
   const bet = curBet(), lb = bet / CFG.lines;
-  if (m.tab === 0) {
+  if (m.tab === 0 && phone) {
+    payPhone(cx0, cy0, cw, chh, by + bh, bet, lb);
+  } else if (m.tab === 0) {
     // The Engine adapter replaces the local mystery row with the visible parcel.
     if(!window.STK?.live&&SIL.hidden&&!reduce)animateSeal();
     const ids = ['h1', 'h2', 'h3', 'h4', 'h5', 'l1', 'l2', 'l3', 'l4', 'l5', 'wild', 'scatter', 'hidden'];
@@ -1342,7 +1414,7 @@ function drawMenu() {
     ids.forEach((id, i) => {
       const c = i % cols, r = Math.floor(i / cols), x = cx0 + c * cwid, y = cy0 + r * chei;
       const ss = Math.min(chei * 0.62, cwid * 0.42);
-      if (id === 'hidden') { drawSymbol('hidden', x + 12 + ss / 2, y + chei * 0.08 + ss / 2, ss * 1.1, {}); const fs = Math.min(30, chei * 0.14), lx = x + 12 + ss + 14, ty = y + chei * 0.12, lw = cwid - ss - 34; txt('LOCKED PARCEL', lx, ty, fs, { align: 'left', ow: 0.14, shadow: 0.04, maxW: lw, fill: ['#fff', '#cfe'] }); txt('3 ON REELS 1, 3, 5', lx, ty + fs + 8, fs * 0.8, { align: 'left', ow: 0.14, maxW: lw, fill: [P.labelBet, P.labelBet] }); txt('START ' + NAMES.hidden, lx, ty + 2 * (fs + 8), fs * 0.8, { align: 'left', ow: 0.14, maxW: lw, fill: [P.labelBet, P.labelBet] }); return; }
+      if (id === 'hidden') { drawSymbol('hidden', x + 12 + ss / 2, y + chei * 0.08 + ss / 2, ss * 1.1, {}); const fs = Math.min(30, chei * 0.14), lx = x + 12 + ss + 14, ty = y + chei * 0.12, lw = cwid - ss - 34; txt('LOCKED PARCEL', lx, ty, fs, { align: 'left', ow: 0.14, shadow: 0.04, maxW: lw, fill: ['#fff', '#cfe'] }); txt('3 ON REELS 1, 3, 5', lx, ty + fs + 8, fs * 0.8, { align: 'left', ow: 0.14, maxW: lw, fill: [P.labelBet, P.labelBet] }); txt('STARTS ' + NAMES.hidden, lx, ty + 2 * (fs + 8), fs * 0.8, { align: 'left', ow: 0.14, maxW: lw, fill: [P.labelBet, P.labelBet] }); return; }
       drawSymbol(id, x + 12 + ss / 2, y + chei * 0.08 + ss / 2, ss * 1.1, {});
       const fs = Math.min(30, chei * 0.14); let ty = y + chei * 0.12;
       if (id === 'scatter') { [5, 4, 3].forEach((n, j) => txt(n + '  ' + fmt(CFG.scatterPays[n] * bet), x + 12 + ss + 14, ty + j * (fs + 8), fs, { align: 'left', ow: 0.14, shadow: 0.04, maxW: cwid - ss - 36, fill: ['#fff', '#cfe'] })); txt('ANYWHERE', x + 12 + ss + 14, ty + 3 * (fs + 8), fs * 0.8, { align: 'left', ow: 0.14, maxW: cwid - ss - 36, fill: [P.labelBet, P.labelBet] }); }
@@ -1420,8 +1492,8 @@ function drawButtons() {
     }
     if(id==='buy'){
       // A parcel over a plain BUY label, so the key names itself.
-      const bob=reduce?0:Math.sin(NOW/620)*s*.012;
-      hero('parcel',0,-s*.13+bob,s*.46,reduce?0:Math.sin(NOW/900)*.05);
+      const bob=0;
+      hero('parcel',0,-s*.13+bob,s*.46,0);
       txt('BUY',0,s*.27,s*.3,{maxW:s*.68,ow:.13});
     }
     // The icon has its own joint. Keep its housing, touch area and stop transition fixed.
@@ -1545,13 +1617,21 @@ function drawHud(){
     const r=L.hud[id], win=id==='win'&&val>0, h=r.h;
     const pop=id==='win'?(win?winPop:0):tpPulse(tpAge('hud:'+id,val),245);
     const compact=L.compact||id==='bet';
-    const sz=Math.max((L.short?8.5:14)/SC,L.panel.h*(compact?.213:.226))*(1+.068*pop);
+    const sz=Math.max((L.short?11.5:14)/SC,L.panel.h*(compact?.213:.226))*(1+.068*pop);
     const above=compact?.251:.18;
     // Labels stay clear of the painted gold rim: the BET label sits lower and a little smaller.
     const pp=L.panel;
     let ly=r.cy-h*above, dv=0, ls=L.labelSize;
+    if(L.short&&L.compact){
+      // v11 H2 D2: a thin bar has no room to stack label over value. Label at the left of its cell, value at the right, one row.
+      const frac={bal:.4,bet:.3,win:.27}[id], pad=r.w*.045, rowY=pp.cy-pp.h*.2;
+      txt(label,r.x+pad,rowY,ls,{align:'left',fill:col,ow:.115,shadow:.035,maxW:r.w*frac});
+      txt((id==='bal'&&window.STK&&STK.live?STK.fmtBal:fmt)(val),r.x+r.w-pad,rowY,sz,{align:'right',
+        fill:win?['#FFF8CE','#FFBC3A']:'#FFF9E4',ow:.12,shadow:.052,maxW:r.w*(1-frac-.14)});
+      continue;
+    }
     if(L.compact)ly+=pp.h*.035;
-    else if(id==='bet'){ly=pp.cy-pp.h*.255;dv=pp.h*.022;ls*=.9;}
+    else if(id==='bet'){ly=pp.cy-pp.h*.246;dv=pp.h*.046;ls*=.8;}
     txt(label,r.cx,ly,ls,{fill:col,ow:.115,shadow:.035,maxW:r.w*.95});
     txt((id==='bal'&&window.STK&&STK.live?STK.fmtBal:fmt)(val),r.cx,r.cy+h*.166+dv+(L.compact?h*.117:id==='bet'?h*.11:0),sz,{
       fill:win?['#FFF8CE','#FFBC3A']:'#FFF9E4',ow:.12,shadow:.052,maxW:r.w*.928});
@@ -1565,12 +1645,14 @@ function drawSplash() {
   const vw=W/SC, vh=H/SC, top=(SH-vh)/2, mid=SW/2;
   const pitch=Math.min(vw*.32,vh*.46);
   const narrow=clamp((1.4-vw/vh)/.7,0,1);
-  const title=pitch*(.085+.049*narrow), body=pitch*(.059+.054*narrow);
+  // v11 H2 D2: captions never drop below ~8.4 css px, titles ~10.5 (tiny embeds use the short copy).
+  const tiny=SC<.3;
+  const title=Math.max(pitch*(.085+.049*narrow),10.5/SC), body=Math.max(pitch*(.059+.054*narrow),8.4/SC);
   const leading=body*1.2, copyW=pitch*.91;
-  const logo=Math.min(vw*.177,vh*.131), studio=Math.min(pitch*.135,vh*.034);
+  const logo=Math.min(vw*.177,vh*.131), studio=Math.max(Math.min(pitch*.135,vh*.034),9/SC);
   const headH=logo*1.12+studio, h=Math.min(vh*.093,pitch*.43), w=h*4.1;
   const cards=SPLASH().map((it,i)=>{
-    const titles=[it.t], lines=wrap(it.d,copyW,body);
+    const titles=[it.t], lines=wrap(tiny&&it.s?it.s:it.d,copyW,body);
     // Avoid an isolated final word on the smaller cards.
     if(lines.length>2 && !lines.at(-1).includes(' ')){
       const words=lines.at(-2).split(' ');
@@ -1579,7 +1661,7 @@ function drawSplash() {
         lines.splice(-2,2,words.slice(0,-1).join(' '),tail);
       }
     }
-    const drop=i===1?pitch*.062:0;
+    const drop=0;   // v11 H2 D7: all three cards share one top and one title line
     const copyH=pitch*.062+titles.length*title*1.05+lines.length*leading;
     return {it,titles,lines,drop,copyH};
   });
@@ -1599,7 +1681,7 @@ function drawSplash() {
   ctx.fillRect(mid-vw/2,top,vw,vh);
   const intro=easeOutBack(elapsed/470);
   const badgeH=logo*1.24, badgeW=badgeH*1.89;
-  TP.badge(ctx,I('board/badge'),mid-badgeW/2,headY-logo*.212+logo*.06*(1-intro),badgeW,badgeH,reduce?0:NOW,easeOut(elapsed/210));
+  TP.badge(ctx,I('board/badge'),mid-badgeW/2,headY-logo*.212+logo*.06*(1-intro),badgeW,badgeH,0,easeOut(elapsed/210));
   txt(NAMES.studio,mid,headY+headH-studio*.5,studio,
       {ow:.16,fill:['#e3fffa','#65d4cf'],alpha:easeOut(elapsed/340)});
   cards.forEach(({it,titles,lines,drop},i)=>{
@@ -1649,9 +1731,9 @@ function medal(x,y,r,filled,label,focus=false,gold=false){
 function route(f){
   const night=G.mode==='fs',r=L.logo,w=r.w,h=r.h;
   const plaque=L.plaque;
-  const winText=f.phase==='win'&&f.count>0&&f.tier==='small'?'WIN  '+fmt(f.count):null;
+  const winText=f.phase==='win'&&f.count>0&&f.tier==='small'&&!scene?.holdHud?'WIN  '+fmt(f.count):null;
   if(!G.fsInfo){
-    TP.badge(ctx,I('board/badge'),r.x,r.y,r.w,r.h,reduce?0:NOW,1);
+    TP.badge(ctx,I('board/badge'),r.x,r.y,r.w,r.h,0,1);
     if(winText)caption(winText,plaque.cx,plaque.cy,plaque.h*.84,plaque.w*.94);
     else if(f.phase==='trigger'){
       // Say why the round started. A natural Locked Hold names its trigger.
@@ -1661,13 +1743,8 @@ function route(f){
     else if(!G.menu){
       // Idle: never blank. Two lines trade places slowly (about 4 s each); the fades overlap, so at least one line is always drawn.
       const lines=['WIN UP TO 5,000×','3 TICKETS START NIGHT MAIL'];
-      if(reduce)caption(lines[0],plaque.cx,plaque.cy,plaque.h*.72,plaque.w*.93);
-      else{
-        // v8 D4: fade-through. Each line holds 4 s: ~200 ms in, hold, ~200 ms out; the next starts only after the last is gone.
-        const ph=Math.max(0,NOW-G.bootAt)%8000, i=ph<4000?0:1, l=ph-i*4000;
-        const a=smooth(l/200)*(1-smooth((l-3800)/200));
-        if(a>.003)caption(lines[i],plaque.cx,plaque.cy,plaque.h*.72,plaque.w*.93,P.cream,a);
-      }
+      // v14: the line changes once per spin, never on a timer.
+      caption(lines[(G.rounds||0)%2],plaque.cx,plaque.cy,plaque.h*.72,plaque.w*.93);
     }
     return;
   }
@@ -1684,8 +1761,8 @@ function route(f){
   else caption(planeName,plaque.cx,plaque.cy,plaque.h*.79,plaque.w*.93);
   const chips=G.route+(f.phase==='drop'?f.drops.filter((d,i)=>f.t>=845+i*220).length:0);
   if(night){
-    const start=r.cx-w*.386,dx=w*.0965;
-    caption('STAMPS  '+Math.min(9,chips)+' / 9',r.cx,r.cy-h*.185,h*.263,w*.81);
+    const start=r.cx-w*.344,dx=w*.086;
+    caption('STAMPS  '+Math.min(9,chips)+' / 9',r.cx,r.cy-h*.135,h*.235,w*.78);
     ctx.lineWidth=6;ctx.lineCap='round';ctx.strokeStyle='#1a2037';ctx.beginPath();ctx.moveTo(start,r.cy+h*.158);ctx.lineTo(start+8*dx,r.cy+h*.158);ctx.stroke();
     ctx.strokeStyle=P.gold;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(start,r.cy+h*.158);ctx.lineTo(start+Math.max(0,Math.min(8,chips-1))*dx,r.cy+h*.158);ctx.stroke();
     {
@@ -1701,7 +1778,7 @@ function route(f){
       const gate=(i+1)%3===0;
       // The next socket indexes in place. Filled stamps seat in sequence
       // at the actual parcel contact. Never move an awarded value to a new slot.
-      const idle=reduce?0:impulse((NOW-G.bootAt+4870-i*341)%6173,1120);
+      const idle=0;
       const seat=reduce||f.phase!=='drop'||i<G.route?0:impulse(f.t-845-(i-G.route)*220,365);
       // v9 F3 D5/D6: progress beat. Stamps just counted pop in sequence and the tier gate they reach
       // flashes; one stamp short of a gate, that gate's socket throbs; Super's head-start stamps ping in.
@@ -1720,10 +1797,9 @@ function route(f){
     }
   }else{
     caption('WILDS LOCK AND GROW',r.cx,r.cy-h*.146,h*.26,w*.8);
-    caption('+1× PER SPIN',r.cx,r.cy+h*.18,h*.196,w*.78,'#a4faf1');
+    caption('+1× PER SPIN',r.cx,r.cy+h*.18,h*.196,w*.6,'#a4faf1');
     if(!reduce)for(const sign of [-1,1]){
-      const age=(NOW-G.bootAt+(sign>0?4210:4370))%5699;
-      const step=impulse(age,1300)+(f.phase==='interest'?impulse(f.t-155,490):0);
+      const step=(f.phase==='interest'?impulse(f.t-155,490):0);
       ctx.save();ctx.translate(r.cx+sign*w*.367,r.cy+h*.18);
       ctx.rotate(sign*step*1.14);
       const d=Math.min(w*.058,h*.126);
@@ -1737,7 +1813,7 @@ function route(f){
       caption((k==='MIN STAMP'?'MIN':k==='WILDS HELD'?'HELD':k)+'  '+v,r.cx,r.cy,Math.min(13.5/SC,r.h*.72),r.w*.91,ink);
       return;
     }
-    caption(k,r.cx,r.cy-r.h*.203,Math.min(r.h*.33,Math.max(13.5/SC,r.h*.257)),r.w*.91,ink);
+    caption(k,r.cx,r.cy-r.h*.203,Math.min(r.h*.33,Math.max(13.5/SC,r.h*.257)),r.w*.74,ink);
     caption(v,r.cx,r.cy+r.h*.17,r.h*.385,r.w*.84);
   }
   {
@@ -1759,8 +1835,13 @@ function route(f){
     ctx.save();ctx.translate(rx,ry);ctx.scale(1+bump,1+bump);
     if(f.port)caption('ROUND  '+fmt(G.rtV),0,0,Math.max(rs,24),L.logo.w*.5);
     else{
-      caption('ROUND TOTAL',0,-rs*.95,rs*.62,b.w*1.5,P.labelBalance);
-      caption(fmt(G.rtV),0,rs*.2,rs,b.w*1.7);
+      // v12 J2: its own small Carved Slab backing, so passing airships never run behind the figures
+      const ph=Math.min(b.h*.86,rs*2.5),pw=b.w;
+      ctx.scale(1/(1+bump),1/(1+bump));
+      pressMetal(-pw/2,-rs*1.32,pw,ph,Math.min(ph*.074,10));
+      caption('ROUND TOTAL',0,-rs*.66,rs*.56,pw*.82,P.labelBalance);
+      ctx.scale(1+bump*.3,1+bump*.3);
+      caption(fmt(G.rtV),0,rs*.3,rs*.9,pw*.78);
     }
     ctx.restore();
   }
@@ -1817,11 +1898,19 @@ function safe(cx,cy,w,t,opening=0){
   ctx.rotate(reduce?0:(smooth((t%4600-120)/990)+smooth((t%4600-2480)/835))*Math.PI*.5);
   ctx.drawImage(im,-w/2,-w/2,w,w);ctx.restore();
 }
+// v12 J1: where the delivery airship is at q (0..1 across the drop). The hull (sprite content reaches .29 x width above its centre once banked)
+// always keeps a margin under the top edge of the visible canvas, so the whole ship shows at every aspect; it still skims the top of the board.
+function shipTrack(q,port,big){
+  const size=(big?port?680:840:port?245:280)*(.91+.16*Math.sin(Math.PI*q));
+  const ww=W/SC, x=-OX/SC+ww+size*.6-(ww+1.2*size)*q;
+  if(big)return {size,x,y:SH*(.2+.22*Math.sin(Math.PI*q))};
+  const top=(SH-H/SC)/2, margin=Math.max(14,12/SC), bob=10;
+  const y=Math.max(L.frame.y+39-(port?.2*size:0),top+margin+.29*size+bob)+Math.sin(q*TAU)*bob;   // portrait: ride higher so the hull is not hidden by the board top
+  return {size,x,y};
+}
 function flyShip(f,q,big){
   if(reduce)return;
-  const size=(big?f.port?680:840:f.port?245:280)*(.91+.16*Math.sin(Math.PI*q));
-  const ww=W/SC, x=-OX/SC+ww+size*.6-(ww+1.2*size)*q;
-  const y=big?SH*(.2+.22*Math.sin(Math.PI*q)):L.frame.y+39+Math.sin(q*TAU)*23;
+  const {size,x,y}=shipTrack(q,f.port,big);
   ctx.save();
   for(let i=0;i<6;i++){
     const u=(q*5+i/6)%1,s=size*(.1+.11*u);
@@ -1874,9 +1963,9 @@ function stampFX(f){
     f.drops.forEach((d,i)=>{
       const impact=580+i*220,q=sat((f.t-impact+485)/485);
       const tx=x+u*(d.col+.5),ty=y+u*(d.row+.5);
-      const release=(impact-485)/f.duration,ss=(f.port?245:280)*(.91+.16*Math.sin(Math.PI*release));
-      const sx=-OX/SC+W/SC+ss*.6-(W/SC+1.2*ss)*release;
-      const sy=L.frame.y+39+Math.sin(release*TAU)*23+.18*ss;
+      const release=(impact-485)/f.duration,sh=shipTrack(release,f.port,false),ss=sh.size;
+      const sx=sh.x;
+      const sy=sh.y+.18*ss;   // v12 J1: the parcel leaves the hull wherever the ship now flies
       if(q>0&&q<1){
         ctx.save();ctx.translate(lerp(sx,tx,smooth(q)),lerp(sy,ty,q*q)-48*Math.sin(q*Math.PI));
         const size=u*(.43+.54*q);ctx.rotate((1-q)*-.63);hero('parcel',0,0,size);
@@ -1904,7 +1993,7 @@ function stampFX(f){
         }
         if(G.route+i<9){
           const p=smooth(a*1.28);
-          medal(lerp(tx,L.logo.cx+L.logo.w*((G.route+i)*.0965-.386),p),
+          medal(lerp(tx,L.logo.cx+L.logo.w*((G.route+i)*.086-.344),p),
             lerp(ty,L.logo.cy+L.logo.h*.158,p)-Math.sin(p*Math.PI)*94,24-p*9,true,'');
         }
       }
@@ -1983,7 +2072,7 @@ function skyScene(f,hold,finish){
   const iw=im.width*scale,ih=im.height*scale;
   backdrop(im,m-iw/2+w*.032*Math.sin(t/1320),mid-ih/2+h*.026*Math.sin(t/1130),iw,ih,t,hold&&!finish);
   if(!hold||finish){
-    ctx.save();ctx.globalAlpha*=finish?.85:.42;
+    ctx.save();   // v15: solid clouds, no outlines showing through each other
     hero('cloudbank',m-w*.35+w*.075*Math.sin(t/1470),mid+h*.52,w*.81);
     hero('cloudbank',m+w*.4-w*.064*Math.sin(t/1780),mid+h*.56,w*.74);
     ctx.restore();
@@ -1993,7 +2082,7 @@ function skyScene(f,hold,finish){
   radiance.addColorStop(0,hold?'#ffab3d66':'#48e4ff59');radiance.addColorStop(1,'rgba(23,13,40,0)');
   ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha*=.67+.33*Math.sin(t/490);
   ctx.fillStyle=radiance;ctx.fillRect(m-w/2,mid-h/2,w,h);ctx.restore();
-  flight(t,hold,finish);
+  flight(t,hold,finish&&!f.calm);   // v12 J1: no coins in the air on a calm TOTAL WIN
 }
 function presentation(hidden,finish=false){
   const f=frameInfo(), t=reduce?0:f.t, port=f.port;
@@ -2003,11 +2092,11 @@ function presentation(hidden,finish=false){
   const tall=finish&&port;
   const x=tall?SW*.5:port?SW*.265:SW*.14, y=tall?SH*.15:port?SH*.21:SH*.598;
   const size=tall?452:port?504:510;
-  actorAt(f,'guest',tall?SW*.72:port?SW*.755:SW*.86,tall?SH*.968:port?SH*.324:SH*.876,size,finish?'bigwin':'bonus',t);
+  actorAt(f,'guest',tall?SW*.72:port?SW*.755:SW*.86,tall?SH*.968:port?SH*.324:SH*.876,size,finish?f.calm?'idle':'bigwin':'bonus',t);
   if(finish){
     const w=tall?420:port?421:447;
     hero('jackpot',x,y+(1-k)*260,w*k);
-    treasure(t,x,y-w*.09,w*.79,14);
+    if(!f.calm)treasure(t,x,y-w*.09,w*.79,14);
   }else if(hidden){
     safe(x,y+(1-k)*190,(port?419:422)*k,t);
     treasure(t,x,y+152,335,7);
@@ -2030,7 +2119,7 @@ function superRibbon(cx,cy,w,h,size){
 }
 function promptCue(y,t){
   const w=orient==='port'?649:545;
-  ctx.save();ctx.translate(SW*.5,y+(reduce||t<700?0:Math.sin((t-700)/330)*8));
+  ctx.save();ctx.translate(SW*.5,y);
   const s=reduce?1:easeOutBack((t-330)/304);
   ctx.scale(s,s);
   plate(-w/2,-61,w,122,true);
@@ -2044,7 +2133,7 @@ function boarding(f){
   const head=hidden?NAMES.hidden:superMail?'NIGHT MAIL':NAMES.bonus;   // SUPER is the ribbon above it
   const text=hidden?'Held wilds gain +1× each later spin.':superMail?'STAMPS START AT 3×':'Collect 3 stamps to upgrade and add 2 spins.';
   const k=reduce?1:easeOutBack(t/433);
-  const breath=reduce||t<500?0:Math.sin((t-500)/760)*.022;   // slow breathing scale on the title
+  const breath=0;   // v14: no idle motion on titles or panels
   ctx.save();ctx.translate(mid,y);
   ctx.scale(k*(1+breath),k*(1+breath));
   txt(head,0,0,port?151:172,{ow:.12,maxW:max});
@@ -2055,7 +2144,7 @@ function boarding(f){
     ctx.save();ctx.translate(mid,ry);ctx.scale(q,q);superRibbon(0,0,rw,rh,rh*.92);ctx.restore();
     const mr=port?24:22;
     ctx.save();ctx.globalAlpha*=sat(q);
-    for(let i=-1;i<=1;i++)medal(mid+i*mr*2.6,y-(port?104:96),mr,true,'',false);
+    
     ctx.restore();
   }
   const a=reduce?1:easeOutBack((t-183)/462);
@@ -2063,7 +2152,7 @@ function boarding(f){
   const w=port?897:830,h=port?211:177;
   plate(-w/2,-h/2,w,h);
   txt(f.spins+' FREE SPINS',0,0,port?110:92,{maxW:w*.833});
-  if(!reduce&&t>700){
+  if(!reduce&&t>700&&t<4300){   // v14: one pass only
     // A soft glint drifts across the plate (a clipped gradient band, nothing cached).
     const gx=((t-700)%3600)/3600*(w+h)-w/2-h*.5;
     ctx.save();ctx.beginPath();ctx.rect(-w/2+14,-h/2+14,w-28,h-28);ctx.clip();
@@ -2409,18 +2498,19 @@ function drawWell(f){
 // v8 D4: the banner rank (label) is read from a warped clock so it always equals the tier of the amount shown.
 function awardsW(f){
   const s=f.phase==='win'&&scene&&scene.phase==='win'?scene:null,k=s&&s.warp;
-  if(!k||!k.length||f.t<400){TP.awards(f);return;}
+  const L0=f.lead==null?400:f.lead;   // v12 J1: the capped banner has no lead-in
+  if(!k||!k.length||f.t<L0){TP.awards(f);return;}
   const wt=t=>{
-    if(t<400)return t;
+    if(t<L0)return t;
     let j=-1;for(let i=0;i<k.length;i++)if(k[i][0]<=t)j=i;
     if(j<0)return t;
     const a=k[j],b=k[j+1];
     return b?a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]):a[1]+(t-a[0]);
   };
   const g=Object.assign({},f,{t:wt(f.t),end:wt(f.end),duration:wt(f.duration)});
-  const e=f.t-400,c=f.ctx;
+  const e=f.t-L0,c=f.ctx;
   c.save();
-  if(wt(400)-400>60&&e<330){   // entering at a rank above NICE: a short scale-in instead of the rank-up springs
+  if(wt(L0)-L0>60&&e<330){   // entering at a rank above NICE: a short scale-in instead of the rank-up springs
     const q=easeOut(e/330),bx=f.board.x+2.5*f.board.cell,by=f.board.y+2*f.board.cell;
     c.globalAlpha*=sat(e/90);c.translate(bx,by);c.scale(.6+.4*q,.6+.4*q);c.translate(-bx,-by);
   }
