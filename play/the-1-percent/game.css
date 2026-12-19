@@ -45,7 +45,7 @@ body.qa-still #bg::before, body.qa-still #bg::after { animation: none; }
 #tape span b { color: var(--white); font-weight: normal; margin-left: .35em; }
 #ticker.fast #tape { animation-duration: 3.2s; opacity: 1; }
 @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-#tstop { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: var(--navy); color: var(--gold); }
+#tstop { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: var(--gold); }
 #tstop .ts { display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; }
 #tstop img { height: 1.5em; width: auto; }
 #tstop b { color: var(--white); font-weight: normal; font-size: 1.25em; }
@@ -53,8 +53,7 @@ body.qa-still #bg::before, body.qa-still #bg::after { animation: none; }
 #ticker.slowing #tape { opacity: 1; }
 #ticker.stop #tstop { display: flex; animation: tstamp .32s cubic-bezier(.2,0,.3,1) both; }
 #ticker.stop #tape { visibility: hidden; }
-#ticker.stop.big #tstop { background: var(--gold); color: var(--ink); text-shadow: none; animation: tstamp .32s cubic-bezier(.2,0,.3,1) both, tbig .42s .32s 3; }
-#ticker.stop.big #tstop b { color: var(--ink); }
+#ticker.stop.big #tstop { animation: tstamp .32s cubic-bezier(.2,0,.3,1) both, tbig .42s .32s 3; }
 #ticker.missed #tstop { animation: tmiss .55s ease-out both; }
 @keyframes tstamp { 0% { transform: scale(2.8); opacity: 0; } 62% { transform: scale(.93); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes tbig { 50% { filter: brightness(1.5); transform: scale(1.06); } }
@@ -175,6 +174,51 @@ body.qa-still .twk { display: none; }
 /* S12fx round 2 B3: nobody sees these while a card, a menu or a sheet covers the board, or while the tape is hidden at a stop (Amb in 68-room.js) */
 body.amb-off #bg::before, body.amb-off #bg::after, body.amb-off .rp, body.amb-off #tape, body.amb-off .reel .sym .pic, body.amb-off .pt-watch .p-hand_minute { animation-play-state: paused !important; }
 #ticker.stop #tape { animation-play-state: paused; }
+
+/* Popout S. The font boxes include transparent leading. Align the actual
+   capitals with the centres of the two engraved wells. */
+body.popout #panel.small .ro {
+  padding: .5em 1.5% 0;
+  gap: .42em;
+  overflow: visible;
+}
+body.popout #panel.small .ro > * { flex: none; min-height: 0; line-height: .74; }
+body.popout #panel.small #roBet::before { height: 58%; }
+body.popout #man { z-index: 1; }
+body.popout .ticker-tag { bottom: 4%; }
+html.stake-replay body.popout .ticker-tag { bottom: 13%; }
+
+/* Keep the full names next to the strike symbols at this scale. The three
+   longer names each use the full width. The short ranks share a row. */
+body.popout #side.tight #bonusBox {
+  padding: .2em .28em;
+  gap: .09em;
+  line-height: 1;
+}
+body.popout #side.tight #bonusBox .bb-name {
+  width: 164%; scale: .61 1; transform-origin: left; white-space: nowrap;
+}
+body.popout #side.tight #bonusBox .bb-row {
+  width: 134%; scale: .746 1; transform-origin: left; flex-wrap: nowrap; gap: .1em;
+}
+body.popout #side.tight #bonusBox .bb-row > * { min-height: 0; }
+body.popout #side.tight #bonusBox #bbList.t2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .04em .1em;
+  zoom: 1;
+}
+body.popout #side.tight #bbList.t2 .k { gap: .14em; min-width: 0; white-space: nowrap; }
+body.popout #side.tight #bbList.t2 .k:nth-child(-n+4) { grid-column: span 2; }
+body.popout #side.tight #bbList.t2 .k img { width: 1em; height: 1em; }
+body.popout #side.tight #bbList.t2 .k em { display: block; scale: .84 1; transform-origin: left; }
+body.popout #side.tight #bbList.t2 .k:nth-child(n+5) em { scale: .65 1; }
+body.popout #side.tight #bbList.t2 .k.next em { color: var(--gold); }
+/* A replay also reserves the strip above the frame. Its smaller frame
+   leaves a wider side column, enough to pair the long names as well. */
+html.stake-replay body.popout #side.tight #bbList.t2 .k { grid-column: auto; }
+html.stake-replay body.popout #side.tight #bbList.t2 .k em { scale: .84 1; }
+html.stake-replay body.popout #side.tight #bbList.t2 .k:is([data-s="1"],[data-s="2"]) em { scale: .48 1; }
 .reel .strip { will-change: auto; }
 
 /* The 1 Percent: the side column, what sits on the reels in a bonus, the panels, the full-screen moments, the motion.
@@ -191,7 +235,7 @@ html { overscroll-behavior: none; }
 .sb:active { filter: brightness(1.2); }
 .sb:disabled { opacity: .45; cursor: default; }
 /* Phase O: a buy that is ready. The plaque names it and its price; the X cancels it at no cost */
-#replayInfo { color: var(--white); background: var(--navy); border: .1em solid var(--blue); border-radius: .28em; padding: .4em; font-size: .82em; }
+#replayInfo { color: var(--white); border: .1em solid transparent; border-image: var(--slab) 45 fill / .4em stretch; padding: .4em; font-size: .82em; }
 #bonusBox { background: linear-gradient(rgba(11,16,48,.8), rgba(11,16,48,.9)), var(--stone) center / 100% 100% no-repeat; border: .1em solid var(--gold); box-shadow: 0 0 0 .1em var(--ink), inset 0 0 0 .07em rgba(242,169,59,.35); border-radius: .28em; padding: .45em .5em; color: var(--white); display: flex; flex-direction: column; gap: .22em; min-height: 0; }
 .bb-name { color: var(--gold); letter-spacing: .05em; text-align: center; }
 .bb-row { display: flex; justify-content: space-between; align-items: center; gap: .5em; white-space: nowrap; }
@@ -255,6 +299,13 @@ body[data-layout=port] #bonusBox { flex-direction: row; flex-wrap: wrap; column-
 body[data-layout=port] #bonusBox > .bb-name, body[data-layout=port] #bonusBox > .bb-note, body[data-layout=port] #bonusBox > #bbList { flex-basis: 100%; }
 body[data-layout=port] .bb-row { flex: 1; }
 html.stake-replay #bBuy, html.stake-replay #bAuto, html.stake-replay #bBet { display: none; }
+#spinIcon svg { display: none; }
+html.stake-replay #hud:not(.busy) #spinIcon svg { display: block; width: 100%; height: 100%; }
+body.popout > #replayInfo { position: fixed; z-index: 6; inset: 0 0 auto; height: 30px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; font-size: 12px; line-height: 12px;
+  padding: 0; border-width: 0; border-image-width: 4px; pointer-events: none; }
+body.popout > #replayInfo span { flex: none; white-space: nowrap; }
+body.popout > #replayInfo span + span { color: #ffe9a6; }
 #bAuto[hidden], #bTurbo[hidden] { display: none; }
 #autoN { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: var(--white); font-weight: normal; font-size: var(--bolt); pointer-events: none; }
 
@@ -282,13 +333,19 @@ html.stake-replay #bBuy, html.stake-replay #bAuto, html.stake-replay #bBet { dis
 /* ---- panels: the bonus menu, the confirm, autoplay, rules. Window sized, readable on a phone ---- */
 .modal { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(5,6,15,.72); padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); }
 .modal.on { display: flex; }
-.sheet { width: min(440px, 100%); max-height: 100%; overflow: auto; background: linear-gradient(rgba(11,16,48,.9), rgba(11,16,48,.95)), var(--stone) center / 100% 100% no-repeat var(--navy); border: 3px solid var(--ink); outline: 0; box-shadow: inset 0 0 0 4px #74cdf3, inset 0 0 0 6px #0b1a4c;   /* Phase S13: the stone frame (pale blue rim, ink edge), no gold, no shadow */ scrollbar-width: thin; scrollbar-color: var(--gold) var(--ink); padding: 12px 14px 14px; color: var(--white); font-size: 15px; line-height: 1.3; -webkit-overflow-scrolling: touch; }
+/* S27. The perimeter is the painted cut edge. The navy centre keeps the cards and long rules separate. */
+.sheet { width: min(440px, 100%); max-height: 100%; overflow: auto; background: var(--navy) padding-box; border: 3px solid transparent; border-image: var(--slab) 45 / clamp(8px, 1.55vmin, 14px) stretch; outline: 0; scrollbar-width: thin; scrollbar-color: var(--gold) var(--ink); padding: 12px 14px 14px; color: var(--white); font-size: 15px; line-height: 1.3; -webkit-overflow-scrolling: touch; }
 .sheet.wide { width: min(760px, 100%); }
 .sheet.tall { height: 100%; }
-.sheethd { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: -12px; margin: -12px -14px 8px; padding: 10px 14px; background: var(--navy) var(--stone) center / 100% 100% no-repeat; border-bottom: 3px solid #74cdf3; z-index: 2; }
+.sheethd { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: -4px; margin-bottom: 8px; padding: 2px 0 8px; background: var(--navy); z-index: 2; }
+.sheethd::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: var(--stone) center 15% / 100% 450% no-repeat; }
 .sheethd h2 { font-weight: normal; font-size: 21px; letter-spacing: .06em; color: var(--gold); text-shadow: 0 2px 0 var(--ink); }
-.chunk, .close { font: inherit; font-size: 16px; letter-spacing: .05em; color: var(--white); cursor: pointer; border: 2px solid var(--ink); border-radius: 6px; padding: 9px 14px; min-height: 40px; background: var(--navy) var(--stone) center / 100% 100% no-repeat; white-space: nowrap; }
+.chunk, .close { font: inherit; font-size: 16px; letter-spacing: .05em; color: var(--white); cursor: pointer; border: 2px solid transparent; padding: 9px 14px; min-height: 44px; border-image: var(--slab) 45 fill / 7px stretch; background: none; white-space: nowrap; }
 .chunk.go { color: var(--gold); }
+/* BUY and its confirmation keep the same carved stone as CLOSE. Only the armed card gets a brass rail. */
+.chunk.go:not([data-buy], #cfYes) { border-image: var(--tag9) 60 fill / 11px stretch; }
+#cfBetRow button img { display: block; width: 24px; height: 24px; pointer-events: none; }
+#autoPick .chunk { padding-inline: 4px; min-width: 0; }
 .chunk.small { min-width: 44px; padding: 6px 10px; font-size: 20px; }
 .chunk:disabled { opacity: .4; cursor: default; }
 .chunk:active:not(:disabled), .close:active { filter: brightness(1.2); transform: translateY(1px); }
@@ -305,12 +362,13 @@ html.stake-replay #bBuy, html.stake-replay #bAuto, html.stake-replay #bBet { dis
 #autoPick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
 /* rules and paytable */
 #rules { font-size: 14px; line-height: 1.42; }   /* Phase F: the page's one plain face, no second body font */
-#rules h3 { font-family: 'OnePct', serif; font-weight: normal; color: var(--gold); font-size: 18px; letter-spacing: .05em; margin: 16px 0 6px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--blue); padding-bottom: 3px; }
+#rules h3 { font-weight: normal; color: var(--gold); font-size: 18px; letter-spacing: .05em; margin: 16px 0 6px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-image: var(--slab) 45 fill / 6px stretch; }
 #rules ul { padding-left: 1.2em; } #rules li { margin: .28em 0; } #rules p { margin: .4em 0; }
 #rules table { width: 100%; border-collapse: collapse; margin: 6px 0; }
-#rules th { color: var(--gold); font-weight: normal; text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--blue); font-family: 'OnePct', serif; }
+#rules th { color: var(--gold); font-weight: normal; text-align: right; padding: 4px 6px; }
+#rules tr:nth-child(even) { background: rgba(116, 205, 243, .065); }
 #rules th:first-child, #rules td:first-child { text-align: left; }
-#rules td { text-align: right; padding: 4px 6px; border-bottom: 1px solid rgba(43,75,255,.3); vertical-align: middle; }
+#rules td { text-align: right; padding: 4px 6px; vertical-align: middle; }
 #rules td i { display: block; font-style: normal; font-size: 12px; opacity: .75; }
 #rules .r-pay td:first-child { display: flex; align-items: center; gap: 8px; }
 #rules .r-pay tr.r-special td[colspan] { text-align: left; font-size: 13px; line-height: 1.25; }   /* Phase R: the scatter and the contract have a row too */
@@ -326,12 +384,12 @@ html.stake-replay #bBuy, html.stake-replay #bAuto, html.stake-replay #bBet { dis
 .r-lead { font-size: 15px; }
 
 /* ---- toast, fatal error, loader ---- */
-#toast { position: fixed; left: 50%; top: max(10px, env(safe-area-inset-top)); transform: translate(-50%, -160%); z-index: 40; max-width: min(92vw, 520px); background: var(--navy); color: var(--white); border: 2px solid var(--gold); outline: 2px solid var(--ink); padding: 8px 14px; font-size: 15px; text-align: center; transition: transform .22s ease-out; pointer-events: none; }
+#toast { position: fixed; max-width: min(92vw, 520px); text-align: center; pointer-events: none; }
 #toast.on { transform: translate(-50%, 0); }
 /* Phase K: the speed says its name. A plate over the middle of the screen for a moment, when the speed key is tapped and once on load
    when a visit starts faster than normal. It takes no touch. */
 #fatal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(5,6,15,.86); padding: 14px; }
-#fatalCard { max-width: 420px; background: var(--navy); border: 3px solid var(--red); outline: 3px solid var(--ink); padding: 18px; text-align: center; font-size: 17px; line-height: 1.35; }
+#fatalCard { max-width: 420px; background: var(--navy) padding-box; border: 3px solid transparent; border-image: var(--slab) 45 / 14px stretch; padding: 18px; text-align: center; font-size: 17px; line-height: 1.35; }
 #fatalBtn { margin-top: 14px; }
 #loader { position: fixed; inset: 0; z-index: 60; background: var(--navy); display: flex; align-items: center; justify-content: center; }
 #loaderIn { text-align: center; width: min(70vw, 360px); }
@@ -349,23 +407,18 @@ body.busy #roBet { cursor: default; }
 .sheet::-webkit-scrollbar { width: 10px; }
 .sheet::-webkit-scrollbar-track { background: var(--ink); }
 .sheet::-webkit-scrollbar-thumb { background: var(--gold); border: 2px solid var(--ink); border-radius: 5px; }
-.switch { position: relative; flex: none; width: 54px; height: 28px; border-radius: 14px; border: 2px solid var(--ink); background: var(--ink); box-shadow: inset 0 0 0 2px rgba(242,169,59,.5); cursor: pointer; font: inherit; color: var(--white); padding: 0; }
-.switch > i { position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 2px solid var(--ink); transition: transform .15s, background .15s; }
-.switch[aria-checked=true] { background: var(--gold); }
-.switch[aria-checked=true] > i { transform: translateX(26px); background: var(--navy); }
-.switch.lab { width: auto; min-width: 54px; height: 40px; border-radius: 6px; padding: 0 12px 0 64px; background: var(--navy) var(--stone) center / 100% 100% no-repeat; font-size: 16px; letter-spacing: .05em; white-space: nowrap; }
-.switch.lab::before { content: ''; position: absolute; left: 8px; top: 7px; width: 46px; height: 22px; border-radius: 12px; background: var(--ink); box-shadow: inset 0 0 0 2px rgba(242,169,59,.5); }
-.switch.lab > i { left: 11px; top: 9px; width: 14px; height: 14px; }
-.switch.lab[aria-checked=true]::before { background: var(--gold); }
-.switch.lab[aria-checked=true] > i { transform: translateX(24px); }
+.switch { position: relative; flex: none; width: 70px; height: 44px; border: 0; border-image: var(--slab) 45 fill / 7px stretch; background: none; cursor: pointer; font: inherit; color: var(--white); padding: 0; }
+.switch > i { display: flex; justify-content: center; align-items: center; font-size: 13px; font-style: normal; }
+.switch[aria-checked=true] { border-image: var(--tag9) 60 fill / 12px stretch; }
+.switch[aria-checked=true] .opt-off, .switch[aria-checked=false] .opt-on { display: none; }
 .switch:disabled { opacity: .4; cursor: default; }
-#settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 18px; padding: 4px 0 10px; border-bottom: 2px solid rgba(242,169,59,.5); margin-bottom: 4px; }
-.set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; }
-.set-row span { color: var(--gold); letter-spacing: .08em; font-size: 14px; }
-input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; max-width: 190px; height: 12px; background: var(--ink); border: 2px solid var(--gold); border-radius: 6px; cursor: pointer; }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; background: var(--gold); border: 2px solid var(--ink); border-radius: 5px; }
-input[type=range]::-moz-range-thumb { width: 18px; height: 18px; background: var(--gold); border: 2px solid var(--ink); border-radius: 5px; }
-#sess { position: fixed; left: 50%; top: max(2px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 8; font-size: 11.5px; letter-spacing: .05em; color: var(--white); background: rgba(5,6,15,.72); border: 1px solid rgba(242,169,59,.5); padding: 1px 8px; white-space: nowrap; pointer-events: none; }
+#settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 6px 24px; padding: 4px 0 10px; margin-bottom: 4px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.set-row > span { color: var(--gold); letter-spacing: .08em; font-size: 15px; }
+input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; max-width: 190px; height: 44px; background: var(--stone) center / 100% 18px no-repeat; border: 0; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 25px; height: 32px; border: 0; border-image: var(--tag9) 60 fill / 11px stretch; background: none; }
+input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; border-image: var(--tag9) 60 fill / 11px stretch; background: none; }
+#sess { position: fixed; left: 50%; top: max(2px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 8; font-size: 11.5px; letter-spacing: .05em; color: var(--white); border: 1px solid transparent; border-image: var(--slab) 45 fill / 4px stretch; padding: 3px 8px; white-space: nowrap; pointer-events: none; }
 
 /* ---- reel feel ---- */
 #symfx { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 4; }
@@ -381,11 +434,8 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; background: var
 @keyframes antic { from { opacity: .3; } to { opacity: 1; } }
 #well.tension .reel:not(.spin) .sym:not([data-s="9"]) .pic { opacity: .5; transition: opacity .2s; }
 #well.tension .reel:not(.spin) .sym[data-s="9"] .pic { animation: pulse .5s ease-in-out infinite; }
-/* the Ticker's symbol lights as its reel lands: a gold bar under it. A stop that pays no line: the bar goes red and the symbols step back */
-.sym.named::after { content: ''; position: absolute; left: 24%; right: 24%; bottom: 3%; height: 5%; background: var(--gold); border: 1.5px solid var(--ink); border-radius: 3px; animation: namedbar .22s ease-out both; }
-.sym.named .pic { animation: named .36s cubic-bezier(.3,1.6,.5,1); }
+/* The Takeover strike still draws across the removed symbol. */
 @keyframes namedbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes named { 0% { transform: scale(1); } 45% { transform: scale(1.16); } 100% { transform: scale(1); } }
 .sym.miss::after { background: var(--red); }
 .sym.miss .pic { animation: miss .55s ease-out both; }
 @keyframes miss { 0% { transform: translateX(0); } 18% { transform: translateX(-5%); } 38% { transform: translateX(5%); } 58% { transform: translateX(-3%); } 100% { transform: translateX(0); opacity: .5; } }
@@ -399,32 +449,14 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; background: var
 .wg.n0.melting .w-mark { transition-delay: .5s; }
 @keyframes wmark { 0%, 78%, 100% { filter: brightness(1); } 88% { filter: brightness(1.22); } }
 .reel:not(.spin) .sym[data-s="0"] .pic { animation: yacht 4.8s ease-in-out infinite alternate; transform-origin: 50% 85%; }
-.reel:nth-child(2n):not(.spin) .sym[data-s="0"] .pic { animation-delay: -1.7s; }
-.reel:not(.spin) .sym[data-s="0"]:nth-child(2n) .pic { animation-delay: -3.3s; }
 @keyframes yacht { from { transform: rotate(-1.5deg) translateY(1.5%); } to { transform: rotate(1.5deg) translateY(-1.5%); } }
 /* a win. Winners move, each symbol its own way, the rest dim toward the navy well. --a is how big: calm under 10x the bet, loud from 10x */
 #well { --a: 1; --l: .14; }
 #well.loud { --a: 1.7; --l: .45; }
 #well.haswin .sym .pic, #well.haswin .gl .pic { transition: opacity .2s; opacity: .4; }
-#well.haswin .win .pic { opacity: 1; animation: w-pop .7s cubic-bezier(.3,1.4,.5,1) both, w-light .7s ease-out both; }
-#well.haswin.loud .win .pic { animation-duration: .6s, .9s; animation-iteration-count: 2, 1; }
-#well.haswin .sym[data-s="0"].win .pic { animation-name: w0, w-light; }
-#well.haswin .sym[data-s="1"].win .pic { animation-name: w1, w-light; }
-#well.haswin .sym[data-s="2"].win .pic { animation-name: w2, w-light; }
-#well.haswin .sym[data-s="3"].win .pic, #well.haswin .sym[data-s="4"].win .pic, #well.haswin .sym[data-s="5"].win .pic, #well.haswin .sym[data-s="6"].win .pic, #well.haswin .sym[data-s="7"].win .pic { animation-name: wr, w-light; transform-origin: 50% 60%; animation-duration: .6s; }   /* round 8: one pop for the five royals, no tilt */
-#well.haswin .win .wg.pic { animation-name: w8, w-light; transform-origin: 50% 90%; }
-@keyframes w-light { 0% { filter: brightness(1); } 30% { filter: brightness(calc(1 + var(--l))); } 100% { filter: brightness(1); } }
-@keyframes w-pop { 0% { transform: scale(1); } 38% { transform: scale(calc(1 + .2 * var(--a))); } 100% { transform: scale(1.06); } }
-@keyframes w0 { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(calc(-6deg * var(--a))) scale(1.12); } 55% { transform: rotate(calc(5deg * var(--a))) scale(1.1); } 100% { transform: rotate(0) scale(1.06); } }
-@keyframes w1 { 0% { transform: scale(1); } 20% { transform: scale(1.12, .88); } 46% { transform: scale(.96, calc(1 + .2 * var(--a))); } 100% { transform: scale(1.06); } }
-@keyframes w2 { 0% { transform: rotate(0) scale(1); } 20% { transform: rotate(calc(5deg * var(--a))) scale(1.12); } 40% { transform: rotate(calc(-5deg * var(--a))) scale(1.12); } 60% { transform: rotate(calc(3deg * var(--a))) scale(1.1); } 100% { transform: rotate(0) scale(1.06); } }
-@keyframes w8 { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(calc(6deg * var(--a))) scale(1.12); } 55% { transform: rotate(calc(-4deg * var(--a))) scale(1.1); } 100% { transform: rotate(0) scale(1.06); } }
-@keyframes wr { 0% { transform: scale(1); } 30% { transform: scale(1.14); } 100% { transform: scale(1.04); } }
-#well.haswin .win .wg .cube { animation: icehop .5s ease-out 2; }
-@keyframes icehop { 40% { transform: translateY(-7%) rotate(6deg); } }
-/* a line's own amount on a small plate; a glass calling out what it adds */
-.lamt { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: .08em .4em; color: var(--white); background: var(--navy); border: 2px solid var(--gold); border-radius: .25em; box-shadow: 0 0 0 2px var(--ink); animation: lamt .3s cubic-bezier(.3,1.6,.5,1) both; line-height: 1.15; }
-@keyframes lamt { from { transform: translate(-50%, -50%) scale(.3); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+/* Board.amount positions and animates the painted glyphs. The shadow follows their silhouette. */
+#lamts .lamt.amt { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; color: var(--white);
+  padding: 0; border: 0; background: none; box-shadow: none; filter: drop-shadow(0 .07em .025em var(--navy)) drop-shadow(0 .04em .07em var(--ink)); }
 .chip { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 0 .3em; color: var(--ink); background: var(--gold); border: 2px solid var(--ink); border-radius: .25em; animation: chip .9s ease-out both; }
 @keyframes chip { 0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%, -160%) scale(1); opacity: 0; } }
 /* a word across the well for a beat: +5 SPINS, SEALED DEAL, LIFE LOST, FULL BOARD */
@@ -549,8 +581,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; background: var
 #well.edge-red::after, #well.edge-gold::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 7px solid var(--red); animation: welledge .5s ease-out 2 both; }
 #well.edge-gold::after { border-color: var(--gold); }
 @keyframes welledge { from { opacity: 1; } to { opacity: 0; } }
-#ticker.flash.red #tstop { background: var(--red); color: var(--white); }
-#ticker.flash.gold #tstop { background: var(--gold); color: var(--ink); text-shadow: none; }
 
 /* ---- the full-screen moment: bonus intro, bonus end, the five win tiers, max win, Blind Trust, Bank Bailout ---- */
 #card { position: fixed; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; font-size: clamp(13px, 3.3vmin, 38px); background: radial-gradient(ellipse at 50% 45%, rgba(43,75,255,.3), rgba(11,16,48,.9) 55%, rgba(5,6,15,.97)); animation: cardin .22s ease-out both; }
@@ -664,21 +694,11 @@ body.qa-still #bgBonus { transition: none; }
 .pt img { position: absolute; display: block; }
 /* the yacht: at rest it is the yacht alone (the flag and the wake reach past its picture). On a win the flag runs up and the wake breaks. */
 .pt-yacht .p-wake, .pt-yacht .p-flag { opacity: 0; }
-#well.haswin .win .pt-yacht .p-wake { animation: ywake .7s ease-out both; }
-#well.haswin .win .pt-yacht .p-flag { animation: yflag .7s cubic-bezier(.3,1.5,.5,1) both; }
-#well.haswin.loud .win .pt-yacht :is(.p-wake, .p-flag) { animation-duration: 1.2s; }
-@keyframes ywake { from { opacity: 0; transform: translateX(18%) scale(.5, .3); } 25% { opacity: 1; transform: translateX(0) scale(1.08, 1.1); } 60% { opacity: 1; transform: translateX(-4%) scale(1, .92); } to { opacity: 1; transform: none; } }
-@keyframes yflag { from { opacity: 0; transform: scaleY(0) skewX(0); } 35% { opacity: 1; transform: scaleY(1.1) skewX(-10deg); } 60% { transform: scaleY(1) skewX(8deg); } 80% { transform: skewX(-5deg); } to { opacity: 1; transform: none; } }
 /* the watch: the hands rest at ten past ten and the minute hand ticks. On a win they run round the dial. --sq squashes them to the dial's angle. */
 .pt-watch .p-hand_hour { transform: scaleX(var(--sq, 1)) rotate(-60deg); }
 .pt-watch .p-hand_minute { transform: scaleX(var(--sq, 1)) rotate(60deg); animation: wtick 8s steps(8) infinite; }
 .reel.spin .pt-watch .p-hand_minute { animation: none; }
 @keyframes wtick { from { transform: scaleX(var(--sq, 1)) rotate(60deg); } to { transform: scaleX(var(--sq, 1)) rotate(108deg); } }
-#well.haswin .win .pt-watch .p-hand_minute { animation: wmin .7s cubic-bezier(.3,0,.3,1) both; }
-#well.haswin .win .pt-watch .p-hand_hour { animation: whour .7s cubic-bezier(.3,0,.3,1) both; }
-#well.haswin.loud .win .pt-watch :is(.p-hand_minute, .p-hand_hour) { animation-duration: 1.2s; }
-@keyframes wmin { from { transform: scaleX(var(--sq, 1)) rotate(60deg); } to { transform: scaleX(var(--sq, 1)) rotate(780deg); } }
-@keyframes whour { from { transform: scaleX(var(--sq, 1)) rotate(-60deg); } to { transform: scaleX(var(--sq, 1)) rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) { .pt-watch .p-hand_minute, #well.haswin .win .pt img { animation: none; } #well.haswin .win .pt-yacht :is(.p-wake, .p-flag) { opacity: 1; } }
 body.qa-still .pt-watch .p-hand_minute { animation: none; }
 
@@ -699,20 +719,27 @@ body[data-layout=land] #side.tight.two #bBuy { grid-column: 1 / 3; }
 #bAuto::after, #bTurbo::after { content: ''; position: absolute; left: 0; width: max(100%, var(--tap, 0px)); height: max(100%, var(--tap, 0px)); }
 #bAuto::after { bottom: 0; }
 #bTurbo::after { top: 0; }
-/* the Ticker's own plate, where the frame's plaque is too low for 14 px text */
-#plaque.grown { background: var(--navy); border-radius: calc(var(--tap) * .1); box-shadow: 0 0 0 calc(var(--tap) * .035) var(--gold), 0 0 0 calc(var(--tap) * .075) var(--ink); }
-#plaque.grown #tstop { border-radius: calc(var(--tap) * .1); }
+/* S27. Cover the complete brass inset painted into frame.webp, even when Layout
+   gives the tape extra room. Insets follow the frame independently on each axis. */
+#plaque { overflow: visible; }
+#plaque::before, #plaque.grown::after { content: ''; position: absolute; pointer-events: none;
+  inset: min(0px, calc(50% - var(--lip-y))) min(0px, calc(50% - var(--lip-x))); }
+#plaque::before { border-image: var(--slab) 45 fill / .92em stretch; }
+#plaque.grown::before { border-image-width: max(calc(var(--tap) * .115), .92em); }
+#plaque.grown::after { z-index: 3; border-image: var(--slab) 45 / max(calc(var(--tap) * .115), .92em) stretch; }
+#ticker:not(.stop) { mask-image: linear-gradient(90deg, transparent 2%, #000 22%, #000 78%, transparent 98%); }
+.ticker-tag { position: absolute; right: 6%; bottom: 9%; display: flex; line-height: 1; transform-origin: 100% 100%; color: #ffe9a6; filter: drop-shadow(.045em .04em 0 #05060f) drop-shadow(-.04em -.035em 0 #0b1030) drop-shadow(0 .06em .03em #05060f); }
 
 /* ---- Phase E c: the Ticker louder but honest ---- */
 #tape { opacity: 1; color: #ffd98a; }
 #tape span b { font-size: 1.12em; }
-#tape .mx { color: var(--white); background: var(--red); padding: 0 .5em; border-radius: .3em; box-shadow: 0 0 0 .08em var(--ink); }
+#tape .mx { color: var(--white); padding: 0 .4em; filter: brightness(1.3); }
 #tape .mx b { color: var(--gold); }
 #plaque { transform-origin: 50% 0; }
 #plaque.own { z-index: 6; animation: plown var(--own, .9s) cubic-bezier(.2,0,.3,1) both; }
-#plaque.own #tstop { box-shadow: 0 0 0 .1em var(--gold), 0 0 1.2em rgba(242,169,59,.9); border-radius: .2em; }
+#plaque.own #tstop { background: transparent; }
 @keyframes plown { 0% { transform: scale(1); } 16% { transform: scale(1.75); } 72% { transform: scale(1.75); } 100% { transform: scale(1); } }
-#tstop .tpay { font-style: normal; color: var(--white); background: var(--ink); border: .08em solid var(--gold); border-radius: .25em; padding: 0 .35em; font-size: .92em; letter-spacing: .03em; animation: tstamp .3s cubic-bezier(.2,0,.3,1) both; }
+#tstop .tpay { font-style: normal; color: var(--white); padding: 0 .35em; font-size: .92em; letter-spacing: .03em; animation: tstamp .3s cubic-bezier(.2,0,.3,1) both; }
 #ticker.stop.big #tstop .tpay { color: var(--gold); }
 #ticker.missed #tstop { color: #ff9aa6; }
 #ticker.missed #tstop img { filter: grayscale(.8) brightness(.8); }
@@ -770,45 +797,87 @@ body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height
 #warmbox { position: fixed; left: 0; top: 0; width: 70vw; height: 50vh; overflow: hidden; opacity: .01; pointer-events: none; z-index: 1; font-size: 30px; }
 #warmbox img { width: 64px; height: 64px; }
 
-/* ---- Phase F 1: the bonus menu. One card a mode: painted name plate, picture, one short line, price and button. Details behind the i. ---- */
+/* ---- Bonus menu. Painted name, picture, price and action on one stone per mode. ---- */
 #modalBuy .sheet.wide { width: min(1000px, 100%); display: flex; flex-direction: column; overflow: hidden; }
 #modalBuy .sheethd { flex: none; }
 .b-bar { flex: none; display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: baseline; font-size: 13px; }
 .b-bar .b-tip { margin-left: auto; opacity: .8; font-size: 12px; }
 #buyList { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(var(--bcols, 4), minmax(0, 1fr)); grid-auto-rows: var(--bh, 200px); gap: var(--bgap, 8px); margin-top: 6px; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--gold) var(--ink); }
-/* Phase S13: a buy card is the intro cards' carved stone (.stone: outline, lit rim, recessed face), no gold edge, no shadow. Name in gold letters on the face, the picture, the price and the key,
-   an even padding all round. A card that is lit (an armed switch) is the same stone, brighter. */
 .buy { position: relative; scroll-snap-align: start; min-height: 0; display: flex; flex-direction: column; container-type: inline-size; --rim: 5px; --ol: 2px; }
 .buy > .st-in { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; padding: clamp(4px, 4.5cqw, 10px); overflow: hidden; }
-.buy.on { filter: brightness(1.28) saturate(1.15); }
+/* An armed card takes the painted brass rail inside its existing edge. */
+.buy.on::after { content: ''; position: absolute; inset: calc(1px - var(--rw)); pointer-events: none;
+  border: var(--rw) solid transparent; border-image: var(--plate9) 150 / var(--rw) stretch; }
 .buy.poor .b-price b { color: var(--red); }
 /* the name: gold letters straight on the face, no plate */
 .b-plate { flex: none; height: 30px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .b-name { font-size: 21px; line-height: 1; color: var(--gold); white-space: nowrap; letter-spacing: .03em; }
 .b-name:not(.has-lt) { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
-.buy.bwide > .st-in { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 8px; row-gap: 2px; } .buy.bwide .b-plate { grid-column: 2; grid-row: 1; } .buy.bwide .b-pic { grid-column: 1; grid-row: 1 / 3; } .buy.bwide .b-foot { grid-column: 2; grid-row: 2; align-self: end; }   /* the wide last card on a phone: picture beside the text */
+/* Fit the whole safe inside the wide phone card, including its shorter last row. */
+.buy.bwide > .st-in { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 8px; row-gap: 2px; padding-block: 4px; }
+.buy.bwide .b-plate { grid-column: 2; grid-row: 1; }
+.buy.bwide .b-pic { grid-column: 1; grid-row: 1 / 3; height: 100%; }
+.buy.bwide .b-foot { grid-column: 2; grid-row: 2; align-self: end; }
 .b-pic { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(5,6,15,.55)); }
 .b-foot { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 3px; }   /* price over the key, the key the card's full width: nothing is beside anything, so nothing is squeezed */
 .b-foot > button { width: 100%; min-height: 44px; margin: 0; box-shadow: none; }
-.buy .switch.lab::before { box-shadow: none; } .buy .switch { box-shadow: none; }
-.buy.stay .switch.lab { padding: 0 8px 0 62px; text-align: center; }
-.b-price { min-width: 0; text-align: center; } .b-price b { display: block; font-size: 18px; color: var(--white); white-space: nowrap; } .b-price > span { font-size: 12px; color: var(--gold); white-space: nowrap; }
-/* a narrow card: smaller price and button so both stay on one line */
-.b-price > span i { font-style: normal; }
-#buyList.narrow .b-price b { font-size: 15px; } #buyList.narrow .b-price > span { font-size: 11.5px; } #buyList.narrow .chunk { padding-left: 9px; padding-right: 9px; min-width: 0; } #buyList.narrow .buy.stay .switch.lab { min-width: 0; padding: 0 5px 0 56px; font-size: 13px; letter-spacing: 0; height: 36px; } #buyList.narrow .buy.stay .b-price b { font-size: 14px; } #buyList.narrow .switch.lab::before { top: 5px; } #buyList.narrow .switch.lab > i { top: 7px; } #buyList.narrow .b-foot { gap: 4px; }
+.b-foot > button:focus-visible { outline: 2px solid var(--white); outline-offset: -3px; }
+.b-price { min-width: 0; text-align: center; }
+.b-price b { display: block; font-size: 18px; color: var(--white); white-space: nowrap; }
+.b-price b.has-lt { display: flex; }
+.b-price > span { display: block; font-size: 11.5px; line-height: 1.2; color: var(--gold); }
+.b-price > span i { font-style: normal; white-space: nowrap; }
+.buy.stay .b-price i:first-child { color: var(--white); }
+#buyList:not(.low) .buy.stay .b-price > span { margin-inline: -4px; }
+#buyList.narrow .b-price b { font-size: 15.5px; }
+#buyList.narrow .chunk { padding-inline: 5px; min-width: 0; }
+#buyList.narrow .b-foot { gap: 4px; }
 /* low cards (a phone on its side, the small popouts): tighter, the line may be one line, the picture takes what is left */
 #buyList.low .b-plate { height: 24px; } #buyList.low .buy { --rim: 4px; } #buyList.low .buy > .st-in { gap: 2px; padding: 5px 7px 6px; } #buyList.low .b-name { font-size: 17px; } #buyList.low .b-name:not(.has-lt) { font-size: 12.5px; }
 #buyList.low .buy:not(.bwide) .b-pic { width: 88%; align-self: center; }
-#buyList.low .b-foot { min-height: 36px; } #buyList.low .chunk { min-height: 34px; padding: 4px 12px; } #buyList.low .b-price b { font-size: 15px; } #buyList.low .b-price > span { font-size: 11.5px; }
-@media (max-height: 460px) { #modalBuy.modal { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: max(4px, env(safe-area-inset-bottom)); } #modalBuy .sheet { padding: 6px 8px 6px; } #modalBuy .sheethd { top: 0; margin: -6px -8px 8px; padding: 3px 10px; } #modalBuy .sheethd h2 { font-size: 16px; } #modalBuy .close { min-height: 30px; padding: 3px 12px; font-size: 14px; } .b-bar { font-size: 12px; margin: 0; } .b-bar .b-tip { font-size: 11.5px; } #buyList { margin-top: 3px; } }
+#buyList.low .b-foot { min-height: 36px; } #buyList.low .chunk { min-height: 36px; padding: 4px; } #buyList.low .b-price b { font-size: 15.5px; }
+@media (max-height: 460px), (max-width: 520px) and (max-height: 700px) {
+  #modalBuy.modal { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+  #modalBuy .sheet { padding: 6px 8px; }
+  #modalBuy .sheethd { top: 0; margin-bottom: 3px; padding: 0 2px 8px; }
+  #modalBuy .sheethd h2, #modalBuy .close { font-size: 16px; }
+  #modalBuy .close { min-height: 30px; padding: 3px 12px; }
+  .b-bar { font-size: 12px; margin: 0; }
+  #buyList { margin-top: 3px; }
+  #buyList .buy > .st-in { padding-block: 4px; row-gap: 2px; }
+}
+/* Reserve the same space under all prices when the recurring rate takes two lines. */
+@media (max-height: 460px) and (max-width: 940px) {
+  #buyList.low .b-price > span { min-height: 2lh; display: grid; align-content: center; }
+}
+@media (max-height: 460px) and (max-width: 680px) {
+  #buyList .buy.stone { --rw: 6px; }
+  #buyList.low .buy > .st-in { padding-inline: 2px; }
+}
 @media (max-width: 520px) { .b-bar .b-tip { display: none; } }
 
 /* ---- Phase F 2: one display face. What Paint (67-paint.js) sets in the painted letters keeps its box: a line high, in line where it was in line ---- */
 :where(.ptd.has-lt) { min-height: 1lh; }   /* :where: a button keeps its own 44 px floor */
 .has-lt.lt-inl { display: inline-flex; vertical-align: baseline; }
-.sheethd h2.has-lt, .bb-row > span.has-lt, .b-price b.has-lt, .set-row > span.has-lt, #rules h3 .has-lt { justify-content: flex-start; }
+.sheethd h2.has-lt, .bb-row > span.has-lt, .set-row > span.has-lt, #rules h3 .has-lt { justify-content: flex-start; }
 .bb-row > b.has-lt { justify-content: flex-end; }
 #rules h3 .pt { font-size: 1em; }
+#rules .r-heading { display: flex; flex-wrap: wrap; column-gap: .32em; }
+#modalRules .sheet { border-width: 10px; border-image-width: 10px; padding: 6px 8px 10px; }
+#modalRules .sheethd { top: -6px; margin: -6px 0 6px; padding-top: 6px; }
+#rules td i { overflow-wrap: anywhere; }
+/* Keep a full Bailout price together, even at the top USD bet on a 320 px phone. */
+#rules .r-modes:not(.r-tiers) td i { min-width: min(30vw, 8em); }
+@media (max-width: 344px) { #rules .r-modes:not(.r-tiers) { font-size: 12px; } }
+@media (max-width: 400px) {
+  .sheethd h2 { font-size: 17px; }
+  .sheethd .close { font-size: 15px; padding-inline: 9px; }
+  #rules table { font-size: 13px; }
+  #rules th, #rules td { padding-inline: 2px; }
+  #rules .r-pay td:first-child { gap: 4px; }
+  #rules .r-sym { width: 28px; height: 28px; }
+  #rules .r-tiers td, #rules .r-tiers th { font-size: 12px; }
+}
 #tape i.pt { font-style: normal; }
 #panel.inl .ro:has(.has-lt) { gap: .55em; }
 
@@ -900,9 +969,8 @@ body:has(#card:not([hidden]):not(.warm)) #logo { visibility: hidden; }   /* the 
 .rs { position: absolute; top: 0; left: 0; width: 34%; height: 100%; background: linear-gradient(100deg, transparent 20%, rgba(243,241,234,.09) 45%, rgba(243,241,234,.16) 50%, rgba(243,241,234,.09) 55%, transparent 80%); opacity: 0; transform: translateX(-110%); }
 #room.run .rs { animation: rs-sweep .95s ease-out both; }
 @keyframes rs-sweep { 0% { opacity: 1; transform: translateX(-110%); } 100% { opacity: 1; transform: translateX(310%); } }
-/* the tape rattles on after a dead spin; two buttons and no third: the plate says so, in red */
+/* The tape rattles on after a dead spin. */
 #ticker.chat #tape { opacity: 1; filter: brightness(1.25); }
-#ticker.flash.short #tstop { background: var(--navy); color: var(--red); }
 body.qa-still #room *, body[data-bonus] #room * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { #room * { animation: none !important; } }
 
@@ -1054,7 +1122,7 @@ body.qa-still .bl { opacity: 0; }
 @keyframes shred { 0% { transform: none; opacity: 1; } 35% { transform: rotate(-3deg) scale(.97); opacity: 1; } 100% { transform: translateY(22%) rotate(7deg) scale(.8, .7); opacity: 0; } }
 /* the refill: new symbols drop into the emptied cells */
 .sym.dropin .pic { animation: dropin .34s cubic-bezier(.3,.9,.5,1.1) both; animation-delay: inherit; }
-@keyframes dropin { 0% { transform: translateY(-120%); opacity: 0; } 45% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes dropin { 0% { transform: translateY(-120%); opacity: 0; } 45% { opacity: 1; } 66% { transform: translateY(5%) scale(1.08,.84); } 84% { transform: translateY(-2%) scale(.97,1.04); } 100% { transform: none; opacity: 1; } }
 /* THE STRIKE-ORDER STRIP beside the board (code-drawn): the yacht on top never struck, the next one marked, the struck ones inked out */
 #bbList .k5 .ink { position: absolute; left: -2%; top: -15%; width: 72%; height: 130%; overflow: visible; pointer-events: none; }
 #bbList .k5 .ink path { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -1116,11 +1184,6 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 .b-tier .bt-ph img { grid-column: span 2; } .b-tier .bt-ph img:nth-child(3):last-child { grid-column: 2 / span 2; }   /* S14: a 4-column grid so the third token sits in a cell exactly as big as the other two (it was a double-wide cell, so it drew larger) */
 .b-tier .bt-ph img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
 .b-tier .bt-ph img:nth-child(odd) { object-position: right bottom; } .b-tier .bt-ph img:nth-child(even) { object-position: left bottom; } .b-tier .bt-ph img:nth-child(n+3) { object-position: right top; } .b-tier .bt-ph img:nth-child(n+4) { object-position: left top; } .b-tier .bt-ph img:nth-child(3):last-child { object-position: center top; }   /* the tokens sit tight against each other, one block at every size */
-/* round 8: the FS scatter (gold bars on a red cushion). Its own land and win in gold: it thumps down onto its cushion and the gold lights */
-.sym[data-s="9"].landed .pic { animation: scatland .46s cubic-bezier(.3,1.5,.5,1) both; transform-origin: 50% 88%; }
-@keyframes scatland { 0% { transform: translateY(-10%) scale(1.12); filter: brightness(1.5) drop-shadow(0 0 .3em rgba(255,214,110,.9)); } 55% { transform: translateY(0) scale(.94, 1.05); } 100% { transform: none; filter: none; } }
-.sym[data-s="9"].pulse .pic { animation: scatwin .7s cubic-bezier(.3,1.4,.5,1) 2; transform-origin: 50% 88%; }
-@keyframes scatwin { 0% { transform: scale(1); filter: brightness(1); } 35% { transform: scale(1.16); filter: brightness(1.45) drop-shadow(0 0 .35em rgba(255,214,110,.95)); } 100% { transform: scale(1.04); filter: brightness(1.05); } }
 
 /* ================= Phase S2: the free fixes from the polish check (41-polish-check) ================= */
 /* TWO SWAP POINTS for the drawn overlay art (art/overlay, Phase S3). Nothing else needs to change when the images arrive.
@@ -1132,8 +1195,13 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 .plate { background: var(--plate); }
 /* the load screen and the splash: the painted plate over the dimmed office, a slab bar, three cards and a CONTINUE slab */
 #loader { background: #0b1030; overflow: hidden; }
-#loader::before { content: ''; position: absolute; inset: 0; background: var(--room, none) center bottom / cover no-repeat; opacity: 0; transition: opacity .5s; filter: brightness(.42) saturate(.9); }
-#loader.art::before { opacity: 1; }
+#bg { isolation: isolate; }
+#office { position: absolute; pointer-events: none; }
+/* Keep the office quiet behind the sharp reel ink. The splash uses the original full-strength painting. */
+#bg > #office { z-index: -1; filter: blur(clamp(.75px, .26vmin, 2.7px)) brightness(.8); inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+/* Layout keeps the game crop current underneath this splash-specific cover rule. */
+#loader > #office { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; object-position: center bottom; opacity: 0; transition: opacity .5s; filter: brightness(.42) saturate(.9); }
+#loader.art > #office { opacity: 1; }
 #loader::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(5,6,15,0), rgba(5,6,15,.74)); }
 #loaderIn { position: relative; z-index: 1; width: min(88vw, 580px); display: flex; flex-direction: column; align-items: center; }
 #loaderLogo { width: min(64vw, 380px, 82vh); height: auto; aspect-ratio: 800 / 407; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 6px 0 rgba(5,6,15,.7)); }
@@ -1158,7 +1226,7 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
    The hero, the title, the one rule line and the big number are laid over its inner trim in the card's own units (cqw / cqh), so every size scales the same way.
    Frames are still; the heroes move in place; a slow glow breathes over each backdrop. Logo top-centre, side cards raised, the centre card lower, CLICK TO CONTINUE at the foot. ---- */
 #loader.splash { background: #0b1030; }
-#loader.splash::before { opacity: 1; filter: none; transition: none; }   /* the real office, as painted: no blur, no dimming, no scrim */
+#loader.splash > #office { opacity: 1; filter: none; transition: none; }   /* the real office, as painted: no blur, no dimming, no scrim */
 #loader.splash::after { content: none; }
 #loader.splash #loaderIn { width: min(100%, 1280px); height: 100%; max-height: 100%; justify-content: center; gap: clamp(4px, 1.6vh, 18px); padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); transition: transform .3s ease-in, opacity .3s ease-in; --ch: min(59vh, 74vw); }
 #loader.splash #loaderLogo { width: auto; height: min(17vh, 30vw); filter: drop-shadow(0 .8vmin 1.2vmin rgba(5, 6, 15, .75)); animation: spDrop .55s cubic-bezier(.25, 1.35, .4, 1) both; }
@@ -1186,14 +1254,14 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 .sp-line { position: absolute; left: 12cqw; right: 12cqw; top: 80.5cqh; text-align: center; font-size: max(11px, 4.7cqw); line-height: 1.16; letter-spacing: .02em; text-transform: uppercase; color: #ffe9b0; text-wrap: balance; text-shadow: 0 .09em 0 #05060f, 0 0 .5em #05060f, 0 0 .9em rgba(5, 6, 15, .9); }
 .sp-hero { position: absolute; left: 13cqw; right: 13cqw; top: 26cqh; height: 44cqh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
 .sp-hero img { display: block; pointer-events: none; }
-/* card 1: the Ticker's picture, and the multiplier box under it counting through the real ladder (CSS steps, no timers) */
+/* Ticker card. Step through the real ladder in free-standing painted type. */
 .tk-boat { height: 29cqh; width: auto; animation: spBob 3.6s ease-in-out infinite; filter: drop-shadow(0 1.4cqh 1.2cqh rgba(5, 6, 15, .65)); }
-.tk-box { position: relative; margin-top: 2cqh; width: 34cqw; height: 12cqh; border-radius: 1.6cqw; border: .9cqw solid #c98a1f; background: linear-gradient(180deg, #14203f, #0a1128); box-shadow: inset 0 0 0 .35cqw #5a3a0c, inset 0 0 3cqw rgba(255, 220, 120, .3), 0 .8cqh 1.2cqh rgba(5, 6, 15, .6), 0 0 3cqw rgba(242, 169, 59, .35); animation: spBox 7.5s linear infinite; }
-.tk-box > .pt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: max(11px, 8cqw); color: var(--gold); opacity: 0; animation: spLad 7.5s steps(1, end) infinite; animation-delay: calc(-1 * (7.5s - var(--k) * .5s)); filter: drop-shadow(0 .05em 0 #05060f); }
+.tk-box { position: relative; margin-top: 2cqh; width: 64cqw; height: 12cqh; }
+.tk-box > .pt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: max(15px, 18cqw); color: var(--gold); opacity: 0; animation: spLad 7.5s steps(1, end) infinite; animation-delay: calc(-1 * (7.5s - var(--k) * .5s)); filter: drop-shadow(0 .055em 0 #05060f) drop-shadow(0 0 .075em #05060f); }
 .tk-box > .pt.hold { animation-name: spLadHold; }
 @keyframes spLad { 0% { opacity: 1; } 6.6667% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes spLadHold { 0% { opacity: 1; } 26.667% { opacity: 0; } 100% { opacity: 0; } }
-@keyframes spBox { 0%, 73.3% { box-shadow: inset 0 0 0 .35cqw #5a3a0c, inset 0 0 3cqw rgba(255, 220, 120, .25), 0 .8cqh 1.2cqh rgba(5, 6, 15, .6), 0 0 2cqw rgba(242, 169, 59, .3); } 76%, 98% { box-shadow: inset 0 0 0 .35cqw #5a3a0c, inset 0 0 4cqw rgba(255, 220, 120, .6), 0 .8cqh 1.2cqh rgba(5, 6, 15, .6), 0 0 6cqw rgba(255, 205, 90, .9); } }
+
 @keyframes spBob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-2.2%) rotate(1.2deg); } }
 /* card 2: three scatters on glowing discs over the three painted rings, pulsing in turn */
 .sp-hero.sc { display: block; }
@@ -1298,7 +1366,7 @@ body:has(#card.star:not([hidden])) :is(#bTurbo, #bAuto) { visibility: hidden; }
 #card.tier5 #cardFx, #card.votec #cardFx { z-index: 1; }
 @media (max-height: 260px) { #card.full.tier5 .c-note { font-size: 11.5px; line-height: 1.12; } #card.full.intro.tier5 #cardPanel { max-width: min(96vw, 36em); } }   /* a 400x225 popout: the longest note must stay inside the window */
 
-/* buy cards where there is no room for a picture (568x320): no picture, no stamp, the i in the title strip, the line on the whole card */
+/* Very small popouts without room for the picture. */
 #buyList.nopic .b-pic { display: none; }
 body[data-layout=port] #card.max #cardPanel { background: #0b1030; }   /* max win on a phone: the panel stands under the board, over the bar; nothing shows through it */
 
@@ -1407,11 +1475,7 @@ body[data-layout=port] #card.max { font-size: clamp(13px, 5.3vw, 30px); } body[d
 /* the plus sign of "+5 SPINS": two gold bars with the glyphs' ink edge */
 .gd .gplus { position: absolute; top: .2em; width: .62em; height: .62em; filter: drop-shadow(.035em 0 0 #0b1030) drop-shadow(-.035em 0 0 #0b1030) drop-shadow(0 .035em 0 #0b1030) drop-shadow(0 -.035em 0 #0b1030) drop-shadow(0 .05em 0 #05060f); }
 .gd .gplus i { position: absolute; inset: 0; background: linear-gradient(#ffe9a6, #F2A93B 42%, #B8741A); clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
-/* one plate family: the pay of a line, the Ticker's plaque and its punch */
-.lamt.tag9 { --t9: .42em; border: var(--t9) solid transparent; border-image: var(--tag9) 60 fill / var(--t9) stretch; padding: 0 .04em; display: flex; line-height: 1; filter: drop-shadow(0 .08em .1em rgba(5,6,15,.6)); }
-.lamt.tag9 .gd { font-size: .82em; margin: -.16em 0 -.1em; }
-#plaque.grown { box-shadow: none; background: var(--navy); }
-#plaque.grown::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; --t9: calc(var(--tap) * .12); border: var(--t9) solid transparent; border-image: var(--tag9) 60 / var(--t9) stretch; }
+/* The Ticker punch on its separate brass plate. */
 #tpunch { position: absolute; z-index: 8; width: 0; height: 0; pointer-events: none; line-height: 1; }
 #tpunch .tag9 { position: absolute; left: 0; bottom: 0; translate: -50% 0; display: flex; align-items: center; gap: .12em; white-space: nowrap; --t9: .5em; border: var(--t9) solid transparent; border-image: var(--tag9) 60 fill / var(--t9) stretch; padding: 0 .1em; transform-origin: 50% 100%; animation: tpunch var(--own, 1.2s) cubic-bezier(.2,0,.3,1) both; filter: drop-shadow(0 .12em .2em rgba(5,6,15,.7)); }
 #tpunch img { height: 1.05em; width: auto; margin: -.2em 0 -.12em; }
@@ -1447,8 +1511,8 @@ body[data-layout=port] #card.max .loot { height: calc(min(var(--h), 6.5vh) * var
 /* the vote card on a short window on its side (568x320): narrower and lower built, so it stands on the board only, off the bar and the man */
 @media (max-height: 340px) and (min-aspect-ratio: 1/1) { #card.full.votec #cardPanel { padding: .35em .8em .45em; translate: 0 calc(var(--py, 0px) - 6.5vh); } #card.votec .vote5 { width: min(17.2em, 86vw); gap: .25em; } #card.votec .v-row { padding: .25em .55em .35em; row-gap: .2em; } #card.votec .c-art { margin: .2em 0; } }
 /* plaque words: light on dark, whatever the news */
-#ticker.flash.gold #tstop { background: var(--navy); color: #FFE9A6; text-shadow: 0 2px 0 var(--ink); }
-#ticker.flash.red #tstop { background: #2a0a14; color: #ffd0d6; text-shadow: 0 2px 0 var(--ink); }
+#ticker.flash.gold #tstop { color: #FFE9A6; text-shadow: 0 2px 0 var(--ink); }
+#ticker.flash.red #tstop { color: #ffd0d6; text-shadow: 0 2px 0 var(--ink); }
 /* Bank Bailout declined: the word twice the size */
 #spot em.no { font-size: clamp(26px, 6.8vmin, 60px); }
 /* a held glass's multiplier on a phone: bigger */
@@ -1456,6 +1520,7 @@ body[data-layout=port] #card.max .loot { height: calc(min(var(--h), 6.5vh) * var
 /* the buy menu: every title in the gold glyphs; two lines where one would be small */
 .b-name.has-gd { overflow: visible; padding: 0; }
 #buyList.two .b-plate { height: auto; min-height: 40px; padding: 4px 0 7px; overflow: hidden; }
+#buyList.two .bwide .b-plate { padding: 2px 0 5px; }
 #buyList .b-name.g2, #buyList.low .b-name.g2 { font-size: 21px; display: flex; flex-direction: column; align-items: center; gap: .3em; position: relative; }
 
 .b-name.g2 > .lt-t { position: absolute; inset: 0; overflow: hidden; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; user-select: none; white-space: nowrap; }
@@ -1472,17 +1537,62 @@ body[data-layout=port] #card.max .loot { height: calc(min(var(--h), 6.5vh) * var
 #card.votec .v-row { border-color: rgba(242,169,59,.55); }
 #bonusBox { border: .1em solid transparent; border-image: var(--plate9) 150 fill / .5em stretch; background: none; box-shadow: none; border-radius: 0; padding: .45em .5em; }   /* the plate edge is painted over the old padding: border and padding are what they were, so the words have the room they had */
 #bonusBox .bb-name.has-gd { display: flex; justify-content: center; overflow: visible; }
-/* upright two-column buy menu: every key 44 px high */
-#buyList.two .b-foot button, #buyList.two .b-foot .switch { min-height: 44px; }
-#buyList.low.two .b-plate { height: auto; min-height: 28px; padding: 0; } #buyList.low.two .b-name.g2 { gap: .08em; } #buyList.low.two .b-foot button, #buyList.low.two .b-foot .switch { min-height: 36px; }
-#buyList.low.nopic .buy > .st-in { gap: 1px; padding: 3px 7px; } #buyList.low.nopic .b-foot { min-height: 0; gap: 1px; } #buyList.low.nopic .b-foot > button, #buyList.low.nopic .b-foot .switch.lab { min-height: 26px; height: 26px; }   /* S19: the tiny window (568x320, 400x225): picture gone, so the card is name, price, line and a shorter key, all whole */
+/* Short landscape menus keep both title lines clear of the picture. */
+#buyList.low.two .b-plate { height: 34px; min-height: 34px; padding: 2px 0 4px; }
+#buyList.low.two .b-name.g2 { gap: .18em; }
+#buyList.low.nopic .buy > .st-in { gap: 1px; padding-block: 3px; } #buyList.low.nopic .b-foot { min-height: 0; gap: 1px; } #buyList.low.nopic .b-foot > button { min-height: 26px; height: 26px; }
+
+/* Popout S. The five carved cards become rows. The complete price, recurring
+   rate and key sit together, independently of the scrollable descriptions. */
+body.popout .modal, body.popout #modalBuy { padding: max(3px, env(safe-area-inset-top)) 4px max(3px, env(safe-area-inset-bottom)); }
+body.popout .sheet, body.popout #modalBuy .sheet { padding: 5px; font-size: 13px; line-height: 1.18; }
+body.popout .sheethd, body.popout #modalRules .sheethd, body.popout #modalBuy .sheethd { margin: 0; padding: 0 0 5px; top: -5px; gap: 4px; }
+body.popout .sheethd::after { height: 3px; }
+body.popout .sheethd h2, body.popout #modalBuy .sheethd h2 { font-size: 15px; }
+body.popout .sheethd .close, body.popout #modalBuy .close { min-height: 28px; padding: 2px 10px; font-size: 14px; }
+body.popout #modalBuy .sheet.wide { display: grid; height: 100%; grid-template-rows: 28px minmax(0,1fr); row-gap: 1px; }
+body.popout #modalBuy .sheethd { grid-area: 1 / 1; position: static; padding: 0 1px; }
+body.popout #modalBuy .sheethd::after { content: none; }
+body.popout #modalBuy .b-bar { grid-area: 1 / 1; justify-self: center; align-self: center; z-index: 3;
+  display: grid; gap: 0; margin: 0 0 0 36px; text-align: right; font-size: 12px; line-height: 13px; }
+body.popout #buyList { margin: 0; grid-area: 2 / 1; min-width: 0; }
+body.popout #buyList .buy.stone { --rw: 3px; }
+body.popout #buyList.low .buy > .st-in { display: grid; grid-template-columns: 11% 28% minmax(0,1fr);
+  align-items: center; gap: 2px; padding: 0 2px; }
+body.popout #buyList.low .buy .b-pic { grid-area: 1 / 1; width: 100%; height: 26px; }
+body.popout #buyList.low .b-plate { height: 100%; overflow: visible; }
+body.popout #buyList.low .b-name.g2 { font-size: 17px; gap: .14em; }
+body.popout #buyList.low .b-foot { display: grid; grid-template-columns: minmax(0,1fr) 32%; align-items: center; min-height: 0; gap: 2px; }
+body.popout #buyList.low .chunk { padding: 1px; min-height: 27px; font-size: 13px; }
+body.popout #buyList.low .b-price b { font-size: 15px; line-height: 14px; }
+body.popout #buyList.low .b-price > span { display: block; min-height: 0; font-size: 12px; line-height: 13px; white-space: nowrap; }
+body.popout #modalConfirm .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0,1fr) auto auto;
+  gap: 3px 6px; overflow: hidden; }
+body.popout #modalConfirm .sheet > * { grid-column: 1 / -1; margin: 0; }
+body.popout #cfWhat { overflow-y: auto; scrollbar-width: thin; padding-inline: 3px; line-height: 1.15; }
+body.popout #modalConfirm #cfBetRow { grid-column: 1; gap: 1px; }
+body.popout #modalConfirm #cfPriceRow { grid-column: 2; }
+body.popout #cfBetRow div { min-width: 0; flex: 1; }
+body.popout #cfBetRow button { min-width: 33px; min-height: 32px; padding: 3px 4px; }
+body.popout #cfBetRow button img { width: 21px; height: 21px; }
+body.popout #cfBetRow b, body.popout #cfPriceRow b { font-size: 16px; }
+body.popout #cfPriceRow > span, body.popout #cfBetRow div > span { font-size: 12.5px; }
+body.popout #modalConfirm .row2 { display: grid; grid-template-columns: 37% minmax(0,1fr); gap: 5px; }
+body.popout #modalConfirm .row2 button { padding: 3px 5px; min-width: 0; }
+body.popout #modalRules .sheet { padding: 5px; border-width: 6px; border-image-width: 6px; }
+body.popout #settings { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 10px; padding: 2px 0; }
+body.popout .set-row { min-height: 32px; gap: 4px; }
+body.popout .set-row > span { font-size: 13px; }
+body.popout .set-row input { width: 52%; min-width: 0; }
+body.popout .switch { height: 32px; width: 56px; }
+body.popout #rules h3 { margin: 6px 0 4px; padding-block: 5px; font-size: 16px; }
+body.popout #rules, body.popout .r-lead { font-size: 13px; line-height: 1.25; }
 
 /* ---- Phase S8: the win line. A soft glow under a clean gold stroke, a bright head that runs the line, the winners pop in order. No boxes, no particles ---- */
 #lines polyline { animation-duration: .34s; }
 #lines polyline.l-glow { stroke: var(--gold); opacity: .34; filter: blur(5px); }
 #lines polyline.l-head { stroke: #FFF8DC; stroke-dasharray: .09 1; stroke-dashoffset: .09; opacity: .95; animation: linehead 1s linear .12s infinite; }
 @keyframes linehead { from { stroke-dashoffset: .09; } to { stroke-dashoffset: -1; } }
-#well.haswin .win .pic, #well.haswin .win .pt-yacht :is(.p-wake, .p-flag), #well.haswin .win .pt-watch :is(.p-hand_minute, .p-hand_hour) { animation-delay: var(--wd, 0s); }
 
 /* Oz 2026-12-13: no text box says what the next Spin takes. An armed buy shows on the keys: the Buy key lit, the Spin key pulsing the kit's ready glow. */
 body.buy-ready #bBuy #iArrow { filter: brightness(1.5) saturate(1.5); }
@@ -1496,3 +1606,530 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
 #spot[data-outcome] em.free { background: none; border: 0; box-shadow: none; padding: 0; letter-spacing: 0; text-shadow: none; color: var(--gold); display: flex; line-height: 1; }
 #spot em.free .bn-w { display: flex; align-items: center; justify-content: center; margin: -.2em 0 -.12em; white-space: nowrap; }
 #banner.two .bn-w { margin: .12em 0 .38em; }   /* two stacked lines: the pictures reach above and below their line box, so each line gets room */
+
+/* S27. The object, its registered cuts and its highlights share one win
+   clock. A cue never touches the Ticker tag, win amount or held value. */
+#reels .sym { transform-origin: 50% 91%; }
+.prop { position: relative; display: block; flex: none; pointer-events: none; }
+.prop > img, .prop > i { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel:not(.spin) .sym:not(.win) .pt-yacht,
+.reel:not(.spin) .sym:not(.win) .pt-watch .p-hand_minute,
+:not(.win) > .wg .whisky-surface, :not(.win) > .wg .w-mark { animation-delay: var(--rest-phase, 0ms); }
+#well.haswin .win .pic {
+  opacity: 1; animation: var(--act) var(--cue) ease-in-out both, payLight var(--cue) ease-out both;
+  transform-origin: 50% 50%; transition-duration: 80ms;
+}
+#well.haswin .win[data-s="0"] .pic { --act: setSail; transform-origin: 50% 55%; }
+#well.haswin .win[data-s="1"] .pic { --act: unlockCase; transform-origin: 52% 84%; }
+#well.haswin .win[data-s="2"] .pic { --act: windWatch; transform-origin: 41% 45%; }
+#well.haswin .win[data-s="3"] .pic { --act: aceStamp; transform-origin: 50% 90%; }
+#well.haswin .win[data-s="4"] .pic { --act: kingHinge; transform-origin: 20% 50%; }
+#well.haswin .win[data-s="5"] .pic { --act: queenTurn; }
+#well.haswin .win[data-s="6"] .pic { --act: jackHook; transform-origin: 67% 24%; }
+#well.haswin .win[data-s="7"] .pic { --act: tenFlip; }
+#well.haswin .win .wg.pic { --act: toastGlass; transform-origin: 50% 79%; }
+#well.haswin .win[data-s="9"] .pic { --act: stackStrike; }
+#well.haswin .win[data-s="10"] .pic { --act: signDeed; }
+@keyframes payLight { 0%,100% { filter: brightness(1); } 32% { filter: brightness(calc(1 + var(--l))); } }
+/* A stamp, a hinged K, a rolling Q, the hook of the J and a flip on the
+   broad plane of the 10. Return to face-on so a held board stays readable. */
+@keyframes aceStamp {
+  0%,100% { transform: none; }
+  21% { transform: translateY(-9%) scale(.84,.93) skewX(-5deg); }
+  40% { transform: translateY(3%) scale(1.19,.72); }
+  59% { transform: scale(.94,1.08); }
+  78% { transform: scale(1.04,.97); }
+}
+@keyframes kingHinge {
+  0%,100% { transform: none; }
+  24% { transform: skewY(-9deg) scale(.42,1.04); }
+  47% { transform: skewY(4deg) scale(1.12,.96); }
+  68% { transform: skewY(-3deg) scale(.91,1.02); }
+}
+@keyframes queenTurn {
+  0%,100% { transform: none; }
+  14% { transform: rotate(14deg) translateX(4%); }
+  46% { transform: translate(-8%,-2%) rotate(-46deg) scale(1.04); }
+  72% { transform: rotate(10deg) translateX(5%); }
+  88% { transform: rotate(-4deg); }
+}
+@keyframes jackHook {
+  0%,100% { transform: none; }
+  23% { transform: translateY(-5%) rotate(20deg); }
+  48% { transform: translateY(5%) rotate(-19deg) scale(1.05,.94); }
+  68% { transform: rotate(9deg); }
+  84% { transform: rotate(-3deg); }
+}
+@keyframes tenFlip {
+  0%,100% { transform: none; }
+  18% { transform: translateY(-6%) scale(.96,1.04); }
+  35% { transform: translateY(-3%) skewX(-17deg) scale(1.1,.13); }
+  55% { transform: translateY(2%) scale(.95,1.1); }
+  76% { transform: scale(1.04,.92); }
+}
+/* The hull lifts first. Keep room for the wake and mast inside the cell. */
+@keyframes setSail {
+  0%,100% { transform: none; }
+  16% { transform: translate(-5%,4%) rotate(-7deg) scale(.94); }
+  41% { transform: translate(5%,-4%) rotate(10deg) scale(.93); }
+  68% { transform: translate(1%,2%) rotate(-4deg) scale(.94); }
+  84% { transform: translateY(-2%) rotate(2deg) scale(.98); }
+}
+#well.haswin .win .pt-yacht .p-wake { animation: wakeBreak var(--cue) ease-in-out both; }
+#well.haswin .win .pt-yacht .p-flag { animation: flagHoist var(--cue) ease-out both; }
+@keyframes wakeBreak {
+  0%,100% { transform: translate(15%,-24%) scale(.35,.15); opacity: 0; }
+  22% { transform: translate(6%,-23%) scale(.96,.64); opacity: 1; }
+  47% { transform: translate(-9%,-14%) scale(1.15,.93); opacity: 1; }
+  76% { transform: translate(-7%,-22%) scale(.97,.62); opacity: .96; }
+}
+@keyframes flagHoist {
+  0%,100% { transform: scale(0,.1); opacity: 0; }
+  20% { transform: translateY(14%) skewX(-12deg) scale(1,.94); opacity: 1; }
+  43% { transform: translateY(13%) skewX(13deg) scale(.79,.87); opacity: 1; }
+  62% { transform: translateY(15%) skewX(-7deg) scale(1.08,.9); opacity: 1; }
+  81% { transform: translateY(15%) skewX(6deg) scale(.9,.78); opacity: 1; }
+}
+/* One registered lid and one fixed purse. The brass hinge is on the right. */
+.case::before, .case::after { content: ''; pointer-events: none; position: absolute; }
+.case::after {
+  inset: 25% 12% 32% 9%;
+  background: radial-gradient(ellipse at 50% 58%, #fffce1 0 10%, #fff89e99 44%, transparent 72%);
+  clip-path: polygon(0 52%,13% 50%,6% 14%,34% 41%,39% 4%,51% 41%,81% 0,72% 43%,100% 23%,80% 70%,82% 100%,0 59%);
+  opacity: 0; transform-origin: 53% 73%;
+}
+.reel:not(.spin) .sym:not(.win) .case::after { animation: caseEmbers 5.1s var(--rest-phase) ease-in-out infinite; }
+@keyframes caseEmbers { 0%,42%,100% { opacity: .12; transform: scale(.72); } 66% { opacity: .68; transform: scale(1); } 79% { opacity: .28; } }
+#well.haswin .win .case .body { clip-path: polygon(0 32%,15.5% 32%,15.5% 26.5%,65% 38.5%,73% 45%,84% 38%,91% 35%,100% 40%,100% 100%,0 100%); }
+#well.haswin .win .case::before { inset: 0; background: #ffc258; clip-path: polygon(17% 16%,90% 33%,88% 52%,20% 43%); }
+.case .lid, .deed .wax { display: none; }
+#well.haswin .win .case .lid {
+  display: block;
+  clip-path: polygon(0 0,100% 0,100% 40%,91% 35%,84% 38%,73% 45%,65% 38.5%,15.5% 26.5%,15.5% 32%,0 32%);
+  transform-origin: 91% 35%; animation: caseLid var(--cue) ease-in-out both;
+}
+#well.haswin .win .case::after { animation: caseLight var(--cue) ease-out both; }
+@keyframes unlockCase { 0%,100% { transform: none; } 16% { transform: scale(1.09,.88); } 38% { transform: translateY(3%) scale(.98,.97); } 76% { transform: scale(1.06,.98); } }
+@keyframes caseLid {
+  0%,100% { transform: none; }
+  14% { transform: rotate(-6deg); }
+  38%,52% { transform: rotate(14deg) scaleY(.76); }
+  72% { transform: rotate(-3deg); }
+  85% { transform: rotate(3deg); }
+}
+@keyframes caseLight {
+  0%,17%,100% { opacity: 0; transform: scale(.3); }
+  39% { opacity: 1; transform: translateY(-12%) scale(1.22,1.54); }
+  58% { opacity: .9; transform: scale(1.12,1.3); }
+  78% { opacity: .25; transform: scale(.7); }
+}
+/* Let the actual hands run in opposite phases. Both stop at ten past ten. */
+@keyframes windWatch {
+  0%,100% { transform: none; }
+  17% { transform: rotate(-14deg) scale(.92); }
+  43% { transform: rotate(12deg) scale(1.12); }
+  75% { transform: rotate(-6deg) scale(1.02); }
+}
+#well.haswin .win .pt-watch .p-hand_minute { animation: minuteRace var(--cue) cubic-bezier(.18,.02,.23,1) both; }
+#well.haswin .win .pt-watch .p-hand_hour { animation: hourCatch var(--cue) ease-in-out both; }
+@keyframes minuteRace {
+  0% { transform: scaleX(var(--sq)) rotate(60deg); }
+  82% { transform: scaleX(var(--sq)) rotate(793deg); }
+  100% { transform: scaleX(var(--sq)) rotate(780deg); }
+}
+@keyframes hourCatch {
+  0%,100% { transform: scaleX(var(--sq)) rotate(-60deg); }
+  43% { transform: scaleX(var(--sq)) rotate(56deg); }
+  76% { transform: scaleX(var(--sq)) rotate(-73deg); }
+}
+/* Neat whisky and held glasses share the liquid rig. Ice stays conditional
+   on the book. The W uses independent scale to retain its small icy pose. */
+@keyframes toastGlass {
+  0%,100% { transform: none; }
+  18% { transform: rotate(-9deg) scale(1.04,.88); }
+  41% { transform: translateY(-5%) rotate(12deg) scale(.99); }
+  64% { transform: rotate(-6deg) scale(1.04,.95); }
+  83% { transform: rotate(3deg); }
+}
+#well.haswin .win .wg:not(.melting) .whisky-surface { animation: liquidRock var(--cue) ease-in-out both; }
+#well.haswin .win .wg:not(.melting) :is(.whisky-body,.whisky-front) { transform-origin: 50% 80%; animation: liquidKick var(--cue) ease-in-out both; }
+#well.haswin .win .wg .w-mark { animation: monogram var(--cue) ease-out both; }
+#well.haswin .win .wg:not(.melting) .cube:not(.melt) { animation: iceStrike var(--cue) ease-in-out both; }
+#well.haswin .win .wg .cube.c2 { animation-delay: calc(var(--cue) * .07); }
+#well.haswin .win .wg .cube.c3 { animation-delay: calc(var(--cue) * .11); }
+@keyframes liquidRock {
+  0%,100% { transform: none; }
+  21% { transform: translateY(-3%) rotate(11deg) scale(.98,1.1); }
+  46% { transform: translateY(-4%) rotate(-14deg) scale(.97,1.16); }
+  68% { transform: rotate(9deg); }
+  86% { transform: rotate(-4deg); }
+}
+@keyframes liquidKick {
+  0%,100% { transform: none; }
+  21% { transform: skewY(9deg) scaleY(1.08); }
+  46% { transform: skewY(-11deg) scaleY(1.12); }
+  68% { transform: skewY(6deg); }
+  86% { transform: skewY(-2deg); }
+}
+@keyframes monogram { 0%,100% { scale: 1; } 18% { scale: .76; } 49% { scale: 1.18; filter: brightness(1.2); } 76% { scale: .96; } }
+@keyframes iceStrike { 0%,100% { transform: none; } 28% { transform: translateY(-11%) rotate(-18deg); } 55% { transform: translateY(3%) rotate(13deg); } 70% { transform: translateY(-4%) rotate(-6deg); } }
+.gl.in .pic { animation: heavyGlass var(--arrival,440ms) ease-out both; transform-origin: 50% 90%; }
+@keyframes heavyGlass {
+  0% { transform: translate(130%,-70%) rotate(48deg) scale(.72); opacity: 0; }
+  52% { transform: translateY(-6%) rotate(-6deg); opacity: 1; }
+  65% { transform: scale(1.13,.78); }
+  81% { transform: scale(.94,1.06); }
+  100% { transform: none; }
+}
+/* Gold on velvet. The slash follows the real FS alpha and stops above
+   the cushion. Absolute spans share the art's original aspect ratio. */
+.sc-i::after, .mx-bars::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: var(--face) center / contain no-repeat; mask: var(--face) center / contain no-repeat;
+  background: linear-gradient(112deg, transparent 39%, #fffec38c 42%, #fffdeb 47%, transparent 48% 50%, #fff6b2b5 53%, transparent 58%) 120% 0 / 320% 100% no-repeat;
+  opacity: 0;
+}
+.bars .foil {
+  opacity: 0; filter: brightness(1.8) saturate(.54);
+  --cut: linear-gradient(112deg, transparent 39%, #0007 42%, #000 47%, transparent 48% 50%, #0009 53%, transparent 58%);
+  -webkit-mask: var(--cut) 100% 0 / 320% 100% no-repeat; mask: var(--cut) 100% 0 / 320% 100% no-repeat;
+  clip-path: polygon(0 0,100% 0,100% 74%,63% 75%,50% 55%,31% 58%,30% 74%,0 74%); }
+.sym[data-s="9"].pulse .pic { animation: stackStrike var(--accent-time) ease-in-out both; }
+.sym[data-s="9"].pulse .bars .foil, #well.haswin .win .bars .foil { animation: goldCut var(--cue,var(--accent-time)) ease-in-out both; }
+@keyframes stackStrike {
+  0%,100% { transform: none; }
+  18% { transform: translateY(5%) scale(1.09,.85); }
+  40% { transform: translateY(-6%) scale(.93,1.05); }
+  62% { transform: translateY(2%) scale(1.05,.95); }
+  80% { transform: scale(.98,1.03); }
+}
+@keyframes goldCut { 0%,13% { opacity: 0; mask-position: 100% 0; } 25%,68% { opacity: 1; } 83%,100% { opacity: 0; mask-position: 0 0; } }
+/* Contracts are stamped on takeover links, never awarded a line pay. */
+.sym.slam .deed { animation: signDeed var(--accent-time) ease-out both; animation-delay: inherit; }
+.sym.slam .deed .wax, .win .deed .wax {
+  display: block;
+  clip-path: circle(11.2% at 64% 68%); transform-origin: 64% 68%; animation: waxPress var(--cue,var(--accent-time)) ease-out both;
+}
+@keyframes signDeed {
+  0%,100% { transform: none; }
+  19% { transform: translate(4%,-5%) rotate(9deg) scale(.91); }
+  38% { transform: translateY(4%) rotate(-3deg) scale(1.06,.86); }
+  62% { transform: rotate(4deg) scale(.95,1.04); }
+}
+@keyframes waxPress { 0%,100% { transform: none; } 18% { transform: scale(1.75) rotate(-17deg); } 37% { transform: scale(.91); } 61% { transform: scale(1.1); } }
+/* Off-screen idles pause. Real winners still act beneath tier and max art. */
+body.amb-off #well.haswin .win .pic, body.amb-off #well.haswin .win .pic * { animation-play-state: running !important; }
+body.amb-off .case::after, body.amb-off .wg > img { animation-play-state: paused; }
+body.amb-off #well.haswin .win .case::after { animation-play-state: running; }
+/* One moving reflection in the existing polished floor, clipped to the
+   lower glass sill. Keep the navigation beacon at the skyline scale. */
+.floor-light { position: absolute; inset: 86% 0 0; overflow: hidden; clip-path: polygon(0 59%,50% 4%,100% 59%,100% 100%,0 100%); }
+.floor-light::before {
+  content: ''; position: absolute; inset: 0 65% 0 1%;
+  background: linear-gradient(107deg, transparent 5%, #9cd4ff29 46%, #b7daff40 51%, #9cd4ff24 57%, transparent 90%);
+  animation: floorDrift 16s ease-in-out infinite alternate;
+}
+@keyframes floorDrift { from { opacity: .44; transform: translateX(-35%); } 43% { opacity: .91; } 75% { opacity: .52; } to { opacity: .87; transform: translateX(229%); } }
+.rp { animation-name: rp-fly, aircraftSignal; animation-duration: 35s,1.9s; animation-delay: -2.8s,-.26s; }
+@keyframes aircraftSignal { 0%,15% { opacity: .95; } 7%,23%,100% { opacity: .11; } }
+body.amb-off .floor-light::before, body.qa-still .floor-light::before { animation-play-state: paused; }
+/* The wake draws over the bow. The three FS stacks catch in succession,
+   then a longer double reflection travels across the bullion. */
+.tk-boat { animation: boatRise 3.6s ease-in-out infinite; transform-origin: 50% 78%; }
+.tk-wake { position: absolute; top: 19cqh; width: 28cqh; pointer-events: none; animation: bowSpray 3.6s ease-in-out infinite; transform-origin: 50% 75%; }
+@keyframes boatRise { 0%,100% { transform: rotate(-4deg) translateY(2%); } 45% { transform: rotate(5deg) translateY(-5%); } 75% { transform: rotate(-1deg); } }
+@keyframes bowSpray {
+  0%,100% { transform: translate(6%,-3%) scale(.8,.58); opacity: .72; }
+  35% { transform: translate(-7%,-7%) scale(1.17,.89); opacity: 1; }
+  62% { transform: translate(-3%,4%) scale(.96,.68); opacity: .86; }
+}
+.sc-i::after { animation: stackFlash 3.6s ease-in-out infinite; animation-delay: var(--d); clip-path: inset(0 0 25%); }
+@keyframes stackFlash {
+  0%,10% { background-position: 100% 0; opacity: 0; }
+  15%,32% { opacity: .96; }
+  38%,100% { background-position: 0 0; opacity: 0; }
+  0%,100% { transform: scale(1); } 30% { transform: scale(1.1) rotate(-2deg); } 60% { transform: scale(1.02); }
+}
+.mx-bars::before { z-index: 1; animation: ingotFlash 4.2s ease-in-out infinite; }
+@keyframes ingotFlash {
+  0%,4% { opacity: 0; background-position: 100% 0; }
+  10%,30% { opacity: .96; }
+  40%,100% { opacity: 0; background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #well .sym .pic, #well .gl .pic, #well .pic *, #well .pic::after,
+  .tk-wake, .tk-boat, .sc-i::after, .mx-bars::before, .floor-light::before { animation: none !important; }
+}
+
+/* Phone deck. Keep the hand-painted rims at the original weight and extend only the middle of the lower wells. */
+#panel.touch-deck #iDeck { height: var(--deck-h); clip-path: inset(0 0 45%); }
+#panel.touch-deck::before, #panel.touch-deck::after { content: ''; position: absolute; left: 0; width: 100%; pointer-events: none; background: var(--deck-img) no-repeat; }
+#panel.touch-deck::before { top: var(--deck-cut); height: var(--tap); background-size: 100% 344.8276%; background-position: center 77.4648%; }
+#panel.touch-deck::after { bottom: 0; height: calc(var(--deck-h) * .16); background-size: 100% var(--deck-h); background-position: center bottom; }
+#panel.small.touch-deck #roBet::before { height: calc(var(--tap) * .31); }
+#panel.small.touch-deck #roBet, #panel.small.touch-deck #roWin { grid-auto-flow: row; justify-items: center; row-gap: .3em; }
+#panel:not(.small) .ro .val { margin-top: .05em; }
+/* The quiet setting uses cold silver. Both accelerated settings use gold. */
+#bTurbo[data-speed="0"] > #iTurbo { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f7ffff'/%3E%3Cstop offset='.5' stop-color='%23c2defb'/%3E%3Cstop offset='1' stop-color='%2382b3e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(0 0)'%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='%2305060f' stroke='%2305060f' stroke-width='4.6' stroke-linejoin='round'/%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='url(%23g)' stroke='%235379a8' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M18.4 6.2 10.2 17.2h6.1z' fill='%23ffffff' fill-opacity='.6'/%3E%3C/g%3E%3C/svg%3E"); }
+#hud #bTurbo[data-speed], #hud #bAuto.on { filter: none; }
+/* The raised footrest is closer than the chair. Keep the whole chair behind its face, with the soles on the top lip. */
+body:has(#hud.raised-ledge) #man { z-index: 1; }
+#panel.small.touch-deck #roBet::before { right: 5%; }
+
+#panel.small.touch-deck #roBal { padding-top: 2.5px; }
+#panel:not(.small) #roBet { padding-top: 1.6px; }
+
+#hud.wslab.raised-ledge #bAuto #autoN { transform: translate(var(--ix, 0px), calc(-50% + var(--iy, 0px) + .04em)); }
+
+/* S30. A single quiet gesture in the idle well. The active line, a
+   trigger, the ink stamp and the strike each take over immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  #reels .rest-cue[data-s="3"] { --at-rest: rankAce; --pivot: 50% 93%; }
+  #reels .rest-cue[data-s="4"] { --at-rest: rankKing; --pivot: 18% 87%; }
+  #reels .rest-cue[data-s="5"] { --at-rest: rankQueen; --pivot: 50% 73%; }
+  #reels .rest-cue[data-s="6"] { --at-rest: rankJack; --pivot: 69% 15%; }
+  #reels .rest-cue[data-s="7"] { --at-rest: rankTen; --pivot: 30% 90%; }
+  #reels .rest-cue[data-s="9"] { --at-rest: restIngot; --pivot: 50% 84%; }
+  #reels .rest-cue[data-s="10"] { --at-rest: restDeed; --pivot: 64% 68%; }
+  #reels .rest-cue:not(.win,.pulse,.slam,.shred,.miss) > .pic {
+    transform-origin: var(--pivot);
+    animation: var(--at-rest) var(--rest-ms) ease-in-out;
+  }
+  @keyframes rankAce {
+    38% { transform: scale(.985,1.037); }
+    68% { transform: scale(1.012,.987); }
+  }
+  @keyframes rankKing {
+    40% { transform: skewY(-3deg) scaleX(.956); }
+    72% { transform: skewY(1deg); }
+  }
+  @keyframes rankQueen {
+    40% { transform: translateX(-2%) rotate(-4deg); }
+    74% { transform: translateX(.8%) rotate(1.4deg); }
+  }
+  @keyframes rankJack {
+    36% { transform: rotate(3.5deg); }
+    67% { transform: rotate(-1.6deg); }
+  }
+  @keyframes rankTen {
+    33% { transform: skewX(-3deg) scaleY(.975); }
+    65% { transform: skewX(.9deg) scaleY(1.02); }
+  }
+  @keyframes restIngot {
+    38% { transform: scale(1.035,.96); }
+    66% { transform: scale(.99,1.015); }
+  }
+  @keyframes restDeed {
+    37% { transform: rotate(-3deg) skewX(1.2deg); }
+    72% { transform: rotate(1.3deg); }
+  }
+
+  /* A staggered fan retains each painted stack's original angle. The
+     reward props land from below and compress inside their fitted bounds. */
+  #card[data-pace="0"] { --deal-ms: 400ms; --gap-ms: 44ms; }
+  #card[data-pace="1"] { --deal-ms: 210ms; --gap-ms: 19ms; }
+  #card[data-pace="2"] { --deal-ms: 1ms; --gap-ms: 0ms; }
+  #card[data-pace] .c-ph img {
+    animation: dealFan var(--deal-ms) ease-out calc(var(--slot,0) * var(--gap-ms)) both;
+  }
+  #card .c-ph img:nth-child(2) { --slot: 1; }
+  #card .c-ph img:nth-child(3) { --slot: 2; }
+  #card .c-ph img:nth-child(4) { --slot: 3; }
+  #card .c-ph img:nth-child(5) { --slot: 4; }
+  @keyframes dealFan {
+    0% { scale: .78 .64; rotate: -9deg; opacity: .18; }
+    65% { scale: .98 1.04; rotate: 1.8deg; opacity: 1; }
+    100% { scale: 1; rotate: 0deg; opacity: 1; }
+  }
+  #card[data-pace] .loot {
+    transform-origin: 50% 100%;
+    animation: propSeat var(--deal-ms) ease-out both;
+  }
+  #card[data-pace] .loot.r { animation-delay: var(--gap-ms); }
+  @keyframes propSeat {
+    0% { transform: translateY(110%); }
+    55% { transform: translateY(0) scale(.97,1); }
+    72% { transform: scale(1,.9); }
+    100% { transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #card #cardRays, #card #cardPanel, #card #cardPanel *, #card .loot,
+  #well .sym, #well .reel::before, #well .reel::after, #well #sx *,
+  #well .gl, #well .gl *, #plaque, #ticker #tape, #ticker #tstop,
+  #bbList .k5.just .ink path { animation: none !important; }
+  #bbList .k5.just .ink path, #well #sx .x5 path, #card .x5 path { stroke-dashoffset: 0; }
+}
+
+/* S30. The hit areas, painted lettering metrics and slab cuts stay fixed.
+   The pictures sit in the same apertures at every phase of their move. */
+.b-object { position: relative; }
+.b-object > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* The active kit used an expensive animated brightness filter on the whole
+   spin button. Keep its ready colour and let the relief breathe instead. */
+body.buy-ready #bSpin:not(:disabled) { animation: none; }
+body.buy-ready:not(.busy) #iSpin { filter: brightness(1.16) saturate(1.15); }
+body.buy-ready.busy #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8); }
+.modal .chunk:active:not(:disabled), .modal .close:active, #fatalBtn:active { transform: none; }
+#hud #bBuy:active:not(:disabled) #buyPlate { transform: none; }
+#hud #panel .pk:active:enabled > img { transform: none; }
+#hud #panel .pk:active:enabled > img.off { transform: translateX(2.6%); }
+#hud #panel .pk.tile:active:enabled > img { transform: translate(var(--tix, 3.1%), var(--tiy, -5.7%)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    --ui-open: 236ms; --ui-beat: 390ms; --ui-stagger: 35ms;
+    --ui-up: 126ms; --ui-down: 52ms; --ui-seat: cubic-bezier(.20,.73,.29,1);
+  }
+  body[data-speed="1"] { --ui-open: 126ms; --ui-beat: 180ms; --ui-stagger: 15ms; --ui-up: 80ms; --ui-down: 32ms; }
+  body[data-speed="2"] { --ui-open: 72ms; --ui-beat: 82ms; --ui-stagger: 0ms; --ui-up: 48ms; --ui-down: 16ms; }
+
+  /* Seat the keys once as the bar becomes playable. No rippling row of
+     permanent idle loops. A press moves the relief, never the touch box. */
+  body.ready:not(.qa-still) #hud :is(#iArrow, #buyPlate, #iSpin, .ki, #iAuto) {
+    animation: uiSeat var(--ui-open) var(--ui-seat);
+  }
+  #hud :is(.hb > img, #buyPlate, .ki, #spinIcon, #autoN, #roBet > span),
+  :is(.chunk, .close, .switch) > :is(.lt, img, i) {
+    transition: translate var(--ui-up) var(--ui-seat), scale var(--ui-up) var(--ui-seat), opacity var(--ui-up) ease;
+  }
+  #hud .hb:enabled:active > :is(img, #buyPlate, #autoN), #hud #bSpin.space-down #iSpin,
+  #hud #bSpin:is(:active, .space-down) + #spinIcon, #panel .pk:enabled:active .ki,
+  html:not(.stake-replay) body:not(.busy) #roBet:active > span,
+  :is(.chunk, .close, .switch):enabled:active > :is(.lt, img, i) {
+    translate: 0 5%; scale: .955 .91; transition-duration: var(--ui-down);
+  }
+  #hud #bBuy:enabled:active #buyPlate { translate: 0 8%; }
+  #hud #bSpin:is(:active, .space-down) #iSpin { filter: brightness(.86); }
+  #panel .pk:disabled .ki, #bBuy:disabled > :is(#iArrow, #buyPlate) { scale: .97; translate: 0 1.5%; }
+  .modal :is(.chunk, .switch), #panel.small #roBet::before { transition: opacity var(--ui-up) ease; }
+  .modal input[type="range"]:active::-webkit-slider-thumb { translate: 0 1px; scale: .93; }
+  .modal input[type="range"]:active::-moz-range-thumb { translate: 0 1px; scale: .93; }
+  #panel :is(#vBal, #vBet) > .lt, #cfBet > .lt, #cfPrice > .lt { animation: uiDigits var(--ui-up) ease-out; }
+  body.ready #bTurbo[data-speed="0"] #iTurbo { animation: uiSeat var(--ui-open) var(--ui-seat); }
+  body.ready #bTurbo[data-speed="1"] #iTurbo { animation: uiBolt var(--ui-open) ease-out; }
+  body.ready #bTurbo[data-speed="2"] #iTurbo { animation: uiPair var(--ui-open) ease-out; }
+  #bAuto.on #autoN { animation: uiDigits var(--ui-up) ease-out; }
+  #bAuto.on #autoN.step { animation-name: uiCount; }
+  body.buy-ready:not(.busy, .qa-still, [data-speed="2"]) #bSpin:not(:active, .space-down) #iSpin,
+  body.buy-ready:not(.busy, .qa-still, [data-speed="2"]) #bBuy:not(:active) #buyPlate {
+    animation: uiReady 2.8s ease-in-out infinite;
+  }
+  body.amb-off #hud :is(#iSpin, #buyPlate) { animation-play-state: paused !important; }
+
+  /* The sheet shell and its heading take the weight. The rule settles
+     behind the type. All choices are reachable on the first frame. */
+  .modal.on > .sheet, #fatal:not([hidden]) #fatalCard { animation: uiReveal var(--ui-open) ease-out; }
+  .modal.on .sheethd h2, .modal.on .sheethd::after, .modal.on .b-bar, #fatal:not([hidden]) #fatalText,
+  .modal.on :is(#cfWhat, #cfBetRow > div, #cfPriceRow, #cfWarn:not([hidden]), .set-row > span),
+  :is(#modalBet, #modalAuto).on p, #modalRules.on #rules,
+  #sess:not([hidden]), #replayInfo:not([hidden]) {
+    animation: uiSeat var(--ui-open) var(--ui-seat);
+  }
+  .modal.on .sheethd::after { transform-origin: left; animation-name: uiRail; }
+  #modalRules.on .switch[aria-checked="true"] .opt-on { animation: uiSwitchOn var(--ui-up) var(--ui-seat); }
+  #modalRules.on .switch[aria-checked="false"] .opt-off { animation: uiSwitchOff var(--ui-up) var(--ui-seat); }
+  #modalConfirm.on #cfPriceRow, #modalBet.on [aria-pressed="true"] .lt,
+  #modalAuto.on #autoPick .go .lt, html.stake-replay #hud:not(.busy) #spinIcon svg {
+    animation: uiStamp var(--ui-open) var(--ui-seat);
+  }
+  #toast { transition-duration: var(--ui-up); }
+
+  /* One quick stagger per opening. Tier tokens fold in towards the
+     centre of their existing grid, with no travel over a price or key. */
+  .buy[data-mode="TIP"] { --entry: uiCase; --order: 0; }
+  .buy[data-mode="BULL"] { --entry: uiHull; --order: 1; }
+  .buy[data-mode="T1"] { --entry: uiStamp; --order: 2; }
+  .buy[data-mode="T2"] { --entry: uiPair; --order: 3; }
+  .buy[data-mode="BAILOUT"] { --entry: uiSafe; --order: 4; }
+  #modalBuy.on .buy { animation: uiReveal var(--ui-open) ease-out calc(var(--order) * var(--ui-stagger)) backwards; }
+  #modalBuy.on .buy.on::after { animation: uiReveal var(--ui-beat) ease-out; }
+  #modalBuy.on .buy :is(.b-object, .bt-ph) > img {
+    transform-origin: 50% 76%;
+    animation: var(--entry) var(--ui-beat) var(--ui-seat) calc((var(--order) + var(--token, 0)) * var(--ui-stagger)) backwards;
+  }
+  #modalBuy.on .buy .bt-ph > img { transform-origin: center; }
+  .bt-ph img:nth-child(2) { --token: 1; }
+  .bt-ph img:nth-child(3) { --token: 2; }
+  .bt-ph img:nth-child(4) { --token: 3; }
+  .buy[data-mode="T2"] .bt-ph img:nth-child(odd) { --dir: -1; }
+  .buy:focus-within .b-object > img, .buy:focus-within .bt-ph { scale: .965; }
+  .buy .b-object > img, .buy .bt-ph { transition: scale var(--ui-up) ease-out; }
+}
+
+@keyframes uiReveal { from { opacity: .58; } }
+@keyframes uiSwitchOn { from { translate: -9% 0; opacity: .62; } }
+@keyframes uiSwitchOff { from { translate: 9% 0; opacity: .62; } }
+@keyframes uiSeat {
+  0% { translate: 0 -5px; opacity: .7; }
+  65% { translate: 0 1px; opacity: 1; }
+  100% { translate: 0 0; }
+}
+@keyframes uiRail { from { scale: .88 .82; opacity: .4; } 68% { scale: .99 1.04; } }
+@keyframes uiReady { 0%, 100% { scale: 1; } 46% { scale: .966; } }
+@keyframes uiDigits { from { opacity: .72; translate: 0 -7%; } }
+@keyframes uiCount { from { opacity: .72; translate: 0 -7%; } 73% { translate: 0 1%; } }
+@keyframes uiBolt { from { translate: 4% -8%; scale: .82; } 65% { translate: -1% 2%; scale: 1.02; } }
+@keyframes uiPair { from { scale: .72 .93; translate: calc(var(--dir, 1) * 7%) 0; } 64% { scale: .98 .93; } }
+@keyframes uiStamp { from { scale: .80; } 58% { scale: 1 .90; } 78% { scale: .97 1; } }
+@keyframes uiCase { from { rotate: -6deg; scale: .84; } 55% { rotate: 2deg; scale: .97; } 78% { rotate: -1deg; } }
+@keyframes uiHull { from { rotate: 4deg; scale: .89; translate: 3% 1%; } 54% { rotate: -2deg; scale: .97; translate: -1% -1%; } }
+@keyframes uiSafe { from { scale: .94 .84; translate: 0 -7%; } 52% { scale: 1 .88; } 75% { scale: .98 1; } }
+
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+body.qa-still :is(#hud *, .modal *, .modal .sheethd::after, .buy.on::after, #fatal *, #sess, #replayInfo, #toast) {
+  animation: none !important; transition: none !important;
+}
+
+/* S30. One registered light plane above the two existing office plates.
+   Its bounds are those of the actual painting, including the phone crop. */
+#bg #room { z-index: 1; }
+#bg::before { z-index: 1; pointer-events: none; }
+#room::before, #room::after {
+  content: ""; position: absolute; pointer-events: none; opacity: 0;
+  background: linear-gradient(106deg, transparent 8%, #b7e4ff75 47%, #eff3ff8f 57%, transparent 82%);
+}
+/* Two quiet changes of value across the broad faces inside the mullions. */
+#room::before { inset: 26.4% 76.4% 15.8% 12.5%; clip-path: polygon(0 2%, 48% 0, 100% 2%, 100% 99%, 0 100%); }
+#room::after { inset: 27.8% 17.5% 21.8% 76.4%; clip-path: polygon(0 2%, 55% 0, 100% 2%, 100% 100%, 0 99%); }
+/* The painted blue housing catches the same light on the clear lower
+   crossbar. The lamp canvas handles the reflections on the rivets. */
+#blamps::after {
+  content: ""; position: absolute; inset: 88.45% 37% 5.9% 37%; opacity: 0;
+  background: linear-gradient(118deg, transparent 12%, #b5e7ff73 44%, #e8f7ff96 53%, transparent 78%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.qa-still) #room::before { animation: towerLight 9.8s -1s ease-in-out infinite alternate; }
+  body:not(.qa-still) #room::after { animation: towerLight 12s -8s ease-in-out infinite alternate-reverse; }
+  body:not(.qa-still) #blamps::after { animation: railLight 8s linear infinite; }
+  body.ready:not(.qa-still) #logo { transform-origin: 50% 8%; animation: logoEase 10s ease-in-out infinite; }
+  /* Legacy bonus CSS turned the entire room off under its opaque second plate. */
+  body[data-bonus]:not(.qa-still) #room .rp { animation: rp-fly 35s -2.8s linear infinite, aircraftSignal 1.9s -.26s steps(1) infinite !important; }
+  body[data-bonus]:not(.qa-still) #room.run .rs { animation: rs-sweep .95s ease-out both !important; }
+  body[data-bonus]:not(.qa-still) #room.dead .rs { animation: rs-back 1.1s ease-out both !important; }
+  body[data-bonus] #room .floor-light::before { opacity: .5; }
+  body[data-bonus] #room .rl { opacity: 0; }
+}
+@keyframes towerLight { 0% { opacity: .018; } 47% { opacity: .16; } 72% { opacity: .082; } 100% { opacity: .035; } }
+@keyframes railLight {
+  0%, 18% { opacity: 0; transform: translateX(-88%); }
+  29%, 54% { opacity: .26; }
+  71%, 100% { opacity: 0; transform: translateX(88%); }
+}
+@keyframes logoEase { 0%, 32%, 78%, 100% { scale: 1; } 53% { scale: .987 .982; } 62% { scale: .992 .995; } }
+body.amb-off #room::before, body.amb-off #room::after, body.amb-off #blamps::after,
+body.amb-off #room .floor-light::before, body.amb-off #logo, body.amb-off #blamps .bl,
+body.amb-off[data-bonus]:not(.qa-still) #room .rp, body.amb-off[data-bonus]:not(.qa-still) #room .rs {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #room .floor-light::before, #bg::before, #bg::after, #blamps .bl, #room .rp { animation: none !important; }
+  #bgBonus { transition: none; }
+  .twk { visibility: hidden; }
+}
+
+/* S36 (math v7). The gold glass: the same whisky glass with a gilded rim, its W in gold and its multiplier tag.
+   No seal and no ice: it is a plain bonus glass, never a deal. It lands with the weight every glass has. */
+.gl.gold .wg :is(.glass-back, .glass-front) { opacity: .96; filter: sepia(1) saturate(2.3) hue-rotate(-12deg) brightness(1.1); }
+.gl.gold .wg .w-mark { filter: sepia(1) saturate(2.8) hue-rotate(-12deg) brightness(1.18); }

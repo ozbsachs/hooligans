@@ -1,4 +1,4 @@
-/* Tailwind Post. Demo rules, presentation and reel weights. */
+/* Tailwind Post. Rules, presentation and production reel weights (math v1, see math/MATH-SHEET.md). */
 (function (root) {
   const CFG = {
     names: {
@@ -12,8 +12,8 @@
       scatter: 'AIRSHIP TICKET',
       wild: 'WILD COURIER'
     },
-    // Lettering: Astra's README names no font yet, so Lilita One (Google Fonts, one <link> in index.html).
-    font: { family: "'Lilita One', 'Arial Black', Impact, sans-serif", googleHref: 'https://fonts.googleapis.com/css2?family=Lilita+One&display=swap' },
+    // Lettering: Lilita One, bundled (motion/LilitaOne-latin.woff2, OFL).
+    font: { family: "'Lilita One', 'Arial Black', Impact, sans-serif" },   // Stake build: bundled motion/LilitaOne-latin.woff2 only
     palette: {
       textTop: '#fff6d6', textBottom: '#ffc83a', outline: '#2a1b35', shadow: 'rgba(20,10,30,0.65)',
       gold: '#ffc23a', goldDark: '#c9701f', cream: '#fff2c4', teal: '#1f8f95', tealDark: '#124a57',
@@ -22,15 +22,13 @@
     },
     stage: { land: [1920, 1080], port: [1080, 1920] },
 
-    startBalance: 100000,
+    startBalance: 1000000,
     bets: [0.20, 0.40, 1, 2, 4, 10, 20, 50, 100],
     defaultBet: 2,           // index into bets (1.00)
     lines: 20,
-    anteCost: 1.25,          // ante on: bet costs 1.25x, higher ticket chance
-    anteScatterMul: 1.07,     // Ante reels also trim wild and high weights
-    anteTrim: { wild: 0.6, high: 0.75 },
+    anteCost: 3,             // ante on: bet costs 3x; Night Mail about 1 in 100, richer reels, more Locked Hold
     buyCost: 100,            // bonus buy price in x bet (disabled while ante is on)
-    buyFourScatterChance: 0.08,
+    buyFourScatterChance: 0.07,
     bigWinX: 20, megaWinX: 50, popWinX: 5, epicWinX: 100, maxWinX: 5000,
 
     // 20 fixed paylines, row index (0 = top) for reels 1..5
@@ -46,41 +44,55 @@
     symbolLabels: { h1:'AIRSHIP', h2:'GOGGLES', h3:'COMPASS', h4:'SATCHEL', h5:'PARCEL', l1:'A', l2:'K', l3:'Q', l4:'J', l5:'10', wild:'WILD', scatter:'SCATTER', hidden:'???' },
     // pays for 3 / 4 / 5 of a kind, in multiples of the LINE bet (total bet / 20)
     pays: {
-      h1: [65, 260, 1300], h2: [52, 195, 780], h3: [39, 130, 520], h4: [26, 104, 390], h5: [26, 78, 325],
-      l1: [13, 39, 156], l2: [13, 39, 130], l3: [10, 32, 130], l4: [6, 26, 104], l5: [6, 26, 104]
+      h1: [65, 260, 4000], h2: [52, 195, 780], h3: [39, 130, 520], h4: [26, 104, 390], h5: [26, 78, 325],
+      l1: [15, 40, 100], l2: [14, 36, 90], l3: [12, 32, 80], l4: [10, 28, 70], l5: [10, 28, 70]
     },
     wildPaysAs: 'h1',
     scatterPays: { 3: 2, 4: 10, 5: 50 },   // x TOTAL bet, anywhere
 
     freeSpins: { spins: 10, retrigger: 2, scattersToTrigger: 3,
       tiers: [2,3,5,10], checkpoints: [3,6,9],
+      dropCountWeights: [0.94, 0.035, 0.025],     // 1, 2, 3 parcels per spin
+      tierWeights: [0.82, 0.14, 0.034, 0.006],     // drawn tier before the route minimum applies
+      minAwardX: 0,
       rule: 'Each spin drops 1–3 wilds. Stamps add on each winning line. At 3, 6 and 9 stamps, raise the minimum stamp and gain two spins.' },
-    hiddenBonus: { spins: 8,
-      rule: 'Wilds lock at x1 and gain +1 each following spin. Their values add on each winning line.' },
+    hiddenBonus: { spins: 8, minAwardX: 30,       // Locked Hold always pays at least 30x bet
+      rule: 'Wilds lock at x1 and gain +1 each following spin. Their values add on each winning line. Pays at least 30x.' },
 
     // Base wilds on reels 2–4, hidden on 1/3/5. Night Mail wilds come only from parcels.
     // order of weights: h1 h2 h3 h4 h5 l1 l2 l3 l4 l5 wild scatter hidden
     strips: {
+      // Base: wilds on reels 2-4, hidden parcels on 1/3/5, at most one ticket and one parcel per reel.
       base: [
-        [3.0, 4.0, 5.0, 6.5, 8.0, 12, 12, 13, 13, 13, 0, 2.08, 1.25],
-        [3.0, 4.0, 5.0, 6.5, 8.0, 12, 12, 13, 13, 13, 3.0, 2.08, 0],
-        [3.0, 4.0, 5.0, 6.5, 8.0, 12, 12, 13, 13, 13, 3.0, 2.08, 1.25],
-        [3.0, 4.0, 5.0, 6.5, 8.0, 12, 12, 13, 13, 13, 3.0, 2.08, 0],
-        [3.0, 4.0, 5.0, 6.5, 8.0, 12, 12, 13, 13, 13, 0, 2.08, 1.25]
+        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 0, 2, 0.99],
+        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 3, 2, 0],
+        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 3, 2, 0.99],
+        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 3, 2, 0],
+        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 0, 2, 0.99]
       ],
+      // Priority Dispatch (ante, 3x price): highs x3, wilds 10.7 on reels 2-4, more tickets and parcels.
+      ante: [
+        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 0, 4.29, 3.37],
+        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 10.7, 4.29, 0],
+        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 10.7, 4.29, 3.37],
+        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 10.7, 4.29, 0],
+        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 0, 4.29, 3.37]
+      ],
+      // Night Mail: no wilds, tickets or parcels on the reels; wilds come only from the airship drops.
       fs: [
-        [4,4,.65,.65,.65,.65,.65,.65,16,16,0,0,0],
-        [.65,.65,4,4,.65,.65,.65,16,.65,.65,0,0,0],
-        [.65,.65,.65,.65,4,16,16,.65,.65,.65,0,0,0],
-        [4,.65,4,.65,4,.65,16,.65,16,.65,0,0,0],
-        [.65,4,.65,4,.65,16,.65,16,.65,16,0,0,0]
+        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0],
+        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0],
+        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0],
+        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0],
+        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0]
       ],
+      // Locked Hold: wilds lock and earn +1x each later spin.
       hidden: [
-        [3.5, 4.5, 5.5, 7.0, 8.0, 11, 11, 12, 12, 12, 2.5, 0, 0],
-        [3.5, 4.5, 5.5, 7.0, 8.0, 11, 11, 12, 12, 12, 2.5, 0, 0],
-        [3.5, 4.5, 5.5, 7.0, 8.0, 11, 11, 12, 12, 12, 2.5, 0, 0],
-        [3.5, 4.5, 5.5, 7.0, 8.0, 11, 11, 12, 12, 12, 2.5, 0, 0],
-        [3.5, 4.5, 5.5, 7.0, 8.0, 11, 11, 12, 12, 12, 2.5, 0, 0]
+        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0],
+        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0],
+        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0],
+        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0],
+        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0]
       ]
     },
 

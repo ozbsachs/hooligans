@@ -1727,8 +1727,8 @@ html body #rushbar .wc.last .wi b{border-color:#F0574A!important}
 html body :is(#boardOverlay,#moment).tierwin .ov-num{border-color:#3D5560!important}
 
 /* ==== A4 tiers: low and premium symbols told apart at a glance (Oz 2026-11-27: "all the symbols look like premiums so we need a way
-   to distinguish between base and prem symbols visually and easily"). Picked from three mocked options (internal notes):
-   a premium (hat, cat, crown, caterpillar) sits at near full size inside a carved bronze rim cut from our own Carved Slab
+   to distinguish between base and prem symbols visually and easily"). Picked from three mocked options (O-output/60-fries-wonderland/
+   build/tiers): a premium (hat, cat, crown, caterpillar) sits at near full size inside a carved bronze rim cut from our own Carved Slab
    (tools/tu-tiers.py); a low card guard sits about a quarter smaller in a plain dark stone well, its suit panel kept so the four suits
    stay apart. The Stopwatch (the one bright gold thing) and the Rabbit Hole (teal lit stone, full size) stay above both.
    Rim and well are the picture's own background, so they fall, slam, dim and stay put exactly with it; win clips and character idles

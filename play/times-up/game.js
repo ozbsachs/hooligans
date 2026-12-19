@@ -3,10 +3,10 @@ const MANIFEST=[{"p":"assets/amb/base-vine2-p.webp","s":3796,"v":"b0a7687a"},{"p
 // ---- 00-config.js
 // API base: ?rgs= (local testing), else FRIES5_RGS at build time, else the live casino.
 const Q = new URLSearchParams(location.search);
-const LIVE_RGS = 'https://demo-rgs.invalid';   // demo build: answered in the page by demo-rgs.js, never a network call
+const LIVE_RGS = 'https://demo-rgs.invalid';
 const BUILD_RGS = 'https://demo-rgs.invalid';
 const LOCAL_PAGE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-function pickRgs() { return LIVE_RGS; }
+function pickRgs() { const q = Q.get('rgs'); if (LOCAL_PAGE && q && /^https?:\/\//.test(q)) return q.replace(/\/+$/, ''); return BUILD_RGS.startsWith('http') ? BUILD_RGS : LIVE_RGS; }
 const RGS = pickRgs();
 const TEST_SPEED = LOCAL_PAGE && +Q.get('speed') > 0 ? +Q.get('speed') : 1;   // ?speed=0.1 runs the animations 10x faster, local pages only
 // The game no longer follows the device's "Reduce Motion" setting (Oz 2026-11-22: on his phone "most animations are broken, we
@@ -1921,7 +1921,7 @@ function throwBasket(from, r, h, tier, bow = 0, ms = 380) {
 
 // ---- 61-idle-fx.js
 // Time's Up character idles (art pass 2, Oz 2026-11-26: "idle animation just needs to affect what is in the tile not the tile itself").
-// Every symbol still is split in two pictures (internal notes, _process/38-symbol-anim.md): the tile
+// Every symbol still is split in two pictures (O-output/60-fries-wonderland/art/symanim, _process/38-symbol-anim.md): the tile
 // (stone frame and panel, the character painted out) and the character alone, the still's own pixels. Board.idleFx puts both over
 // each resting symbol, hidden; while the game waits for a spin, SymIdle now and then shows them on one symbol (two on a laptop),
 // keeps the tile perfectly still and plays only the character's own move, then hides them again. At rest tile + character are the
@@ -2393,8 +2393,9 @@ const Layout = (() => {
     const deskLogo = Wd >= 1100 && Hd >= 560 ? (() => { const w = Math.round(Math.min(Wd * 0.17, Hd * 0.29)); return [w, Math.round(w * 837 / 1024)]; })() : null;
     const qMax = deskLogo ? 0.9 : 1.1, qMin = deskLogo ? 0.5 : 0.72, top = topIn || m;
     // a13: first a pass that keeps Petrik within 0.2 of his full size (the board gives up a little instead), then the old full range
-    const fit = g => fitQ(g, Math.max(qMin, qMax - 0.2), 0.75) || fitQ(g, qMin, 0);
-    const fitQ = ([bottom, xMin, xMax], qLo, fhLo) => {
+    // v21: every pass first asks for the centred spot only (Petrik may shrink to qMin for it); the old bottom/top spots come last
+    const fit = g => fitQ(g, Math.max(qMin, qMax - 0.2), 0.75, true) || fitQ(g, qMin, 0.4, true) || fitQ(g, Math.max(qMin, qMax - 0.2), 0.75) || fitQ(g, qMin, 0);
+    const fitQ = ([bottom, xMin, xMax], qLo, fhLo, centredOnly) => {
       if (deskLogo) xMin = Math.max(xMin, m + deskLogo[0] + m);
       const fhMax = Math.min(bottom - top, (xMax - xMin) / FR);
       for (let fh = Math.floor(fhMax); fh > Math.max(30, fhMax * fhLo); fh -= 1) {
@@ -2403,8 +2404,12 @@ const Layout = (() => {
           const r = rabbitBox(q * fh, sy, m); if (r.top < m * 0.5) continue;
           if (deskLogo && r.top + REACH_TOP * r.rh < m + deskLogo[1] + m * 0.5) continue;
           // a13: tried where the board will finally sit (down on its region's bottom) before the top: Petrik's whole reach must clear it there
-          for (const fy of [Math.max(top, bottom - fh), top]) {
+          // v21: the centred spot first (reels centred on every slot, Oz 2026-12-09), then the region's bottom, then the top
+          const fyC = Math.min(Math.max(top, (Hd - fh) / 2), bottom - fh);
+          if (centredOnly && Math.abs(fyC + fh / 2 - Hd / 2) > Hd * 0.01) continue;
+          for (const fy of centredOnly ? [fyC] : [fyC, Math.max(top, bottom - fh), top]) {
             const fx = Math.max(minFrameX(r, fy, fw, fh), xMin, (Wd - fw) / 2);
+            if (centredOnly && fx + fw / 2 - Wd / 2 > Wd * 0.01) continue;   // v21: centred across too, or Petrik shrinks / the board steps down
             if (fx + fw <= xMax + 0.5) return { fx, fy, fh, fw, r, bottom, xMin, xMax };
           }
         }
@@ -2419,17 +2424,29 @@ const Layout = (() => {
       if (fx >= best.xMin - 0.5 && fx + fw <= best.xMax + 0.5 && fx >= minFrameX(best.r, Fy, fw, fh) - 0.5) { Fx = fx; Fw = fw; Fh = fh; centred = true; break; }
     }
     if (!centred) Fx += Math.max(0, Math.min((Wd - Fw) / 2 - Fx, best.xMax - (Fx + Fw)));
-    for (let d = Math.floor(best.bottom - (Fy + Fh)); d > 0; d -= 1) if (minFrameX(best.r, Fy + d, Fw, Fh) <= Fx) { Fy += d; break; }
+    // v21 (Oz: "why is the slot not centered on the screen and its lower"): the board's centre goes on the window's centre, kept inside
+    // its region (top .. bottom) and clear of Petrik's reach; it used to be pushed down onto the HUD line, 15% low at 1920x1080
+    { const want = Math.min(Math.max(top, (Hd - Fh) / 2), best.bottom - Fh);
+      let pick = null; for (let d = 0; d <= Hd && pick == null; d += 1) for (const y of [want - d, want + d]) {
+        if (y < top - 0.5 || y + Fh > best.bottom + 0.5) continue; if (minFrameX(best.r, y, Fw, Fh) <= Fx + 0.5) { pick = y; break; } }
+      if (pick != null) Fy = pick; }
     return { Fx, Fy, Fw, Fh, Rb: best.r };
   }
   // portrait: the board full width, Petrik perched on its top-left corner, the HUD (hudH tall) under it; returns the board and Petrik
   function boardPortrait(Wd, Hd, m, hudH, gap, topPad = 0) {
     let fw = Wd - 2 * Math.max(2, m * 0.25), rh, sink, fh;
     for (;;) { fh = fw / FR * PH_TALL; sink = TOPB * fh * 0.45;
-      const above = Hd - 2 * m - topPad - fh - gap - hudH; rh = Math.min(PH_RABBIT * fh, (above + sink) / SOLE);
-      if (rh >= PH_RABBIT * fh * 0.9 || fw < Wd * 0.7) break; fw -= 2; }
-    const total = rh * SOLE - sink + fh + gap + hudH, y0 = m + topPad + Math.max(0, (Hd - 2 * m - topPad - total) / 2);
-    const Fx = (Wd - fw) / 2, Fy = y0 + rh * SOLE - sink;
+      // v20: rh is his figure's height (rabbitBox takes the figure, not the clip canvas), so the room above the board is rh itself;
+      // it was rh * SOLE, which let his ears run off the top on short phones (390x540) and iPad portrait
+      // v21: sized so the board can sit centred: the HUD fits in the half below it, Petrik in the half above
+      const half = (Hd - fh) / 2, okBelow = half >= m + gap + hudH;
+      rh = Math.min(PH_RABBIT * fh, half - m - topPad + sink);
+      if ((okBelow && rh >= PH_RABBIT * fh * 0.9) || fw < Wd * 0.25) break; fw -= 2; }   // square windows: the board steps down until it sits centred
+    if (!((Hd - fh) / 2 >= m + gap + hudH)) rh = Math.min(PH_RABBIT * fh, Hd - 2 * m - topPad - fh - gap - hudH + sink);   // no centred fit: old stack
+    const total = rh - sink + fh + gap + hudH, y0 = m + topPad + Math.max(0, (Hd - 2 * m - topPad - total) / 2);
+    // v21: the board's own centre on the window's centre where Petrik above and the HUD below still fit (was the whole stack centred)
+    const lo = m + topPad + rh - sink, hi = Hd - m - gap - hudH - fh;
+    const Fx = (Wd - fw) / 2, Fy = hi >= lo ? Math.min(Math.max((Hd - fh) / 2, lo), hi) : y0 + rh - sink;
     return { Fx, Fy, Fw: fw, Fh: fh, Rb: rabbitBox(rh, Fy + sink, Math.max(m, Fx + SIDE * fw * 0.15)) };
   }
   // label and number sizes that fit a plate of inner height ih
@@ -2510,10 +2527,12 @@ const Layout = (() => {
       const tuck = 0, hudH = Math.max(SP, F) + g + ph, winTop = Math.max(2, Math.round(m * 0.45));
       const B = boardPortrait(Wd, Hd, m, hudH, Math.max(g, Math.round(m * 0.8)));
       const wy = Math.max(winTop, B.Fy + TOPB * B.Fh * 0.45 - ph - g), cTop = B.Fy + B.Fh + Math.max(g, Math.round(m * 0.8)), Bh = Math.max(SP, F);
-      const balW = Math.min(balW0, (B.Fw - g) / 2), betW = Math.min(betW0, (B.Fw - g) / 2);
-      const fw = F || s, fx = B.Fx + Math.max(0, (balW - fw) / 2);
+      // v21: on a square window the centred board is narrow; the HUD spans up to 1.5x its width (centred) so BET and the keys keep room
+      const Hw = Math.max(B.Fw, Math.min(Wd - 2 * m, B.Fw * 1.5)), Hx = (Wd - Hw) / 2;
+      const balW = Math.min(balW0, (Hw - g) / 2), betW = Math.min(betW0, (Hw - g) / 2);
+      const fw = F || s, fx = Hx + Math.max(0, (balW - fw) / 2);
       const Lc = cluster(fx, cTop + Bh - fw, fw, s, g, 1, null, balW);
-      const spx = B.Fx + B.Fw - SP - Math.max(0, (betW - SP) / 2);
+      const spx = Hx + Hw - SP - Math.max(0, (betW - SP) / 2);
       const R = cluster(spx, cTop + Bh - SP, SP, s, g, -1, null, betW);
       Lc.plate[1] = R.plate[1] = cTop + Bh + g;
       if (buy) sq('btnBuy', Lc.cx, Lc.cy, F);
@@ -2675,7 +2694,13 @@ const Layout = (() => {
   function apply() {
     const W0 = innerWidth, Hd = innerHeight; if (!W0 || !Hd) return;
     const Wd = Math.min(W0, Math.round(Hd * MAXAR)); OX = Math.round((W0 - Wd) / 2);
-    const ar = Wd / Hd, mode = ar >= 1.2 ? 'landscape' : ar >= 0.7 ? 'tall' : 'portrait';
+    // v20 (Oz: "move reels a bit down on the mobile screen because the first row is half visible"): a phone whose browser bars
+    // leave a short window (390x540) fell into 'tall', where the board runs to the top and WIN sits on the first row. A portrait
+    // window (taller than wide) takes the portrait layout too: the board then sits under WIN. iPad portrait (768x1024) had the same
+    // fault, a stamp-sized board under the buttons.
+    // v21: a short window not much wider than tall (360-480 x 320) has no room for the side clusters either: it stacks like a phone
+    const ar = Wd / Hd, phone = W0 <= Hd || (Hd < 480 && W0 < Hd * 1.3);
+    const mode = phone ? 'portrait' : ar >= 1.2 ? 'landscape' : ar >= 0.7 ? 'tall' : 'portrait';
     const m = Math.max(4, Math.round(Math.min(Wd, Hd) * 0.016));
     let Fx, Fy, Fw, Fh, Rb, spinH, winY = null;
     let logoAlt = null;
@@ -2898,7 +2923,7 @@ const Motes = (() => {
 // a painted backdrop cannot line up with his feet at every window size, so a piece of ground is drawn under him and moves with him:
 // a mossy forest mound (base), a root-bound earth mound (Down The Rabbit Hole), an old tea crate (Mad Tea Party) and a garden
 // flagstone (Off With Their Heads), each with a soft contact shadow where his soles press on it. Art: assets/bg/ground-<scene>.webp
-// (internal notes). Where he stands on the board frame's top stone (portrait) the stone is his
+// (O-output/60-fries-wonderland/art/stage7-perch). Where he stands on the board frame's top stone (portrait) the stone is his
 // ground and the perch steps aside. The perch is scenery, not a HUD piece: it lies in the stack between the backdrop and Petrik,
 // under the HUD, so the Features stone and its small stones stand on it the way they stand on the forest floor. It is sized down
 // until it clears the board frame and the side logo, stays inside the window, and never moves him.
@@ -5763,6 +5788,5 @@ const demoRound = async round => { if (!LOCAL_PAGE || busy) return; busy = true;
 window.__fries = { demoRush, demoRound, demoStampede: t => LOCAL_PAGE && Stampede.run(t, () => setStage(t)).then(() => setStage(0)), demoWins, demoStop: () => { if (LOCAL_PAGE) Board.resetFx(); }, showReceipt,   /* for tests/receipt-count.js */ trace: TRACE, get balance() { return UI.balance; }, get busy() { return busy; }, get stills() { return STILLS; }, get packed() { return PACKED; }, get sprites() { return SPRITES; }, get hankPaints() { return Hank.paints || 0; }, get hankResting() { return Hank.resting; }, get spriteMB() { return Math.round(Sprites.bytes / 1048576); }, get hankLive() { return Hank.live; }, get sid() { return Server.sid; }, get armed() { return UI.armed; }, get hank() { return Hank.name; }, get _hank() { return LOCAL_PAGE ? Hank : null; }, get _time() { return LOCAL_PAGE ? Time : null; }, get _t() { return LOCAL_PAGE ? { Board, Clips, SYM, SymIdle, IDLE_ART } : null; }, get motes() { return { cost: Motes.cost, count: Motes.count }; }, get baskets() { return Array.from(Board.baskets.values()).map(b => ({ r: b.r, h: b.h, tier: b.tier, value: b.value })); } };
 boot();
 
-// demo build: no casino admin link
 
 })();

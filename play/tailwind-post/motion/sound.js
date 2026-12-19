@@ -93,6 +93,38 @@
     voice(t,'triangle',296,79,.44,.076,0);
     voice(t,'noise',3600,440,.53,.064,-.15,.026);
   }
+  // v9 F3: Night Mail build. The mood is written by game.js each frame: sup (Super Night Mail),
+  // tens (0-3, rises over the last 3 free spins), beat/sting counters fire one-shot cues.
+  const mood=()=>TP.mood||(TP.mood={sup:false,tens:0,beat:0,beatTier:0,sting:0});
+  let seenBeat=0, seenSting=0;
+  function stampHit(t,i,sup,pan,n) {
+    // a stamp thud of its own: wooden knock + paper slap, pitch climbing with the stamp count
+    const up=Math.pow(2,Math.min(8,n)/24);
+    voice(t,'sine',118*up,41,.3,.2,pan,.003);
+    voice(t,'triangle',230*up,70,.12,.082,pan,.002);
+    voice(t,'noise',1500,260,.085,.08,pan,.001);
+    voice(t+.018,'sine',hz(79+i*2+(n%3)*2),hz(79+i*2+(n%3)*2),.15,.026,-pan,.002);
+    if(sup) {
+      // Super: a crack of thunder under every stamp
+      voice(t,'noise',5200,140,.5,.075,0,.002);
+      voice(t,'sawtooth',hz(38),hz(33),.34,.036,0,.004);
+      voice(t+.03,'sine',70,32,.55,.13,0,.01);
+    }
+  }
+  function tierRise(t,tier,sup) {
+    // the meter reached 3 / 6 / 9: a short climbing call, bigger every tier
+    const base=sup?64:62, ns=[0,4,7,12,16].slice(0,2+tier);
+    ns.forEach((n,i)=>brass(t+i*.055,base+n+12,.058+tier*.008,i===ns.length-1?.5:.2,(i%2?.2:-.2)));
+    thud(t,.1+tier*.02);
+  }
+  function superSting(t) {
+    // Super Night Mail opens with its own sting: a falling storm drone and a rising minor stab
+    voice(t,'noise',200,6000,.9,.07,0,.4);
+    voice(t,'sawtooth',hz(26),hz(31),1.1,.05,0,.3);
+    [50,53,57,62].forEach((n,i)=>brass(t+.5+i*.07,n+12,.07,.9,(i-1.5)*.2));
+    thud(t+.5,.17);
+    voice(t+.5,'noise',4800,200,.7,.09,0,.002);
+  }
   function cue(t) {
     launched=true;
     songStart=t+.09;
@@ -146,6 +178,18 @@
           const p=hz(root+24+n);
           voice(at+i*.012,'triangle',p,p,.145,.022*gain,i?.28:-.37);
         });
+      }
+      const m=mood(), tens=night?m.tens||0:0;
+      if(tens) {
+        // the last three spins: the bed leans forward (kick on every beat, eighth hats, a rising pedal)
+        if(k%4===0) voice(at,'sine',126,48,.14,.03+.016*tens);
+        if(k%2===1) voice(at,'noise',9000,6200,.04,.012+.007*tens,.3);
+        if(tens>=2 && k%4===2) voice(at,'noise',3000,1300,.09,.02*tens,.1);
+        if(tens>=3 && (k===0||k===8)) { const p=hz(root+12+(subdivision>>4)%3*2); voice(at,'triangle',p,p*1.05,.5,.034,0,.02); }
+      }
+      if(night && m.sup) {
+        if(k===0) voice(at,'sawtooth',hz(root-12),hz(root-12),.52,.02*gain,0,.04);
+        if(k===10) { const p=hz(root+19); voice(at,'sawtooth',p,p*.99,.16,.013*gain,.25,.006); }
       }
       if(bar===0 || bar===4 || bar===7) {
         const i=[0,2,4,7,10].indexOf(k);
@@ -273,6 +317,11 @@
     if(!launched) cue(t);
     music(t,f);
     const rate=Math.max(1,f.rate||1);
+    {
+      const m=mood();
+      if(m.sting!==seenSting){seenSting=m.sting;if(m.sting&&m.sup)superSting(t);}
+      if(m.beat!==seenBeat){seenBeat=m.beat;if(m.beat&&m.beatTier)tierRise(t+.2,m.beatTier-1,m.sup);}
+    }
     if(f.phase!==phase || f.t<previous || (phase==='spin'&&f.reels!==seenReels)){
       phase=f.phase;
       start(f,t);
@@ -285,8 +334,7 @@
           if(f.t>=580+i*220 && !played.has(i)){
             played.add(i);
             const pan=(i-1)*.27;
-            thud(t,.15,pan);
-            tick(t,86+i*4,.057,pan);
+            stampHit(t,i,mood().sup,pan,(mood().chips||0)+i);
           }
         });
         break;

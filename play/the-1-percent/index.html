@@ -6,24 +6,23 @@
 <meta name="description" content="The 1 Percent by Hooligans Studios. The richest man in the building is asleep, and he is still winning.">
 <title>The 1 Percent</title>
 <style>
-/* The Hooligans Studios house ident, the opening every Hooligans game shares: a spray can rattles, sweeps the HOOLIGANS row and the STUDIOS row,
-   the logo shows under its spray, then "presents". About 1.5 s. It is the first thing in the page and styled from here, so it paints before
-   game.css and game.js arrive. Only transform and opacity move. --W is the logo's width; everything is sized from it. It covers the game's
-   own loading screen while it plays and never holds anything back: the game loads underneath. */
+/* The house spray, game plate and progress meter paint while the game loads.
+   Size the whole stack from the studio mark, leaving headroom for the can. */
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/Montserrat-800-latin.woff2") format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 #hld{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  --W:min(680px, 76vw, calc((100vh - 120px) * 1.3));--H:calc(var(--W) * .3542);--E:cubic-bezier(.42,0,.58,1);
+  --W:min(680px, 76vw, calc(100vh - 52px));--H:calc(var(--W) * .3542);--E:cubic-bezier(.42,0,.58,1);
   /* the can's path, clamped so the whole can stays on screen on narrow phones (wide screens get the full sweep): --S is the
      room beside the logo, the can reaches .1833W past the spray point, 8px spare. --cx1 = where the HOOLIGANS sweep ends,
      --cx2 = where the STUDIOS sweep ends, --cxi = how far left the can comes in from (all from the logo's left edge) */
   --S:calc((100vw - var(--W)) / 2);--cx1:min(calc(var(--W) * 1.075), calc(var(--W) * .8167 + var(--S) - 8px));
   --cx2:max(calc(var(--W) * -.075), calc(var(--W) * .1833 + 8px - var(--S)));--cxi:max(calc(var(--W) * -.12), calc(var(--W) * .19 + 8px - var(--S)));
-  background:radial-gradient(ellipse 70% 55% at 50% 42%, rgba(111,135,148,.22), rgba(111,135,148,0) 70%),
-    linear-gradient(180deg, #1E2A33 0%, #121B24 55%, #0D1218 100%);
-  color:#fffaf0;opacity:1;transition:opacity .5s ease;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:default;
+  --exit:max(calc(var(--W) * -.1), calc(var(--W) * .185 + 6px - var(--S) - var(--cx2)));
+  background:radial-gradient(ellipse 62% 76% at 28% 12%,rgba(242,169,59,.12),transparent 75%),
+    radial-gradient(ellipse 55% 72% at 78% 45%,rgba(54,97,208,.23),transparent 78%),#0B1030;
+  color:#fff4dc;opacity:1;transition:opacity .5s ease;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:default;
   font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;contain:strict}
-#hld.out{opacity:0;pointer-events:none}
+#hld.out{opacity:0}
 #hld.out .hld-in{transform:scale(1.03);transition:transform .5s ease}
 #hld *{box-sizing:border-box}
 #hld img{display:block;max-width:none;-webkit-user-drag:none}
@@ -83,29 +82,51 @@
   0%{opacity:0;transform:translate(var(--cxi),calc(var(--W) * .2)) rotate(-25deg)}
   17.2%{opacity:1;transform:none}
   85.5%{opacity:1;transform:none;animation-timing-function:ease-in}
-  100%{opacity:0;transform:translate(calc(var(--W) * -.1),calc(var(--W) * -.28)) rotate(-30deg)}}
+  100%{opacity:0;transform:translate(var(--exit),calc(var(--W) * -.28)) rotate(-30deg)}}
 @keyframes hldRattle{0%,100%{transform:none}25%{transform:rotate(-14deg) translateY(-4%)}75%{transform:rotate(14deg) translateY(4%)}}
 @keyframes hldFlip{from{scale:1 1}to{scale:-1 1}}
 @keyframes hldSpray{0%,20.7%{opacity:0}22.4%,52.8%{opacity:1}54.5%,59.7%{opacity:0}61.7%,83.8%{opacity:1}85.5%,100%{opacity:0}}
 @keyframes hldPuff{from{transform:scale(.88)}to{transform:scale(1.1)}}
 
 
-#hld .hld-title{display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--W) * .06)}
-#hld .hld-pres{margin:0 0 calc(var(--W) * .012);font:800 max(10px, calc(var(--W) * .028))/1 Montserrat,system-ui,sans-serif;letter-spacing:.5em;text-indent:.5em;
-  text-transform:uppercase;color:rgba(255,255,255,.72);opacity:0}
+#hld .hld-title,#hld .hld-meter{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:calc(var(--W) * .042)}
+#hld .hld-pres{margin:0 0 calc(var(--W) * .026);font:800 max(11px, calc(var(--W) * .026))/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.48em;text-indent:.48em;
+  text-transform:uppercase;opacity:0}
+#hld .hld-sign{width:60%;opacity:0}
+#hld .hld-sign img{width:100%;height:auto;aspect-ratio:800/407;filter:drop-shadow(0 calc(var(--W) * .01) 0 rgba(5,6,24,.66))}
+#hld .hld-meter{opacity:0;margin-top:calc(var(--W) * .055)}
 #hld.go .hld-pres{animation:hldUp .3s ease-out 1.1s both}
+#hld.go .hld-sign{animation:hldPop .35s cubic-bezier(.3,1.5,.5,1) 1.18s both}
+#hld.go .hld-meter{animation:hldUp .22s ease-out 1.53s both}
 @keyframes hldUp{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+@keyframes hldPop{from{opacity:0;transform:scale(.8) rotate(-3deg)}to{opacity:1;transform:none}}
+#hld .hld-bar{width:56%;height:clamp(8px,calc(var(--W) * .016),11px);border:1px solid #05091d;border-radius:99px;
+  background:#19264d;box-shadow:inset 0 2px 3px #070c25,0 1px 0 #485e91}
+#hld .hld-fill{height:100%;transform-origin:left;transform:scaleX(0);transition:transform .2s ease-out;border-radius:inherit;
+  background:linear-gradient(110deg,rgba(255,245,199,.45),transparent 54%),linear-gradient(#fff3b4,#ffd572 35%,#f2a93b 55%,#c47723)}
+#hld.ready .hld-fill{transition:none}
+#hld .hld-say{width:min(90vw,520px);margin:clamp(8px,calc(var(--W) * .02),14px) 0 0;text-align:center;
+  font:800 clamp(11px,calc(var(--W) * .021),14px)/1.3 Montserrat,system-ui,sans-serif;letter-spacing:.16em;text-indent:.16em;text-transform:uppercase}
+#hld.ready .hld-say{color:#ffd572}
+#hld.failed{cursor:pointer}
+#hld.failed .hld-meter{animation:none;opacity:1}
+#hld.failed .hld-say{letter-spacing:normal;text-indent:0;text-transform:none}
+@media (orientation:portrait){#hld .hld-sign{width:72%}#hld .hld-bar{width:68%}}
+@media (max-height:420px){
+  #hld .hld-meter{margin-top:calc(var(--W) * .035)}
+  #hld:not(.failed) .hld-say{display:none}
+}
 
 </style>
-<link rel="stylesheet" href="game.css?v=a66af6f6">
+<link rel="stylesheet" href="game.css?v=c21b140e">
 </head>
 <body>
-<div id="hld" role="presentation" aria-hidden="true">
+<div id="hld">
 <div class="hld-in">
 <div class="hld-art">
 <div class="hld-logo">
 <img class="hld-ghost" src="assets/loader/hooligans-logo.webp?v=10e92930" alt="" draggable="false">
-<div class="hld-strip t"><div class="hld-win"><div class="hld-cnt"><img src="assets/loader/hooligans-logo.webp?v=10e92930" alt="" draggable="false" fetchpriority="high"></div></div></div>
+<div class="hld-strip t"><div class="hld-win"><div class="hld-cnt"><img src="assets/loader/hooligans-logo.webp?v=10e92930" alt="Hooligans Studios" draggable="false" fetchpriority="high"></div></div></div>
 <div class="hld-strip b"><div class="hld-win"><div class="hld-cnt"><img src="assets/loader/hooligans-logo.webp?v=10e92930" alt="" draggable="false"></div></div></div>
 <div class="hld-c1" aria-hidden="true"><div class="hld-c2"><div class="hld-c3"><div class="hld-mist"></div><div class="hld-c4">
 <svg class="hld-can" viewBox="0 0 120 170" aria-hidden="true">
@@ -130,36 +151,104 @@
 </svg>
 </div></div></div></div>
 </div>
-<div class="hld-title"><p class="hld-pres">presents</p></div>
+<div class="hld-title"><p class="hld-pres">presents</p>
+<div class="hld-sign"><img src="assets/logo.webp?v=9955b864" alt="The 1 Percent" draggable="false" fetchpriority="high"></div>
+</div>
+</div>
+<div class="hld-meter">
+<div class="hld-bar" role="progressbar" aria-label="Loading The 1 Percent" aria-valuenow="0"><div class="hld-fill"></div></div>
+<p class="hld-say" role="status">Loading</p>
 </div>
 </div>
 </div>
 <script>
-// The ident's script: it runs right after its markup, before game.css and game.js, and waits for nothing. It starts the spray once the logo is in,
-// hides the ident ~1.55 s after that (the sequence is ~1.45 s), and fades it out. It is not shown in a replay, nor to automated or fast test runs
-// (a local page asks for it with ?ident=1), and the game takes it down at once (Hld.skip) when it finds a round still open. A tap, Enter or Space
-// after the sweep ends it early; no key reaches the game while it is up. It adds no sound (the first tap unlocks audio, as before).
+// Boot and the reveal run in parallel. Only their joint completion can show Ready.
 (function(){
-  var L = document.getElementById('hld'); if (!L) return;
-  var q = new URLSearchParams(location.search), local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  var auto = !!navigator.webdriver || (local && q.has('fast'));
-  if (q.get('replay') === 'true' || (auto && !(local && q.has('ident')))) { if (L.parentNode) L.parentNode.removeChild(L); return; }
-  var now = function(){ return (window.performance && performance.now) ? performance.now() : Date.now(); };
-  var REVEAL = 1250, MIN = 1550, t0 = 0, gone = false;
-  function go(){ if (t0 || gone) return; t0 = now(); L.classList.add('go'); setTimeout(function(){ hide(); }, MIN); }
-  function hide(){
-    if (gone) return; gone = true; removeEventListener('keydown', keys, true);
-    L.classList.add('out'); try { dispatchEvent(new Event('hld:gone')); } catch(e){}
-    setTimeout(function(){ if (L.parentNode) L.parentNode.removeChild(L); }, 650);
+  const L = document.getElementById('hld');
+  const q = new URLSearchParams(location.search), local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const auto = navigator.webdriver || (local && q.has('fast'));
+  if (q.get('replay') === 'true' || (auto && !(local && q.get('ident') === '1'))) { L.remove(); return; }
+
+  const meter = L.querySelector('.hld-meter'), bar = L.querySelector('.hld-bar');
+  const fill = L.querySelector('.hld-fill'), say = L.querySelector('.hld-say');
+  let gone = false, failed = false, revealed = false, loaded = false, ready = false, shown = 0, timer;
+  function prog(fraction){
+    if (gone || failed || fraction <= shown) return;
+    shown = Math.min(ready ? 1 : .98, fraction);
+    fill.style.transform = 'scaleX(' + shown + ')';
+    bar.setAttribute('aria-valuenow', Math.round(shown * 100));
   }
-  function keys(e){ if (gone) return; var k = e.key;
-    if (k === ' ' || k === 'Spacebar' || k === 'Enter' || e.code === 'Space'){ e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && t0 && now() - t0 >= REVEAL) hide(); } }
-  addEventListener('keydown', keys, true);
-  L.addEventListener('click', function(){ if (t0 && now() - t0 >= REVEAL) hide(); });
-  var logo = L.querySelector('.hld-strip.t img');
-  if (!logo || (logo.complete && logo.naturalWidth)) go();
-  else { logo.addEventListener('load', go); logo.addEventListener('error', go); setTimeout(go, 1200); }
-  window.Hld = { up: function(){ return !gone; }, skip: function(){ if (gone) return; gone = true; removeEventListener('keydown', keys, true); if (L.parentNode) L.parentNode.removeChild(L); } };
+  function remove(){
+    if (gone) return;
+    gone = true;
+    clearTimeout(timer);
+    for (const type of inputs) removeEventListener(type, block, true);
+    removeEventListener('error', scriptError, true);
+    L.remove();
+    dispatchEvent(new Event('hld:gone'));
+  }
+  function fade(){
+    if (!ready || gone || L.classList.contains('out')) return;
+    clearTimeout(timer);
+    L.classList.add('out');
+    timer = setTimeout(remove, 650); // fallback if the opacity transition is suppressed
+  }
+  L.addEventListener('transitionend', e => {
+    if (e.target === L && e.propertyName === 'opacity' && L.classList.contains('out')) remove();
+  });
+  function showReady(){
+    if (!revealed || !loaded || gone || failed || ready) return;
+    ready = true;
+    prog(1);
+    say.textContent = 'Ready';
+    L.classList.add('ready');
+    timer = setTimeout(fade, 800);
+  }
+  function fail(message){
+    if (gone || failed || ready) return;
+    failed = true;
+    clearTimeout(timer);
+    say.textContent = message;
+    L.classList.add('failed');
+  }
+  function scriptError(e){
+    if (e.target.tagName === 'SCRIPT' && /\/game\.js(?:\?|$)/.test(e.target.src)) fail('Could not load the game. Tap to reload.');
+  }
+  // Keep the first game input (including sound unlock) for the screen underneath.
+  function activate(){ if (failed) location.reload(); else fade(); }
+  function block(e){
+    e.stopImmediatePropagation();
+    const action = e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter' || e.code === 'Space';
+    if (action || e.key === 'Tab') e.preventDefault();
+    if (action && e.type === 'keydown' && !e.repeat) activate();
+  }
+  const inputs = ['keydown', 'keypress', 'keyup', 'pointerdown'];
+  for (const type of inputs) addEventListener(type, block, true);
+  addEventListener('error', scriptError, true);
+  L.addEventListener('click', activate);
+  window.Hld = { up: () => !gone, prog, done(){ loaded = true; showReady(); }, fail, skip: remove };
+
+  function revealEnd(){
+    if (gone || failed || revealed) return;
+    clearTimeout(timer);
+    revealed = true;
+    showReady();
+  }
+  // The last entrance is the meter. Busy frames during decoding must not cut it short.
+  meter.addEventListener('animationend', revealEnd, { once:true });
+  const logos = [L.querySelector('.t img'), L.querySelector('.hld-sign img')];
+  function go(){
+    if (gone || failed || L.classList.contains('go') || !logos.every(img => img.complete)) return;
+    if (logos.some(img => !img.naturalWidth)) { fail('Could not load the artwork. Tap to reload.'); return; }
+    L.classList.add('go');
+    // A paused or delayed entrance still owns the handoff. Only backstop a missing end event.
+    timer = setTimeout(() => {
+      if (meter.getAnimations && meter.getAnimations().some(a => a.playState !== 'finished')) return;
+      revealEnd();
+    }, 7000);
+  }
+  for (const img of logos) { img.addEventListener('load', go); img.addEventListener('error', go); }
+  go();
 })();
 </script>
 <div id="bg"><div id="room"></div><div id="bgBonus"></div></div>
@@ -185,7 +274,11 @@
       <button id="bSound" class="pk" aria-pressed="true" aria-label="Sound"><img id="kSound" class="ki on" alt="" draggable="false"><img id="kMuted" class="ki off" alt="" draggable="false"><span class="sr" id="bSoundT">SOUND ON</span></button>
     </div>
     <button id="bSpin" class="hb" aria-label="Spin"><img id="iSpin" alt="" draggable="false"></button>
-    <i id="spinIcon"></i>
+    <i id="spinIcon" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false">
+      <path d="M24 17L49 32 24 47Z" fill="#F2A93B" stroke="#0B1030" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+      <path d="M24 17L49 32 27 23 24 47Z" fill="#FFF0B3"/>
+      <path d="M24 47L27 41 49 32Z" fill="#AC5520"/>
+    </svg></i>
     <button id="bAuto" class="hb" aria-label="Autoplay"><img id="iAuto" alt="" draggable="false"><i id="autoDot"></i><b id="autoN"></b></button>
     <button id="bTurbo" class="hb" aria-label="Speed"><img id="iTurbo" alt="" draggable="false"><span id="bolts"></span></button>
   </div>
@@ -231,7 +324,7 @@
 <div id="modalConfirm" class="modal" role="dialog" aria-modal="true" aria-label="Confirm"><div class="sheet">
   <div class="sheethd"><h2 id="cfName"></h2><button class="close" data-close>Close</button></div>
   <p class="plain" id="cfWhat"></p>
-  <div id="cfBetRow"><button class="chunk small" id="cfDown" aria-label="Lower the bet">-</button><div><span>BET</span><b id="cfBet"></b></div><button class="chunk small" id="cfUp" aria-label="Raise the bet">+</button></div>
+  <div id="cfBetRow"><button class="chunk small" id="cfDown" aria-label="Lower the bet"><img alt="" draggable="false"></button><div><span>BET</span><b id="cfBet"></b></div><button class="chunk small" id="cfUp" aria-label="Raise the bet"><img alt="" draggable="false"></button></div>
   <div id="cfPriceRow"><span id="cfPriceLab">PRICE</span><b id="cfPrice"></b></div>
   <p class="plain warn" id="cfWarn" hidden>Not enough balance for this bet.</p>
   <div class="row2"><button class="chunk" id="cfNo" data-close>Never Mind</button><button class="chunk go" id="cfYes">Buy</button></div>
@@ -264,6 +357,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="fatal" hidden><div id="fatalCard"><div id="fatalText"></div><button id="fatalBtn" class="chunk go">Reload</button></div></div>
 <div id="loader"><div id="loaderIn"><img id="loaderLogo" alt="The 1 Percent" draggable="false" src="assets/logo.webp?v=9955b864"><div id="loaderBar"><i id="loaderFill"></i></div><div id="loaderMsg">Loading</div><div id="splash" hidden><div id="splashCards"></div><div id="splashFoot"><button id="splashGo" type="button"><span class="pt">CLICK TO CONTINUE</span></button><label id="splashSkip"><input type="checkbox" id="splashSkipBox"><span>Don't show again</span></label></div></div></div></div>
-<script src="game.js?v=e05d6c1e"></script>
+<script src="game.js?v=09de386a"></script>
 </body>
 </html>
