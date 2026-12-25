@@ -1,11 +1,9 @@
-/* The 1 Percent, Gate 4 one screen. Palette from the style bible only. */
 @font-face { font-family: 'OnePct'; src: url(assets/fonts/display.woff2) format('woff2'); font-display: block; }
 :root { --navy:#0B1030; --blue:#2B4BFF; --violet:#7B4FD1; --gold:#F2A93B; --leather:#6B3A22; --red:#D7263D; --ink:#05060f; --white:#F3F1EA; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: var(--navy); font-family: 'OnePct', serif; color: var(--white); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 img { display: block; }
 #bg { position: fixed; inset: 0; background: var(--navy) no-repeat; overflow: hidden; }
-/* the office is never a still picture: daylight drifts slowly across it, and the lamp light breathes. Two slow loops, transform and opacity only */
 #bg::before { content: ''; position: absolute; inset: 0 -40%; background: linear-gradient(100deg, transparent 38%, rgba(243,241,234,.06) 47%, rgba(243,241,234,.1) 50%, rgba(243,241,234,.06) 53%, transparent 62%); animation: bgsweep 34s linear infinite; }
 #bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 78% 30%, rgba(242,169,59,.17), transparent 55%); animation: bglamp 9s ease-in-out infinite alternate; }
 @keyframes bgsweep { from { transform: translateX(-45%); } to { transform: translateX(45%); } }
@@ -29,7 +27,6 @@ body.qa-still #bg::before, body.qa-still #bg::after { animation: none; }
 .sym { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; }
 .sym > img.pic { max-width: 84%; max-height: 86%; width: auto; height: auto; object-fit: contain; pointer-events: none; }
 .cell { position: absolute; pointer-events: none; }
-/* wins: see ui.css (winners move each in their own way, the rest dim toward the navy well. No boxes, no halo) */
 #lines polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .28s ease-out forwards; }
 #lines .l-ink { stroke: var(--ink); }
 #lines .l-gold { stroke: var(--gold); }
@@ -38,7 +35,6 @@ body.qa-still #bg::before, body.qa-still #bg::after { animation: none; }
 #well.loud #lines polyline { animation-duration: .2s; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes linepulse { from { opacity: 1; } to { opacity: .72; } }
-/* the Ticker in the top plaque */
 #ticker { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; color: var(--gold); text-shadow: 0 2px 0 var(--ink), 0 0 2px var(--ink); white-space: nowrap; letter-spacing: .04em; }
 #ticker:not(.stop) { -webkit-mask-image: linear-gradient(90deg, transparent 3%, #000 36%, #000 64%, transparent 97%); mask-image: linear-gradient(90deg, transparent 3%, #000 36%, #000 64%, transparent 97%); }
 #tape { font-size: .8em; display: flex; gap: 1.6em; padding-left: 1em; animation: tape 46s linear infinite; opacity: .78; }
@@ -49,7 +45,6 @@ body.qa-still #bg::before, body.qa-still #bg::after { animation: none; }
 #tstop .ts { display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; }
 #tstop img { height: 1.5em; width: auto; }
 #tstop b { color: var(--white); font-weight: normal; font-size: 1.25em; }
-/* the stop is a stamp: it comes down big and lands hard. x50 and up lands on gold and flashes. A stop that pays nothing shakes its head and dims */
 #ticker.slowing #tape { opacity: 1; }
 #ticker.stop #tstop { display: flex; animation: tstamp .32s cubic-bezier(.2,0,.3,1) both; }
 #ticker.stop #tape { visibility: hidden; }
@@ -58,37 +53,31 @@ body.qa-still #bg::before, body.qa-still #bg::after { animation: none; }
 @keyframes tstamp { 0% { transform: scale(2.8); opacity: 0; } 62% { transform: scale(.93); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes tbig { 50% { filter: brightness(1.5); transform: scale(1.06); } }
 @keyframes tmiss { 0% { transform: translateX(0); } 18% { transform: translateX(-4%); } 38% { transform: translateX(4%); } 58% { transform: translateX(-2%); } 100% { transform: translateX(0); opacity: .45; } }
-/* HUD: the control cluster is laid out from its cut parts (arrow slab, panel in three slices, spin slab, two small buttons).
-   Each button is its own picture, so the hit area is the part itself. */
 #hud > * { position: absolute; }
 .hb { background: none; border: 0; cursor: pointer; font: inherit; color: inherit; outline: none; padding: 0; }
 .hb > img, #panelBox img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 #panelBox { pointer-events: none; }
 #panelBox img { left: auto; }
 .hb:active > img { filter: brightness(1.18); }
-/* three fixed columns, each with its label centred above its value, a clear gap between them */
 #panel { position: absolute; display: grid; grid-template-columns: 1.45fr .8fr 1.15fr; column-gap: 5%; align-items: center; }
 .ro { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
 .ro .lab { color: var(--gold); letter-spacing: .08em; }
 .ro .val { display: inline-block; color: var(--white); margin-top: .3em; }
 #roWin .val { color: var(--gold); }
-/* phones: no labels, two rows (balance on top, bet and win under it), so every value is 11 px or more on screen */
 #panel.compact { grid-template-columns: 1fr 1fr; row-gap: 6%; column-gap: 6%; }
 #panel.compact .lab { display: none; }
 #panel.compact .val { margin-top: 0; }
 #panel.compact #roBal { grid-column: 1 / 3; }
-/* phones: the label sits beside its value (BALANCE 1,000.00). A label steps aside (.off) when its value needs the whole column */
 #panel.inl .ro { flex-direction: row; align-items: baseline; gap: .3em; }
 #panel.inl .lab { display: inline; }
 #panel.inl .lab.off { display: none; }
-/* a small wide window: the same two rows on their own navy plate, a little bigger than the stone's inset */
 #panel.strip { background: var(--navy); border-radius: 12px; box-shadow: 0 0 0 5px var(--ink), 0 0 0 9px var(--gold); padding: 0 2%; row-gap: 0; }
 #panel.tiny { column-gap: 3%; }
 #panel.tiny .lab { display: none; }
 #panel.tiny .val { margin-top: 0; }
 #spinIcon { pointer-events: none; }
 #roBet { cursor: pointer; }
-#roWin.hit .val { color: var(--gold); animation: winflash .5s ease-out; }   /* S15: the amount never grows (it was a 1.3x pop that made the counting amount bigger than the resting one and push into the label): a flash of light instead */
+#roWin.hit .val { color: var(--gold); animation: winflash .5s ease-out; }   
 @keyframes winflash { 0% { filter: brightness(1); } 35% { filter: brightness(1.6) drop-shadow(0 0 .25em rgba(255,214,120,.9)); } 100% { filter: brightness(1); } }
 @keyframes winhit { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
 #bolts { position: absolute; left: 50%; bottom: -16%; transform: translateX(-50%); display: flex; pointer-events: none; }
@@ -96,8 +85,6 @@ body.qa-still #bg::before, body.qa-still #bg::after { animation: none; }
 #autoDot { position: absolute; right: -8%; top: -12%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--red); border: 2px solid var(--ink); display: none; }
 #bAuto.on #autoDot { display: block; }
 #hud.busy #bSpin { cursor: default; }
-/* the man: asleep, feet never move. He is a still picture until his rig lands (62-mascot.js is the one place that draws him). His heels rest on the ledge: a blank wing of the control bar's
-   own stone that grows out of its right end. The ledge sits under the bar's own parts, he sits in front of everything. */
 .manbox, #ledge, .shadow { pointer-events: none; }
 #logo { z-index: 1; }
 .shadow { z-index: 1; background: radial-gradient(closest-side, rgba(5,6,15,.62), rgba(5,6,15,.3) 55%, transparent); }
@@ -105,51 +92,33 @@ body.qa-still #bg::before, body.qa-still #bg::after { animation: none; }
 #hud { z-index: 2; }
 #board { z-index: 3; }
 #man { z-index: 5; }
-/* a phone held upright: he sits above the board and behind it, with his heels on the frame's top rail. No ledge, no chair shadow.
-   A second copy of his shoes draws in front of the frame. */
 #manFeet { display: none; z-index: 6; }
 body[data-layout=port] #manFeet { display: block; }
 body[data-layout=port] #man { z-index: 2; }
 body[data-layout=port] #ledge, body[data-layout=port] #chairGround, body[data-layout=port] #shHeels { display: none; }
-/* Phase G 3: he is part of the room, not a sticker on it. A little less contrast and colour than the board, a touch darker, and a thin cool
-   rim of window light on his upper left edge. His chair has a pool of shadow, a dark spot under each foot, and a faint mirror on the floor. */
 #man, #manFeet { filter: brightness(.95) contrast(.93) saturate(.9); }
-/* Phase H 5: the rim of window light is painted into the rig's own layers now (rig pass 4, 70%), so it moves with him. The code rim
-   (a drop shadow in the filter above) is gone; the tone match stays. */
-/* Phase H 4: the chair's shadow, foot spots and floor mirror are one painted picture under him (art round 6), in place of the code ones */
 #chairGround { z-index: 1; }
 #shHeels { z-index: 4; }
 #shHeels i { position: absolute; width: 10%; height: 2.4%; background: radial-gradient(closest-side, rgba(5,6,15,.7), rgba(5,6,15,.3) 60%, transparent); }
-/* the easter egg: his loot on the office floor, behind the group, only where a very wide window shows it */
 #loot { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 #loot > * { position: absolute; }
 .lshadow { background: radial-gradient(closest-side, rgba(5,6,15,.6), rgba(5,6,15,.28) 55%, transparent); }
 .manbox img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-/* the rig: one canvas over the still's box (placed by the mascot module). While it runs the still is hidden, not removed: it is the fallback */
 #manRig { position: absolute; pointer-events: none; background: transparent; }
 #man.rigged #manBase { visibility: hidden; }
-
-/* ---- Phase S12fx: win presentation. A count-up is one canvas per number (69-count.js); a line's amount floats up as it pops in. */
 .gd.cv canvas { position: absolute; left: 0; top: -.1872em; width: 100%; height: 1.5911em; max-width: none; pointer-events: none; }
 .lt.cnt canvas { max-width: none; }
 #cardPay.bump { animation: cntbump .26s cubic-bezier(.3,1.6,.5,1); }
 @keyframes cntbump { 0% { transform: scale(1); } 40% { transform: scale(1.14); } 100% { transform: scale(1); } }
 #cardPay.pop { animation: cntland .52s cubic-bezier(.3,1.7,.5,1); }
 @keyframes cntland { 0% { transform: scale(1); } 38% { transform: scale(1.3); } 70% { transform: scale(.96); } 100% { transform: scale(1); } }
-
 #lamts .amt { position: absolute; padding: 0; border: 0; background: none; box-shadow: none; filter: none; line-height: 1; will-change: transform, opacity; animation: amtfloat var(--amt-ms, .95s) cubic-bezier(.2,.7,.3,1) both; }
 #lamts .amt .gd { margin: 0; font-size: 1em; }
 @keyframes amtfloat { 0% { transform: translate(-50%, -50%) scale(.5); opacity: 0; } 12% { transform: translate(-50%, calc(-50% - var(--amt-rise, 0px) * .2)) scale(1.18); opacity: 1; } 22% { transform: translate(-50%, calc(-50% - var(--amt-rise, 0px) * .3)) scale(1); opacity: 1; } 72% { transform: translate(-50%, calc(-50% - var(--amt-rise, 0px))) scale(1); opacity: 1; } 100% { transform: translate(-50%, calc(-50% - var(--amt-rise, 0px) * 1.12)) scale(1.1); opacity: 0; } }
-
-/* S12fx round 2: on a tier card the amount is the hero, about 1.8x the height of the tier word and never under 9% of the window's height (the width fit
-   in cardPay still shrinks a long amount into the window). The tier word sits above it. */
 #card.full.tier #cardPayRow { font-size: var(--payf, 5.6em); }
 #card.full.tier[data-tier="5"] #cardPanel { translate: 0 -12vh; }
 #card.full.tier[data-tier="5"] .c-name { height: 4.6em; }
 @media (max-width: 520px) { body[data-layout=port] #card.full.tier #cardPayRow { font-size: 34vw; } body[data-layout=port] #card.full.tier[data-tier="5"] #cardPanel { translate: 0 0; } body[data-layout=port] #card.full.tier[data-tier="5"] .c-name { height: 6em; } }
-
-/* S12fx round 2 B1: the idle twinkle of the skyline lights and the frame lamps is two canvases (Twink in 68-room.js). The elements only play the short
-   one-shot states (run, hold, dead, won), end at opacity 0 and carry no promoted layer at rest. */
 .twk { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 #room .rl, #blamps .bl { animation: none; opacity: 0; will-change: auto; }
 #room.run .rl { animation: rl-run2 .7s ease-out var(--q) both; }
@@ -170,13 +139,8 @@ body[data-layout=port] #ledge, body[data-layout=port] #chairGround, body[data-la
 @keyframes bl-dip2 { 0% { opacity: .5; } 30%, 100% { opacity: 0; } }
 @keyframes bl-won2 { 0% { opacity: .35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.7); } 100% { opacity: 0; transform: scale(1); } }
 body.qa-still .twk { display: none; }
-
-/* S12fx round 2 B3: nobody sees these while a card, a menu or a sheet covers the board, or while the tape is hidden at a stop (Amb in 68-room.js) */
 body.amb-off #bg::before, body.amb-off #bg::after, body.amb-off .rp, body.amb-off #tape, body.amb-off .reel .sym .pic, body.amb-off .pt-watch .p-hand_minute { animation-play-state: paused !important; }
 #ticker.stop #tape { animation-play-state: paused; }
-
-/* Popout S. The font boxes include transparent leading. Align the actual
-   capitals with the centres of the two engraved wells. */
 body.popout #panel.small .ro {
   padding: .5em 1.5% 0;
   gap: .42em;
@@ -187,9 +151,6 @@ body.popout #panel.small #roBet::before { height: 58%; }
 body.popout #man { z-index: 1; }
 body.popout .ticker-tag { bottom: 4%; }
 html.stake-replay body.popout .ticker-tag { bottom: 13%; }
-
-/* Keep the full names next to the strike symbols at this scale. The three
-   longer names each use the full width. The short ranks share a row. */
 body.popout #side.tight #bonusBox {
   padding: .2em .28em;
   gap: .09em;
@@ -214,19 +175,12 @@ body.popout #side.tight #bbList.t2 .k img { width: 1em; height: 1em; }
 body.popout #side.tight #bbList.t2 .k em { display: block; scale: .84 1; transform-origin: left; }
 body.popout #side.tight #bbList.t2 .k:nth-child(n+5) em { scale: .65 1; }
 body.popout #side.tight #bbList.t2 .k.next em { color: var(--gold); }
-/* A replay also reserves the strip above the frame. Its smaller frame
-   leaves a wider side column, enough to pair the long names as well. */
 html.stake-replay body.popout #side.tight #bbList.t2 .k { grid-column: auto; }
 html.stake-replay body.popout #side.tight #bbList.t2 .k em { scale: .84 1; }
 html.stake-replay body.popout #side.tight #bbList.t2 .k:is([data-s="1"],[data-s="2"]) em { scale: .48 1; }
 .reel .strip { will-change: auto; }
-
-/* The 1 Percent: the side column, what sits on the reels in a bonus, the panels, the full-screen moments, the motion.
-   Everything wears the frame's stone and gold. Palette from the style bible only (game.css :root). No new art: code effects only. */
 [hidden] { display: none !important; }
 html { overscroll-behavior: none; }
-
-/* ---- the side column: bonus readouts on top, three plain stone buttons at the bottom ---- */
 #side { z-index: 4; display: flex; flex-direction: column; justify-content: flex-end; gap: .45em; line-height: 1.12; pointer-events: none; }
 #side > * { pointer-events: auto; }
 #sideBtns { display: flex; flex-direction: column; gap: .4em; }
@@ -234,7 +188,6 @@ html { overscroll-behavior: none; }
 .sb.gold { color: var(--gold); }
 .sb:active { filter: brightness(1.2); }
 .sb:disabled { opacity: .45; cursor: default; }
-/* Phase O: a buy that is ready. The plaque names it and its price; the X cancels it at no cost */
 #replayInfo { color: var(--white); border: .1em solid transparent; border-image: var(--slab) 45 fill / .4em stretch; padding: .4em; font-size: .82em; }
 #bonusBox { background: linear-gradient(rgba(11,16,48,.8), rgba(11,16,48,.9)), var(--stone) center / 100% 100% no-repeat; border: .1em solid var(--gold); box-shadow: 0 0 0 .1em var(--ink), inset 0 0 0 .07em rgba(242,169,59,.35); border-radius: .28em; padding: .45em .5em; color: var(--white); display: flex; flex-direction: column; gap: .22em; min-height: 0; }
 .bb-name { color: var(--gold); letter-spacing: .05em; text-align: center; }
@@ -244,7 +197,6 @@ html { overscroll-behavior: none; }
 .bb-note { font-size: max(.78em, var(--minpx, 0px)); opacity: .9; min-height: 2.3em; }
 #bbList { display: flex; flex-wrap: wrap; gap: .25em .4em; }
 #bbList:empty { display: none; }
-/* On The Rocks: one chip per glass, its multiplier and the ice it has left */
 #bbList .g { display: inline-flex; align-items: center; gap: .3em; background: var(--navy); border: .07em solid var(--blue); border-radius: .2em; padding: .1em .3em; font-size: max(.82em, var(--minpx, 0px)); }
 #bbList .g b { color: var(--gold); font-weight: normal; }
 .ice { display: inline-flex; gap: .12em; }
@@ -253,7 +205,6 @@ html { overscroll-behavior: none; }
 .lives { display: inline-flex; gap: .2em; }
 .lives u { width: .7em; height: .7em; border-radius: 50%; border: .09em solid var(--red); text-decoration: none; }
 .lives u.on { background: var(--red); }
-/* Hostile Takeover: the strike-off list, dearest on top, cheapest at the bottom. A struck symbol is dimmed with a red line through it */
 #bbList.t2 { flex-direction: column; flex-wrap: nowrap; gap: .1em; }
 #bbList .k { display: flex; align-items: center; gap: .4em; font-size: max(.78em, var(--minpx, 0px)); position: relative; }
 #bbList .k img { height: 1.5em; width: 1.5em; object-fit: contain; }
@@ -265,9 +216,6 @@ html { overscroll-behavior: none; }
 #bbList .k.just::after { animation: strikeline .3s ease-out both; }
 #bbList .k.just b { animation: stamp .3s cubic-bezier(.2,0,.3,1) .2s both; }
 @keyframes strikeline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-/* Compound Interest: the ladder, lit up to the highest rung reached */
-/* Phase O (Oz): big chips in tidy rows. Ahead: a dim outline. Now: bright gold with the white ring. Passed: a calm muted chip with an
-   ink numeral, crossed out by a red pen stroke that draws itself. No note line under the ladder in this bonus; the box sits up under the logo. */
 #bonusBox[data-bonus="3"] .bb-note { display: none; }
 body[data-layout=land] #bonusBox[data-bonus="3"] { margin-bottom: auto; }
 #bbList.t3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .32em; margin-top: .15em; }
@@ -284,7 +232,6 @@ body[data-layout=land] #bonusBox[data-bonus="3"] { margin-bottom: auto; }
 body[data-layout=port] #bbList.t3 { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .28em; }
 body[data-layout=port] #bbList .rg.cap { grid-column: span 2; }
 body[data-layout=port] #bbList .rg { font-size: max(.82em, var(--minpx, 0px)); }
-/* a phone held upright: the column is a strip under the control bar. Readouts across, buttons in one row */
 body[data-layout=port] #side { justify-content: flex-start; }
 body[data-layout=port] #sideBtns { flex-direction: row; order: -1; }
 body[data-layout=port] .sb { flex: 1; }
@@ -308,9 +255,7 @@ body.popout > #replayInfo span { flex: none; white-space: nowrap; }
 body.popout > #replayInfo span + span { color: #ffe9a6; }
 #bAuto[hidden], #bTurbo[hidden] { display: none; }
 #autoN { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: var(--white); font-weight: normal; font-size: var(--bolt); pointer-events: none; }
-
-/* ---- on the reels in a bonus ---- */
-#fx { position: absolute; inset: 0; pointer-events: none; }   /* no z-index: a glass draws over the reels and under the win line, its multiplier and ice over the line */
+#fx { position: absolute; inset: 0; pointer-events: none; }   
 #fx > * { position: absolute; display: flex; align-items: center; justify-content: center; }
 #cells { z-index: 1; }
 #well.hold #reels { visibility: hidden; }
@@ -318,22 +263,13 @@ body.popout > #replayInfo span + span { color: #ffe9a6; }
 .sym.swapin .pic { animation: swapin .3s ease-out both; animation-delay: inherit; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
 @keyframes swapin { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-/* a whisky glass: a sticky wild. Multiplier top right, ice cubes along the bottom.
-   Phase O (Oz): no plate behind it. The glass is its cut-out layers on top of the reels and the strip is seen running in its cell,
-   behind the glass and through its clear body (the whisky and the ice stay solid). At rest the place under it on the strip is a blank
-   (.sym.under), so nothing pokes out from behind the glass. */
 .gl { background: none; }
 .gl .wg .glass-back, .gl .wg .glass-front { opacity: var(--glass-clear, .78); }
 .sym.under { visibility: hidden; }
-.gl .gx { z-index: 5; position: absolute; right: 4%; top: 3%; transform-origin: 100% 0;   /* it beats and pulses from its own corner, into its own glass: never out over a neighbour */ color: var(--ink); background: var(--gold); border: .1em solid var(--ink); border-radius: .25em; padding: 0 .25em; font-weight: normal; line-height: 1.25; }
-/* Compound Interest: 20 empty places, cheques lock where they land */
+.gl .gx { z-index: 5; position: absolute; right: 4%; top: 3%; transform-origin: 100% 0;    color: var(--ink); background: var(--gold); border: .1em solid var(--ink); border-radius: .25em; padding: 0 .25em; font-weight: normal; line-height: 1.25; }
 #ticker.label #tstop { letter-spacing: .06em; }
-
-
-/* ---- panels: the bonus menu, the confirm, autoplay, rules. Window sized, readable on a phone ---- */
 .modal { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(5,6,15,.72); padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); }
 .modal.on { display: flex; }
-/* S27. The perimeter is the painted cut edge. The navy centre keeps the cards and long rules separate. */
 .sheet { width: min(440px, 100%); max-height: 100%; overflow: auto; background: var(--navy) padding-box; border: 3px solid transparent; border-image: var(--slab) 45 / clamp(8px, 1.55vmin, 14px) stretch; outline: 0; scrollbar-width: thin; scrollbar-color: var(--gold) var(--ink); padding: 12px 14px 14px; color: var(--white); font-size: 15px; line-height: 1.3; -webkit-overflow-scrolling: touch; }
 .sheet.wide { width: min(760px, 100%); }
 .sheet.tall { height: 100%; }
@@ -342,7 +278,6 @@ body.popout > #replayInfo span + span { color: #ffe9a6; }
 .sheethd h2 { font-weight: normal; font-size: 21px; letter-spacing: .06em; color: var(--gold); text-shadow: 0 2px 0 var(--ink); }
 .chunk, .close { font: inherit; font-size: 16px; letter-spacing: .05em; color: var(--white); cursor: pointer; border: 2px solid transparent; padding: 9px 14px; min-height: 44px; border-image: var(--slab) 45 fill / 7px stretch; background: none; white-space: nowrap; }
 .chunk.go { color: var(--gold); }
-/* BUY and its confirmation keep the same carved stone as CLOSE. Only the armed card gets a brass rail. */
 .chunk.go:not([data-buy], #cfYes) { border-image: var(--tag9) 60 fill / 11px stretch; }
 #cfBetRow button img { display: block; width: 24px; height: 24px; pointer-events: none; }
 #autoPick .chunk { padding-inline: 4px; min-width: 0; }
@@ -360,8 +295,7 @@ body.popout > #replayInfo span + span { color: #ffe9a6; }
 #cfBetRow b, #cfPriceRow b { font-size: 22px; color: var(--white); }
 #cfPriceRow { text-align: center; margin: 6px 0; }
 #autoPick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-/* rules and paytable */
-#rules { font-size: 14px; line-height: 1.42; }   /* Phase F: the page's one plain face, no second body font */
+#rules { font-size: 14px; line-height: 1.42; }   
 #rules h3 { font-weight: normal; color: var(--gold); font-size: 18px; letter-spacing: .05em; margin: 16px 0 6px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-image: var(--slab) 45 fill / 6px stretch; }
 #rules ul { padding-left: 1.2em; } #rules li { margin: .28em 0; } #rules p { margin: .4em 0; }
 #rules table { width: 100%; border-collapse: collapse; margin: 6px 0; }
@@ -371,7 +305,7 @@ body.popout > #replayInfo span + span { color: #ffe9a6; }
 #rules td { text-align: right; padding: 4px 6px; vertical-align: middle; }
 #rules td i { display: block; font-style: normal; font-size: 12px; opacity: .75; }
 #rules .r-pay td:first-child { display: flex; align-items: center; gap: 8px; }
-#rules .r-pay tr.r-special td[colspan] { text-align: left; font-size: 13px; line-height: 1.25; }   /* Phase R: the scatter and the contract have a row too */
+#rules .r-pay tr.r-special td[colspan] { text-align: left; font-size: 13px; line-height: 1.25; }   
 #rules .r-tiers td, #rules .r-tiers th { font-size: 13px; } #rules .r-tiers td:first-child { text-align: left; }
 .r-sym { width: 34px; height: 34px; object-fit: contain; flex: none; }
 #rules h3 .r-sym { width: 28px; height: 28px; }
@@ -382,12 +316,8 @@ body.popout > #replayInfo span + span { color: #ffe9a6; }
 .stake-disc { font-size: 13px; opacity: .92; }
 .r-ver { font-size: 11px; opacity: .5; }
 .r-lead { font-size: 15px; }
-
-/* ---- toast, fatal error, loader ---- */
 #toast { position: fixed; max-width: min(92vw, 520px); text-align: center; pointer-events: none; }
 #toast.on { transform: translate(-50%, 0); }
-/* Phase K: the speed says its name. A plate over the middle of the screen for a moment, when the speed key is tapped and once on load
-   when a visit starts faster than normal. It takes no touch. */
 #fatal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(5,6,15,.86); padding: 14px; }
 #fatalCard { max-width: 420px; background: var(--navy) padding-box; border: 3px solid transparent; border-image: var(--slab) 45 / 14px stretch; padding: 18px; text-align: center; font-size: 17px; line-height: 1.35; }
 #fatalBtn { margin-top: 14px; }
@@ -399,9 +329,6 @@ body.popout > #replayInfo span + span { color: #ffe9a6; }
 #loaderMsg { font-size: 14px; opacity: .8; }
 body.busy #roBet { cursor: default; }
 @media (max-height: 300px) { .sheet { font-size: 13px; padding: 8px 10px; } .sheethd { margin: -8px -10px 6px; padding: 6px 10px; top: -8px; } .sheethd h2 { font-size: 16px; } .chunk, .close { min-height: 32px; padding: 5px 10px; font-size: 14px; } }
-
-/* ================= PHASE B: motion, moments, dress ================= */
-/* no browser defaults: our own focus ring, scrollbars, sliders and switches */
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .sheet::-webkit-scrollbar { width: 10px; }
@@ -419,8 +346,6 @@ input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-wid
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 25px; height: 32px; border: 0; border-image: var(--tag9) 60 fill / 11px stretch; background: none; }
 input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; border-image: var(--tag9) 60 fill / 11px stretch; background: none; }
 #sess { position: fixed; left: 50%; top: max(2px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 8; font-size: 11.5px; letter-spacing: .05em; color: var(--white); border: 1px solid transparent; border-image: var(--slab) 45 fill / 4px stretch; padding: 3px 8px; white-space: nowrap; pointer-events: none; }
-
-/* ---- reel feel ---- */
 #symfx { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 4; }
 #lamts { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
 #board.shake { animation: shake .3s linear; }
@@ -429,44 +354,34 @@ input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; bord
 @keyframes shakebig { 10% { transform: translate(-9px, 5px); } 25% { transform: translate(8px, -6px); } 40% { transform: translate(-7px, -3px); } 55% { transform: translate(6px, 4px); } 70% { transform: translate(-4px, 2px); } 85% { transform: translate(2px, -1px); } }
 .sym.landed .pic { animation: landed .34s cubic-bezier(.3,1.7,.5,1); }
 @keyframes landed { 0% { transform: scale(1.3); } 100% { transform: scale(1); } }
-/* anticipation: the reel that can still finish it runs on with light on its edges, the reels that have landed step back, the PH buttons keep pulsing */
 .reel.antic::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(242,169,59,.55), transparent 15%, transparent 85%, rgba(242,169,59,.55)); animation: antic .3s ease-in-out infinite alternate; }
 @keyframes antic { from { opacity: .3; } to { opacity: 1; } }
 #well.tension .reel:not(.spin) .sym:not([data-s="9"]) .pic { opacity: .5; transition: opacity .2s; }
 #well.tension .reel:not(.spin) .sym[data-s="9"] .pic { animation: pulse .5s ease-in-out infinite; }
-/* The Takeover strike still draws across the removed symbol. */
 @keyframes namedbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .sym.miss::after { background: var(--red); }
 .sym.miss .pic { animation: miss .55s ease-out both; }
 @keyframes miss { 0% { transform: translateX(0); } 18% { transform: translateX(-5%); } 38% { transform: translateX(5%); } 58% { transform: translateX(-3%); } 100% { transform: translateX(0); opacity: .5; } }
-
-/* ---- the symbols' own life. Idle: the yacht bobs (the rest idle on the canvas, or sit still). ---- */
 .wg { position: relative; display: block; flex: none; height: 86%; aspect-ratio: 360 / 443; pointer-events: none; }
 .wg img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-/* round 8, the W of the wild (WIRE-WILD.md, rule 3): full on a neat glass, small and low while ice shows, so the cubes can be counted */
 .wg .w-mark { transform-origin: 49.9% 52.3%; transition: transform .28s cubic-bezier(.3,1.4,.5,1); animation: wmark 5.2s ease-in-out infinite; }
 .wg.n1 .w-mark, .wg.n2 .w-mark, .wg.n3 .w-mark { transform: translateY(14.2%) scale(.62); }
 .wg.n0.melting .w-mark { transition-delay: .5s; }
 @keyframes wmark { 0%, 78%, 100% { filter: brightness(1); } 88% { filter: brightness(1.22); } }
 .reel:not(.spin) .sym[data-s="0"] .pic { animation: yacht 4.8s ease-in-out infinite alternate; transform-origin: 50% 85%; }
 @keyframes yacht { from { transform: rotate(-1.5deg) translateY(1.5%); } to { transform: rotate(1.5deg) translateY(-1.5%); } }
-/* a win. Winners move, each symbol its own way, the rest dim toward the navy well. --a is how big: calm under 10x the bet, loud from 10x */
 #well { --a: 1; --l: .14; }
 #well.loud { --a: 1.7; --l: .45; }
 #well.haswin .sym .pic, #well.haswin .gl .pic { transition: opacity .2s; opacity: .4; }
-/* Board.amount positions and animates the painted glyphs. The shadow follows their silhouette. */
 #lamts .lamt.amt { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; color: var(--white);
   padding: 0; border: 0; background: none; box-shadow: none; filter: drop-shadow(0 .07em .025em var(--navy)) drop-shadow(0 .04em .07em var(--ink)); }
 .chip { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 0 .3em; color: var(--ink); background: var(--gold); border: 2px solid var(--ink); border-radius: .25em; animation: chip .9s ease-out both; }
 @keyframes chip { 0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%, -160%) scale(1); opacity: 0; } }
-/* a word across the well for a beat: +5 SPINS, SEALED DEAL, LIFE LOST, FULL BOARD */
 #banner { position: absolute; left: -1%; right: -1%; top: 36%; z-index: 6; text-align: center; font-size: 72px; line-height: 1.5; letter-spacing: .08em; white-space: nowrap; color: var(--gold); background: var(--navy); border-top: 5px solid var(--gold); border-bottom: 5px solid var(--gold); box-shadow: 0 0 0 5px var(--ink); text-shadow: 0 4px 0 var(--ink); pointer-events: none; }
 #banner.on { animation: banner .34s cubic-bezier(.2,0,.3,1) both; }
 #banner.red { color: var(--white); background: var(--red); border-color: var(--ink); }
 #banner.seal { color: var(--ink); background: var(--gold); border-color: var(--red); text-shadow: none; }
 @keyframes banner { 0% { transform: scale(2.2, .2); opacity: 0; } 60% { transform: scale(.96, 1.06); opacity: 1; } 100% { transform: scale(1); } }
-
-/* ---- the whisky glass, from its layers ---- */
 .wg .whisky-surface { transform-origin: 50% 47%; animation: wsurf 4s ease-in-out infinite alternate; }
 @keyframes wsurf { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
 .wg .cube { animation: icebob 3.1s ease-in-out infinite alternate; }
@@ -474,11 +389,9 @@ input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; bord
 .wg .c2 { transform-origin: 68% 50%; animation-duration: 3.7s; animation-delay: -.8s; }
 .wg .c3 { transform-origin: 50% 28%; animation-duration: 2.6s; animation-delay: -1.7s; }
 @keyframes icebob { from { transform: translateY(-.5%) rotate(-.6deg); } to { transform: translateY(.7%) rotate(.6deg); } }
-/* one cube left sits in the middle of the glass */
 .wg.n1 .c1, .wg.n0.melting .c1 { translate: 17.9% 0; }
 .wg.n1.melting .c1 { animation: iceslide .5s .3s ease-in-out both; }
 @keyframes iceslide { from { translate: 0 0; } to { translate: 17.9% 0; } }
-/* a spin is used: the top cube cracks (a white flash), shrinks, turns and drops under the whisky. The surface ripples, the level lifts and settles */
 .wg .cube.melt { animation: icemelt .78s cubic-bezier(.45,0,.75,.45) both; }
 @keyframes icemelt { 0% { transform: scale(1); filter: brightness(1); } 10% { transform: scale(1.1) rotate(-5deg); filter: brightness(2.2); } 24% { transform: scale(.94) rotate(3deg); filter: brightness(1); } 100% { transform: translateY(17%) rotate(12deg) scale(.5); opacity: 0; } }
 .wg.melting .whisky-surface { animation: ripple .8s .34s ease-out both; }
@@ -488,60 +401,45 @@ input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; bord
 .wg.filled .cube { animation: cubein .42s cubic-bezier(.3,1.5,.5,1) both; }
 .wg.filled .c2 { animation-delay: .08s; } .wg.filled .c1 { animation-delay: .16s; }
 @keyframes cubein { from { transform: translateY(-42%) rotate(-20deg); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-/* a sticky glass on the board: it hides the reel symbol under it. He flicks it in from his side */
 .gl.in .pic { animation: glassin .44s cubic-bezier(.3,1.35,.5,1) both; }
 @keyframes glassin { 0% { transform: translate(130%, -70%) rotate(50deg) scale(.7); opacity: 0; } 70% { transform: translate(0, 0) rotate(-5deg) scale(1.08, .94); opacity: 1; } 100% { transform: none; } }
 .gl.gone { animation: glgone .5s .75s ease-in both; }
 @keyframes glgone { to { opacity: 0; transform: scale(.8); } }
-/* the last cube: it shivers in the glass and the multiplier beats */
 .gl.last .wg .c1 { animation: shiver .16s linear infinite; }
 @keyframes shiver { 0% { transform: translateX(-1.2%) rotate(-2deg); } 50% { transform: translateX(1.2%) rotate(2deg); } 100% { transform: translateX(-1.2%) rotate(-2deg); } }
 .gl.last .gx { animation: pulse .6s ease-in-out infinite; background: var(--red); color: var(--white); }
 .gl.in .gx { animation: gxin .3s cubic-bezier(.3,1.6,.5,1) .3s both; }
-/* a glass adds its multiplier to a line: its own badge beats (no second badge is drawn over it) */
 .gl .gx.call { animation: gxcall .45s ease-out both; }
 @keyframes gxcall { 30% { transform: scale(1.4); } 100% { transform: scale(1); } }
 @keyframes gxin { from { transform: scale(0); } to { transform: scale(1); } }
-/* the pip row: the backup read, only where a glass is under 64 px on screen (set by the board) */
 .gl .cubes { display: none; z-index: 5; position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); gap: .13em; font-size: 1.05em; }
 #well.pips .gl .cubes { display: inline-flex; }
 .cubes u { width: .5em; height: .5em; text-decoration: none; border: .08em solid var(--ink); border-radius: .1em; background: rgba(5,6,15,.55); box-shadow: 0 0 0 .06em var(--white); }
 .cubes u.on { background: var(--white); }
 .cubes u.melt { animation: pipmelt .5s ease-in both; }
 @keyframes pipmelt { from { background: var(--white); } to { background: rgba(5,6,15,.55); transform: scale(.4); } }
-/* a sealed deal: no ice, a red wax seal with a gold rim. It stays */
 .gl .seal { z-index: 5; position: absolute; left: 5%; bottom: 5%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--red); border: .1em solid var(--ink); box-shadow: inset 0 0 0 .12em var(--gold); animation: stamp .3s cubic-bezier(.2,0,.3,1) .25s both; }
 @keyframes stamp { 0% { transform: scale(3) rotate(-20deg); opacity: 0; } 70% { transform: scale(.9) rotate(-6deg); opacity: 1; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
-/* Hostile Takeover: a contract slams down, the struck symbol is crossed out in red and leaves */
 .sym.slam .pic { animation: slam .32s cubic-bezier(.2,0,.3,1) both; animation-delay: inherit; }
 @keyframes slam { 0% { transform: scale(2.6) rotate(-14deg); opacity: 0; } 70% { transform: scale(.92) rotate(2deg); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 .sym.struck .pic { animation: struck .62s ease-in both; animation-delay: inherit; }
 .sym.struck::after { content: ''; position: absolute; left: 12%; right: 12%; top: 47%; height: 7%; background: var(--red); border: 1.5px solid var(--ink); transform: rotate(-18deg); animation: namedbar .18s ease-out both; }
 @keyframes struck { 0% { transform: translateX(0); } 12% { transform: translateX(-6%); } 24% { transform: translateX(6%); } 36% { transform: translateX(-3%); } 48% { transform: none; opacity: 1; } 100% { transform: scale(.7) rotate(-8deg); opacity: .22; } }
-
-/* ---- Compound Interest: cheques on the hold board ---- */
-/* ---- Phase E: Compound Interest forms (64-forms.js). A form is a picture with ONE big number in the picture's own number box and the
-   multiplier as a stamp on its corner. Every cell is its own small reel (#creels): a strip of forms travels top to bottom and stops. ---- */
 .form { position: relative; flex: none; width: 98%; aspect-ratio: 384 / 342; }
 .form img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .form .fn { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1; }
 .form .fn b { font-weight: normal; letter-spacing: 0; }
 .form .fn.gold b { color: var(--gold); text-shadow: 0 .07em 0 var(--ink), 0 0 .12em var(--ink), .05em 0 0 var(--ink), -.05em 0 0 var(--ink); }
 .form .fn.ink b { color: var(--ink); text-shadow: 0 0 .1em var(--white), 0 0 .1em var(--white); }
-/* the stamp: top right corner of the form, tilted, never smaller than 11.5 px on screen (--fmin is set with the layout) */
 .form .fs { position: absolute; right: 1%; top: 6%; z-index: 2; font-style: normal; font-size: max(.74em, var(--fmin, 0px)); line-height: 1; color: var(--white); background: var(--red); border: .1em solid var(--ink); border-radius: .28em; padding: .1em .26em .06em; transform: rotate(8deg); transform-origin: 100% 0; box-shadow: 0 .08em 0 var(--ink); white-space: nowrap; }
 .form .fs u { text-decoration: none; display: block; }
 .form .fs s { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-decoration: none; background: var(--red); border-radius: .2em; }
 .chq.t-gold .fs, .chq.t-diamond .fs, .ctile .t-gold .fs, .ctile .t-diamond .fs { background: var(--ink); color: var(--gold); border-color: var(--gold); }
 .chq.t-gold .fs s, .chq.t-diamond .fs s { background: var(--ink); }
-/* an empty place: the empty tray, dimmed so the forms carry the board */
 .slot .form { opacity: .78; }
 #well.respin .slot .form { animation: slotpulse .36s ease-in-out infinite alternate; }
 @keyframes slotpulse { from { opacity: .6; } to { opacity: .95; } }
-/* a form lands (the opening forms, and a skip): it drops in */
 .chq.in .form { animation: chqin .36s cubic-bezier(.3,1.4,.5,1) both; }
-/* THE CLIMB: every form visibly steps up, one after another across the board (--d). It hops, its old stamp is struck out, the new one is
-   stamped on, and the number swells with it. A form that the step lifts to a new tier flashes white as its picture changes. */
 .chq.up .form { animation: chqhop .34s ease-out var(--d) both; }
 .chq.up .fs s { animation: rungout .12s linear var(--d) both; }
 .chq.up .fs u { animation: rungin .22s cubic-bezier(.3,1.7,.5,1) calc(var(--d) + .12s) both; }
@@ -552,7 +450,6 @@ input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; bord
 @keyframes rungin { from { opacity: 0; transform: scale(2.2) rotate(-14deg); } 1% { opacity: 1; } to { transform: none; } }
 @keyframes numup { 40% { transform: scale(1.18); filter: brightness(1.5); } }
 @keyframes promo { from { opacity: 0; transform: scale(.6); } 30% { opacity: 1; } to { opacity: 0; transform: scale(1.25); } }
-/* the per-cell reels */
 #creels { position: absolute; inset: 0; pointer-events: none; }
 .creel { position: absolute; overflow: hidden; background: var(--navy); }
 .cstrip { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
@@ -562,40 +459,24 @@ input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; bord
 .creel.landed::after, .creel.dead::after { box-shadow: none; }
 .creel.landed .ctile.stop .form { animation: formland .32s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes formland { from { transform: scale(1.16); filter: brightness(1.7); } }
-/* the near miss: the gold that hangs half in view gets a quick glint, and the cell an edge of light */
 .creel.baiting { box-shadow: inset 0 0 0 .1em rgba(242,169,59,.8); }
 .ctile.bait .form::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.9) 50%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: screen; opacity: 0; pointer-events: none; }
 .creel.baiting .ctile.bait .form::after { opacity: 1; animation: glint .3s linear both; }
 @keyframes glint { from { background-position: 130% 0; } to { background-position: -30% 0; } }
-/* the last life: the board holds its breath */
 #well.lastlife .slot .form, #well.lastlife .ctile .t-empty { opacity: .6; }
 #well.lastlife #creels .creel { background: #0a0d24; }
-/* the end of the round: each form is counted in, one after another */
 .chq.tally .form { animation: tally .3s ease-out both; }
 @keyframes tally { 40% { transform: scale(1.14); filter: brightness(1.6); } }
 @media (prefers-reduced-motion: reduce) { .chq.up .form, .chq.up .fn b, .chq.promo .form::after, .chq.tally .form, .creel.baiting .ctile.bait .form::after { animation: none; } }
 @keyframes chqin { from { transform: translateY(-70%) rotate(-12deg) scale(1.3); opacity: 0; } to { transform: none; opacity: 1; } }
-/* a climb: the old rung goes first and is gone, only then the new one pops in. Never two values at once. The cheque swells in place
-   (it stays square in its cell, it does not hop). One after another across the board */
-/* Compound Interest says its news on the plaque, not across the cheques: the well only gets an edge for a beat */
 #well.edge-red::after, #well.edge-gold::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 7px solid var(--red); animation: welledge .5s ease-out 2 both; }
 #well.edge-gold::after { border-color: var(--gold); }
 @keyframes welledge { from { opacity: 1; } to { opacity: 0; } }
-
-/* ---- the full-screen moment: bonus intro, bonus end, the five win tiers, max win, Blind Trust, Bank Bailout ---- */
 #card { position: fixed; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; font-size: clamp(13px, 3.3vmin, 38px); background: radial-gradient(ellipse at 50% 45%, rgba(43,75,255,.3), rgba(11,16,48,.9) 55%, rgba(5,6,15,.97)); animation: cardin .22s ease-out both; }
 #card.out { animation: cardout .2s ease-in both; }
-#card.warm { opacity: .01; animation: none; pointer-events: none; }   /* opened once at start so its layers exist (warmCard) */
-#card.warm #cardRays { opacity: 1; transition: none; }
+#card.warm { opacity: .01; animation: none; pointer-events: none; }   
 @keyframes cardin { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cardout { from { opacity: 1; } to { opacity: 0; } }
-/* the rays behind a moment: one small picture, drawn once at start (CardFx.rays), stretched and turned by the card. Never painted again.
-   (As a CSS conic gradient Chrome painted them at their stretched size when a moment opened: 60 MB of tiles and one frame of 90 to 300 ms.) */
-#cardRays { position: absolute; left: 50%; top: 45%; width: 136vmax; height: 136vmax; margin: -68vmax; animation: rays 36s linear infinite; opacity: 0; transition: opacity .4s; pointer-events: none; }
-@keyframes rays { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-#card.intro #cardRays, #card.end #cardRays { opacity: .45; }
-#card[data-tier] #cardRays { opacity: .6; }
-#card[data-tier="3"] #cardRays, #card[data-tier="4"] #cardRays, #card[data-tier="5"] #cardRays, #card.max #cardRays { opacity: 1; }
 #card[data-tier="4"], #card[data-tier="5"] { background: radial-gradient(ellipse at 50% 45%, rgba(242,169,59,.34), rgba(11,16,48,.9) 55%, rgba(5,6,15,.97)); }
 #card.max { background: radial-gradient(ellipse at 50% 45%, rgba(215,38,61,.42), rgba(11,16,48,.9) 58%, rgba(5,6,15,.97)); }
 #cardFx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
@@ -626,7 +507,6 @@ input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; bord
 .c-big { height: 100%; display: flex; align-items: center; animation: panelin .4s cubic-bezier(.3,1.6,.5,1) .15s both; }
 .mini-chq { display: flex; align-items: center; justify-content: center; height: 62%; aspect-ratio: 1.9; background: linear-gradient(var(--gold) 0 16%, var(--white) 16%); border: .1em solid var(--ink); border-radius: .12em; box-shadow: .1em .12em 0 var(--ink); transform: rotate(-6deg); }
 .mini-chq u { text-decoration: none; color: var(--red); font-size: 1.1em; padding-top: .3em; }
-/* the five tiers: the name grows, the light grows, the loot piles up. Tier 5 is the game's own name */
 #card[data-tier] .c-name { color: var(--gold); }
 #card[data-tier="2"] .c-name { font-size: 1.9em; }
 #card[data-tier="3"] .c-name { font-size: 2.1em; }
@@ -634,15 +514,11 @@ input[type=range]::-moz-range-thumb { width: 25px; height: 32px; border: 0; bord
 #card[data-tier="5"] .c-name { height: 3.2em; }
 .c-logo { height: 100%; width: auto; margin: 0 auto; }
 #card.tier .c-pay, #card.end .c-pay { font-size: 2.3em; }
-/* max win: red and gold, everything he owns on the floor, gold falling */
 #card.max #cardPanel { border-color: var(--red); box-shadow: 0 0 0 .14em var(--ink), 0 0 0 .34em var(--gold), 0 0 0 .46em var(--ink), 0 1em 2.6em rgba(5,6,15,.8); }
 #card.max .c-top { font-size: 1.5em; color: var(--white); }
-/* the man is the star of the max win: the whole card (dim, rays, flecks, loot) has a soft hole of light around him (Star.place sets it) */
 #card.star { -webkit-mask-image: radial-gradient(ellipse var(--srx, 0px) var(--sry, 0px) at var(--sx, -999px) var(--sy, -999px), transparent 0 var(--sclear, 82%), #000 100%); mask-image: radial-gradient(ellipse var(--srx, 0px) var(--sry, 0px) at var(--sx, -999px) var(--sy, -999px), transparent 0 var(--sclear, 82%), #000 100%); }
-/* in the wide layout he sits bottom right: all the loot stands on the left, away from him */
 body:not([data-layout=port]) #card.star .loot.r { right: auto; left: calc(7vw + var(--i) * 12vw); }
 #card.max .c-name { color: var(--gold); font-size: 2.8em; animation: slam .4s cubic-bezier(.2,0,.3,1) both, pulse 1.1s ease-in-out .5s infinite; }
-/* Blind Trust: a sealed envelope. It shakes, the seal breaks, the flap lifts, the bonus comes out */
 #card.blind .c-art { height: 7.4em; align-items: flex-end; }
 .env { position: relative; width: 7em; height: 4.4em; flex: none; }
 .env > * { position: absolute; }
@@ -659,7 +535,6 @@ body:not([data-layout=port]) #card.star .loot.r { right: auto; left: calc(7vw + 
 #card.opened .env-letter { transform: translateY(-64%); }
 #card.blind:not(.named) :is(.c-name, .c-sub, .c-note, .c-btn) { visibility: hidden; }
 #card.blind.named .c-name { animation: slam .34s cubic-bezier(.2,0,.3,1) both; }
-/* Bank Bailout: the vault. Three lamps come on one by one, then the verdict is stamped across the door */
 #card.vaultc .c-art { height: 6.4em; margin-top: .7em; }
 .vault { position: relative; height: 100%; display: flex; justify-content: center; }
 .lamps { position: absolute; top: -.75em; left: 50%; transform: translateX(-50%); display: flex; gap: .4em; }
@@ -673,10 +548,7 @@ body:not([data-layout=port]) #card.star .loot.r { right: auto; left: calc(7vw + 
 #card.no.stamped .vault img { opacity: .5; transition: opacity .4s; }
 #card.vaultc:not(.stamped) :is(.c-name, .c-pay, .c-note, .c-btn) { visibility: hidden; }
 @media (max-height: 330px) { #card .c-art { height: 3em; margin: .1em 0; } #card.blind .c-art { height: 5em; } #card.vaultc .c-art { height: 4.2em; } #cardPanel { padding: .5em 1em .6em; } #card .c-btn { margin-top: .35em; } #card .c-name { font-size: 1.45em; } }
-@media (prefers-reduced-motion: reduce) { #cardRays, #bg::before, #bg::after { animation: none; } }
-
-/* ---- Art round 5b ---- */
-/* THE PAINTED LETTERS (65-letters.js). 1em = the height of a capital. Each glyph is one cell of the sheet, placed by its own advance. */
+@media (prefers-reduced-motion: reduce) { #bg::before, #bg::after { animation: none; } }
 .lt { position: relative; display: inline-block; flex: none; height: 1em; line-height: 1; white-space: nowrap; letter-spacing: 0; text-shadow: none; vertical-align: baseline; }
 .lt .lt-t { position: absolute; inset: 0; overflow: hidden; color: transparent; text-shadow: none; user-select: none; }
 .lt i { position: absolute; top: var(--lt-top); width: var(--lt-cw); height: var(--lt-ch); background: var(--lt-gold) no-repeat; background-size: var(--lt-size); pointer-events: none; }
@@ -685,42 +557,29 @@ body:not([data-layout=port]) #card.star .loot.r { right: auto; left: calc(7vw + 
 #cardPay.has-lt { display: inline-flex; vertical-align: baseline; }
 #card .c-name.has-lt { min-height: 1.3em; }
 .form .fn b { display: flex; align-items: center; justify-content: center; }
-/* THE BONUS ROOMS: the same office, one backdrop per bonus, faded in over the base room while a bonus is up */
 #bgBonus { position: absolute; inset: 0; background: no-repeat; opacity: 0; transition: opacity .7s ease; }
 body[data-bonus] #bgBonus { opacity: 1; }
 body.qa-still #bgBonus { transition: none; }
-/* A TOP SYMBOL IN PARTS (yacht, watch). The first part is the symbol itself; the others are placed by their own boxes on it. */
 .pt { position: relative; display: block; flex: none; pointer-events: none; }
 .pt img { position: absolute; display: block; }
-/* the yacht: at rest it is the yacht alone (the flag and the wake reach past its picture). On a win the flag runs up and the wake breaks. */
 .pt-yacht .p-wake, .pt-yacht .p-flag { opacity: 0; }
-/* the watch: the hands rest at ten past ten and the minute hand ticks. On a win they run round the dial. --sq squashes them to the dial's angle. */
 .pt-watch .p-hand_hour { transform: scaleX(var(--sq, 1)) rotate(-60deg); }
 .pt-watch .p-hand_minute { transform: scaleX(var(--sq, 1)) rotate(60deg); animation: wtick 8s steps(8) infinite; }
 .reel.spin .pt-watch .p-hand_minute { animation: none; }
 @keyframes wtick { from { transform: scaleX(var(--sq, 1)) rotate(60deg); } to { transform: scaleX(var(--sq, 1)) rotate(108deg); } }
 @media (prefers-reduced-motion: reduce) { .pt-watch .p-hand_minute, #well.haswin .win .pt img { animation: none; } #well.haswin .win .pt-yacht :is(.p-wake, .p-flag) { opacity: 1; } }
 body.qa-still .pt-watch .p-hand_minute { animation: none; }
-
-/* ---- Phase E b: the phone pass ---- */
-/* every button is at least 44 px to touch (--tap is 44 px of the screen in the group's own units, set with the layout) */
 .sb { min-height: var(--tap, 0px); }
 body[data-layout=port] #sideBtns { padding-right: var(--tiles, 0px); gap: .3em; }
 body[data-layout=port] .sb { padding-left: .1em; padding-right: .1em; }
-/* the column lies over the bar's tiles on a tall window: only its buttons take a touch, so autoplay and speed under its right end work */
 body[data-layout=port] #side, body[data-layout=port] #sideBtns { pointer-events: none; }
 body[data-layout=port] #side .sb { pointer-events: auto; }
-/* a small wide window: BUY BONUS on its own row, MENU and SOUND side by side, so three 44 px buttons take the room two rows did */
 body[data-layout=land] #side.tight.two #sideBtns { display: grid; grid-template-columns: 1fr 1fr; }
 body[data-layout=land] #side.tight.two #bBuy { grid-column: 1 / 3; }
-/* a very narrow column (a 400x225 window): no side padding and no letter spacing, so BUY BONUS fits at 11.5 px */
 #side.narrow .sb { padding-left: 0; padding-right: 0; letter-spacing: 0; }
-/* autoplay and speed: the touch area reaches 44 px even where the tile is drawn smaller. Autoplay's grows upward, speed's downward. */
 #bAuto::after, #bTurbo::after { content: ''; position: absolute; left: 0; width: max(100%, var(--tap, 0px)); height: max(100%, var(--tap, 0px)); }
 #bAuto::after { bottom: 0; }
 #bTurbo::after { top: 0; }
-/* S27. Cover the complete brass inset painted into frame.webp, even when Layout
-   gives the tape extra room. Insets follow the frame independently on each axis. */
 #plaque { overflow: visible; }
 #plaque::before, #plaque.grown::after { content: ''; position: absolute; pointer-events: none;
   inset: min(0px, calc(50% - var(--lip-y))) min(0px, calc(50% - var(--lip-x))); }
@@ -729,8 +588,6 @@ body[data-layout=land] #side.tight.two #bBuy { grid-column: 1 / 3; }
 #plaque.grown::after { z-index: 3; border-image: var(--slab) 45 / max(calc(var(--tap) * .115), .92em) stretch; }
 #ticker:not(.stop) { mask-image: linear-gradient(90deg, transparent 2%, #000 22%, #000 78%, transparent 98%); }
 .ticker-tag { position: absolute; right: 6%; bottom: 9%; display: flex; line-height: 1; transform-origin: 100% 100%; color: #ffe9a6; filter: drop-shadow(.045em .04em 0 #05060f) drop-shadow(-.04em -.035em 0 #0b1030) drop-shadow(0 .06em .03em #05060f); }
-
-/* ---- Phase E c: the Ticker louder but honest ---- */
 #tape { opacity: 1; color: #ffd98a; }
 #tape span b { font-size: 1.12em; }
 #tape .mx { color: var(--white); padding: 0 .4em; filter: brightness(1.3); }
@@ -744,9 +601,6 @@ body[data-layout=land] #side.tight.two #bBuy { grid-column: 1 / 3; }
 #ticker.missed #tstop { color: #ff9aa6; }
 #ticker.missed #tstop img { filter: grayscale(.8) brightness(.8); }
 @media (prefers-reduced-motion: reduce) { #plaque.own { animation: none; } }
-
-/* ---- Phase E c: the moments fill the screen. No box: the name and the amount in the painted letters across the window, the art big,
-   the man in his hole of light (class star, as the max win), the loot along the floor. ---- */
 #card.full #cardPanel { background: none; border-color: transparent; box-shadow: none; min-width: 0; max-width: 96vw; padding: .3em .7em; animation: panelin .3s cubic-bezier(.3,1.4,.5,1) both; }
 #card.full .c-top { font-size: max(11.5px, 1.05em); text-shadow: 0 .1em 0 var(--ink), 0 0 .5em var(--ink), 0 0 .2em var(--ink); }
 #card.full .c-sub, #card.full .c-note { text-shadow: 0 .1em 0 var(--ink), 0 0 .4em var(--ink), 0 0 .2em var(--ink); opacity: 1; }
@@ -760,17 +614,12 @@ body[data-layout=land] #side.tight.two #bBuy { grid-column: 1 / 3; }
 #card.full.blind .c-art { height: 9.5em; }
 #card.full.vaultc .c-art { height: 9em; }
 #card.full.intro, #card.full.end, #card.full.vaultc { background: radial-gradient(ellipse at 50% 45%, rgba(22,34,120,.8), rgba(11,16,48,.92) 50%, rgba(5,6,15,.97)); }
-/* no box, so the words get a soft dark pool of their own: the board under a tier card never shows through the letters */
 #card.full #cardPanel { background: radial-gradient(ellipse closest-side, rgba(5,6,15,.86), rgba(5,6,15,.7) 62%, rgba(5,6,15,0)); padding: 1.1em 2.6em; }
 @media (max-height: 460px) { #card.full #cardPanel { padding: .5em 2.2em; } }
-/* a buy that paid under its price: no rays, no loot, a flat dark screen and the plain amount */
-#card.dry #cardFx { display: none; }   /* Phase S2: the same card as any other result. Only the coins are held back and the rays are turned down */
+#card.dry #cardFx { display: none; }   
 @media (max-height: 460px) { #card.full .c-art { height: 4.4em; margin: .1em 0; } #card.full.blind .c-art { height: 5.4em; } #card.full.vaultc .c-art { height: 5em; } #card.full .c-name { font-size: 2.1em; } #card.full[data-tier] .c-name { font-size: 2.3em; } #card.full[data-tier="5"] .c-name { font-size: 1.5em; height: 4.4em; } #card.full .c-pay, #card.full.tier .c-pay, #card.full.end .c-pay { font-size: 2.3em; } #card.full #cardPanel { gap: .05em; } #card.full .c-btn { margin-top: .3em; } }
 @media (max-height: 330px) { #card.full .c-art { height: 3em; } #card.full.blind .c-art { height: 4.6em; } #card.full.vaultc .c-art { height: 4em; } #card.full .c-name { font-size: 1.7em; } #card.full .c-pay, #card.full.tier .c-pay, #card.full.end .c-pay { font-size: 1.9em; } }
 @media (max-width: 520px) { #card.full .c-art { height: 6.4em; } }
-/* Phase S10b: on a phone held upright the win tier card is big. One size for the whole card (--cf, set per tier from the measured width of its
-   word) so the top line, the tier word and the amount keep the ratio they have everywhere else; the tier word spans about 82% of the window. The
-   panel has no side padding here, and cardRoom() (70-director.js) gives the fit 90% of the window, so a long amount still shrinks into the window. */
 @media (max-width: 520px) {
   body[data-layout=port] #card.full.tier { font-size: var(--cf, 6vw); --cf: 6vw; }
   body[data-layout=port] #card.full.tier[data-tier="1"] { --cf: 4.18vw; }
@@ -780,24 +629,14 @@ body[data-layout=land] #side.tight.two #bBuy { grid-column: 1 / 3; }
   body[data-layout=port] #card.full.tier[data-tier="5"] { --cf: 4.08vw; }
   body[data-layout=port] #card.full.tier #cardPanel { padding: .3em .1em; }
 }
-/* the line's own plate is hidden while a tier card counts: it would show the total first */
 #well.counting #lamts { visibility: hidden; }
-
-/* ---- Phase E c: the small faults ---- */
-/* win lines run behind the symbols, not across their faces */
 #lines { z-index: 0; }
 #reels { z-index: 1; }
 #fx, #creels, #cells { z-index: 2; }
-/* Hostile Takeover: the strike list is the heart of the bonus, so its pictures are bigger */
 #bbList.t2 .k img { height: 2em; width: 2em; }
 body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height: 1.75em; width: 1.75em; }
-/* the bonus menu: a picture beside each mode's name */
-
-/* ---- Phase E: the hidden warm-up box (warmMore). Next to invisible, under the loading screen, gone after three frames. ---- */
 #warmbox { position: fixed; left: 0; top: 0; width: 70vw; height: 50vh; overflow: hidden; opacity: .01; pointer-events: none; z-index: 1; font-size: 30px; }
 #warmbox img { width: 64px; height: 64px; }
-
-/* ---- Bonus menu. Painted name, picture, price and action on one stone per mode. ---- */
 #modalBuy .sheet.wide { width: min(1000px, 100%); display: flex; flex-direction: column; overflow: hidden; }
 #modalBuy .sheethd { flex: none; }
 .b-bar { flex: none; display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: baseline; font-size: 13px; }
@@ -805,21 +644,18 @@ body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height
 #buyList { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(var(--bcols, 4), minmax(0, 1fr)); grid-auto-rows: var(--bh, 200px); gap: var(--bgap, 8px); margin-top: 6px; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--gold) var(--ink); }
 .buy { position: relative; scroll-snap-align: start; min-height: 0; display: flex; flex-direction: column; container-type: inline-size; --rim: 5px; --ol: 2px; }
 .buy > .st-in { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; padding: clamp(4px, 4.5cqw, 10px); overflow: hidden; }
-/* An armed card takes the painted brass rail inside its existing edge. */
 .buy.on::after { content: ''; position: absolute; inset: calc(1px - var(--rw)); pointer-events: none;
   border: var(--rw) solid transparent; border-image: var(--plate9) 150 / var(--rw) stretch; }
 .buy.poor .b-price b { color: var(--red); }
-/* the name: gold letters straight on the face, no plate */
 .b-plate { flex: none; height: 30px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .b-name { font-size: 21px; line-height: 1; color: var(--gold); white-space: nowrap; letter-spacing: .03em; }
 .b-name:not(.has-lt) { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
-/* Fit the whole safe inside the wide phone card, including its shorter last row. */
 .buy.bwide > .st-in { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 8px; row-gap: 2px; padding-block: 4px; }
 .buy.bwide .b-plate { grid-column: 2; grid-row: 1; }
 .buy.bwide .b-pic { grid-column: 1; grid-row: 1 / 3; height: 100%; }
 .buy.bwide .b-foot { grid-column: 2; grid-row: 2; align-self: end; }
 .b-pic { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(5,6,15,.55)); }
-.b-foot { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 3px; }   /* price over the key, the key the card's full width: nothing is beside anything, so nothing is squeezed */
+.b-foot { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 3px; }   
 .b-foot > button { width: 100%; min-height: 44px; margin: 0; box-shadow: none; }
 .b-foot > button:focus-visible { outline: 2px solid var(--white); outline-offset: -3px; }
 .b-price { min-width: 0; text-align: center; }
@@ -832,7 +668,6 @@ body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height
 #buyList.narrow .b-price b { font-size: 15.5px; }
 #buyList.narrow .chunk { padding-inline: 5px; min-width: 0; }
 #buyList.narrow .b-foot { gap: 4px; }
-/* low cards (a phone on its side, the small popouts): tighter, the line may be one line, the picture takes what is left */
 #buyList.low .b-plate { height: 24px; } #buyList.low .buy { --rim: 4px; } #buyList.low .buy > .st-in { gap: 2px; padding: 5px 7px 6px; } #buyList.low .b-name { font-size: 17px; } #buyList.low .b-name:not(.has-lt) { font-size: 12.5px; }
 #buyList.low .buy:not(.bwide) .b-pic { width: 88%; align-self: center; }
 #buyList.low .b-foot { min-height: 36px; } #buyList.low .chunk { min-height: 36px; padding: 4px; } #buyList.low .b-price b { font-size: 15.5px; }
@@ -846,7 +681,6 @@ body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height
   #buyList { margin-top: 3px; }
   #buyList .buy > .st-in { padding-block: 4px; row-gap: 2px; }
 }
-/* Reserve the same space under all prices when the recurring rate takes two lines. */
 @media (max-height: 460px) and (max-width: 940px) {
   #buyList.low .b-price > span { min-height: 2lh; display: grid; align-content: center; }
 }
@@ -855,9 +689,7 @@ body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height
   #buyList.low .buy > .st-in { padding-inline: 2px; }
 }
 @media (max-width: 520px) { .b-bar .b-tip { display: none; } }
-
-/* ---- Phase F 2: one display face. What Paint (67-paint.js) sets in the painted letters keeps its box: a line high, in line where it was in line ---- */
-:where(.ptd.has-lt) { min-height: 1lh; }   /* :where: a button keeps its own 44 px floor */
+:where(.ptd.has-lt) { min-height: 1lh; }   
 .has-lt.lt-inl { display: inline-flex; vertical-align: baseline; }
 .sheethd h2.has-lt, .bb-row > span.has-lt, .set-row > span.has-lt, #rules h3 .has-lt { justify-content: flex-start; }
 .bb-row > b.has-lt { justify-content: flex-end; }
@@ -866,7 +698,6 @@ body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height
 #modalRules .sheet { border-width: 10px; border-image-width: 10px; padding: 6px 8px 10px; }
 #modalRules .sheethd { top: -6px; margin: -6px 0 6px; padding-top: 6px; }
 #rules td i { overflow-wrap: anywhere; }
-/* Keep a full Bailout price together, even at the top USD bet on a 320 px phone. */
 #rules .r-modes:not(.r-tiers) td i { min-width: min(30vw, 8em); }
 @media (max-width: 344px) { #rules .r-modes:not(.r-tiers) { font-size: 12px; } }
 @media (max-width: 400px) {
@@ -880,15 +711,9 @@ body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height
 }
 #tape i.pt { font-style: normal; }
 #panel.inl .ro:has(.has-lt) { gap: .55em; }
-
-/* ---- Phase F 3: phone leftovers ---- */
 #bbList.t2 .k img, body[data-layout=port] #bbList.t2 .k img, #side.tight #bbList.t2 .k img { height: max(1.75em, var(--ico, 0px)); width: max(1.75em, var(--ico, 0px)); }
-#hud.tiles-out #bAuto::after, #hud.tiles-out #bTurbo::after { display: none; }   /* out of the bar they are 44 px themselves */
-/* Phase S11: on the ledge face the keys are drawn smaller than 44 px; their touch area stays 44 px, centred on the key (the two areas meet in the middle, the later one wins) */
+#hud.tiles-out #bAuto::after, #hud.tiles-out #bTurbo::after { display: none; }   
 #hud.on-face #bAuto::after, #hud.on-face #bTurbo::after, #hud.turbo-vis #bAuto::after, #hud.turbo-vis #bTurbo::after { display: block; left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
-/* Oz 2026-12-13: the two keys are the studio's own symbols on clean drawn tiles at EVERY size. The autoplay circle and the lightning bolt are Time's Up's kit vectors
-   (its tu-skin.css .ic-auto / .ic-speed), copied path for path; only the two fills are this game's gold and ink (the same fills, a palette swap, no repainting). */
-/* S23: the keys are drawn stone (63-layout.js keyArt: a dark outline, eight bevel facets, a stone face), so the box itself carries nothing; the symbols are Time's Up's autoplay circle and lightning bolt in gold with the dark outline */
 #bAuto, #bTurbo { box-sizing: border-box; border: 0; border-radius: 0; background: none; box-shadow: none; }
 svg.ks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; filter: drop-shadow(0 .06em 0 rgba(5,6,15,.55)); }
 svg.ks .ol { fill: #070b24; }
@@ -901,32 +726,18 @@ svg.ks .ol { fill: #070b24; }
 #bAuto.on > img { opacity: 0; }
 #bAuto.on #autoN { display: block; }
 #bTurbo > #iTurbo, #bTurbo[data-speed="0"] > #iTurbo, #bTurbo[data-speed="1"] > #iTurbo { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff0b0'/%3E%3Cstop offset='.5' stop-color='%23f7b82e'/%3E%3Cstop offset='1' stop-color='%23dc8514'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(0 0)'%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='%2305060f' stroke='%2305060f' stroke-width='4.6' stroke-linejoin='round'/%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='url(%23g)' stroke='%23c4680f' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M18.4 6.2 10.2 17.2h6.1z' fill='%23fff8d2' fill-opacity='.6'/%3E%3C/g%3E%3C/svg%3E"); }
-
 #bTurbo[data-speed="2"] > #iTurbo { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff0b0'/%3E%3Cstop offset='.5' stop-color='%23f7b82e'/%3E%3Cstop offset='1' stop-color='%23dc8514'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(-4 0)'%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='%2305060f' stroke='%2305060f' stroke-width='4.6' stroke-linejoin='round'/%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='url(%23g)' stroke='%23c4680f' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M18.4 6.2 10.2 17.2h6.1z' fill='%23fff8d2' fill-opacity='.6'/%3E%3C/g%3E%3Cg transform='translate(12 0)'%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='%2305060f' stroke='%2305060f' stroke-width='4.6' stroke-linejoin='round'/%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='url(%23g)' stroke='%23c4680f' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M18.4 6.2 10.2 17.2h6.1z' fill='%23fff8d2' fill-opacity='.6'/%3E%3C/g%3E%3C/svg%3E"); }
 #bolts, #autoDot { display: none !important; }
-#autoN { top: 50%; font-size: var(--bf, 14px); line-height: 1; text-shadow: none; }   /* S24: painted in the bar's gold lettering (67-paint.js, tabular digits) */
+#autoN { top: 50%; font-size: var(--bf, 14px); line-height: 1; text-shadow: none; }   
 #bAuto:active, #bTurbo:active { filter: brightness(1.18); }
 .hb:active > #iAuto, .hb:active > #iTurbo { filter: none; }
-/* a phone held wide, and ?stack=1: autoplay over speed on the footrest slab; each tap area is set in JS (--tw --th --tdx --tdy): split at the midline, reaching out as far as the Spin key and the window allow */
 #hud.wslab #bAuto::after, #hud.wslab #bTurbo::after { width: var(--tw); height: var(--th); left: calc(50% + var(--tdx, 0px)); top: calc(50% + var(--tdy, 0px)); bottom: auto; transform: translate(-50%, -50%); }
-
-#hud.wslab.ico #bAuto > img, #hud.wslab.ico #bTurbo > img { padding: 0; background-size: auto calc(var(--sym, 24px) / .6875); }   /* S20: the symbol itself (not the picture around it) is --sym tall: 70 percent of the tile on a laptop, 80 percent on a phone held wide */
+#hud.wslab.ico #bAuto > img, #hud.wslab.ico #bTurbo > img { padding: 0; background-size: auto calc(var(--sym, 24px) / .6875); }   
 #hud.wslab.ico #bTurbo > img { background-size: auto calc(var(--sym, 24px) / .8125); }
-#hud.wslab.ico #bAuto > img { background-size: auto calc(var(--sym, 24px) / .73); }   /* S23: the new circle's outlined drawing is a little taller than the old one: drawn 6 percent smaller it matches the bolt (the two read the same size) */
-/* S21: each stacked key is a slanted quad cut from the slab's lit face (layers .qb rim, .qf stone, .qh top light, all clipped; --qo --qi --qh are the polygons); the symbol stays upright, on the quad's middle */
+#hud.wslab.ico #bAuto > img { background-size: auto calc(var(--sym, 24px) / .73); }   
 #hud.wslab.ico #bAuto, #hud.wslab.ico #bTurbo { background: none; border: 0; box-shadow: none; border-radius: 0; }
-
-
-
-
-
 #hud.wslab.ico #bAuto > img, #hud.wslab.ico #bTurbo > img { transform: translate(var(--ix, 0px), var(--iy, 0px)); }
-#hud.wslab #bAuto #autoN { transform: translate(var(--ix, 0px), calc(-50% + var(--iy, 0px) + .09em)); line-height: 1; }   /* S22: the armed count (100, 50 ...) stands on the quad's centroid like the symbol it replaces */
-/* S19 (owner: "those buttons dont really fit"): stacked on the slab (#hud.wslab) the two keys are the small stone key tiles again (the base #bAuto, #bTurbo look: the same tile as the side by side version), identical, one over the other, centred on the visible face; no divider. At rest the bolt is the pale one. */
-
-
-/* ---- Phase F 4: big-moment finish. A moment is a solid screen: no board, no logo plate ghosting through (the man's hole of light on a
-   star moment is the one opening). The picture row has depth: a pool of light behind, a shadow under, the buttons fanned in front. ---- */
+#hud.wslab #bAuto #autoN { transform: translate(var(--ix, 0px), calc(-50% + var(--iy, 0px) + .09em)); line-height: 1; }   
 #card { background: radial-gradient(ellipse at 50% 45%, #1a2a8a, #0b1030 55%, #05060f); }
 #card[data-tier="4"], #card[data-tier="5"] { background: radial-gradient(ellipse at 50% 45%, #5b431f, #0b1030 55%, #05060f); }
 #card.max { background: radial-gradient(ellipse at 50% 45%, #641a33, #0b1030 58%, #05060f); }
@@ -944,10 +755,8 @@ svg.ks .ol { fill: #070b24; }
 #card .c-ph img:nth-child(3) { transform: rotate(4deg) translateY(-.06em); }
 #card .c-ph img:nth-child(4) { transform: rotate(12deg) translateY(.1em); }
 #card .c-ph img:nth-child(5) { transform: rotate(20deg) translateY(.3em); }
-#cardFx { z-index: 1; }   /* the money flies behind the words, never over the amount */
-body:has(#card:not([hidden]):not(.warm)) #logo { visibility: hidden; }   /* the logo plate is gone under a moment, also where the hole of light around the man would show it */
-
-/* ---- Phase F 5: the room is alive (68-room.js). Opacity and transform only, so it costs no painting ---- */
+#cardFx { z-index: 1; }   
+body:has(#card:not([hidden]):not(.warm)) #logo { visibility: hidden; }   
 #room { position: absolute; pointer-events: none; }
 .rl { position: absolute; width: .5%; height: .72%; min-width: 4px; min-height: 4px; margin: -.36% 0 0 -.25%; border-radius: 1px; background: #8fefff; box-shadow: 0 0 10px 3px rgba(111,233,255,.75); opacity: .15; animation: rl-idle var(--d) ease-in-out var(--w) infinite; will-change: opacity; }
 .rl.c1 { background: #ff9be3; box-shadow: 0 0 10px 3px rgba(255,122,217,.75); }
@@ -961,25 +770,18 @@ body:has(#card:not([hidden]):not(.warm)) #logo { visibility: hidden; }   /* the 
 @keyframes rl-dark { 0% { opacity: .7; } 12% { opacity: 0; } 20% { opacity: .5; } 28%, 70% { opacity: 0; } 100% { opacity: .5; } }
 #room.won .rl { background: #ffe3a3; box-shadow: 0 0 8px 2px rgba(255,217,138,.9); animation: rl-won .45s ease-in-out var(--q) 3 both; }
 @keyframes rl-won { 0%, 100% { opacity: .4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.5); } }
-/* a far aircraft light over the towers */
 .rp { position: absolute; left: -2%; top: 9%; width: 4px; height: 4px; border-radius: 50%; background: #ff5a6e; box-shadow: 0 0 6px 2px rgba(255,90,110,.8); animation: rp-fly 48s linear infinite, rp-blink 1.3s steps(1) infinite; }
 @keyframes rp-fly { from { transform: translate(0, 0); } to { transform: translate(105vw, -5vh); } }
 @keyframes rp-blink { 0%, 100% { opacity: 1; } 55% { opacity: .1; } }
-/* the reflection that crosses the glass when the reels start */
 .rs { position: absolute; top: 0; left: 0; width: 34%; height: 100%; background: linear-gradient(100deg, transparent 20%, rgba(243,241,234,.09) 45%, rgba(243,241,234,.16) 50%, rgba(243,241,234,.09) 55%, transparent 80%); opacity: 0; transform: translateX(-110%); }
 #room.run .rs { animation: rs-sweep .95s ease-out both; }
 @keyframes rs-sweep { 0% { opacity: 1; transform: translateX(-110%); } 100% { opacity: 1; transform: translateX(310%); } }
-/* The tape rattles on after a dead spin. */
 #ticker.chat #tape { opacity: 1; filter: brightness(1.25); }
 body.qa-still #room *, body[data-bonus] #room * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { #room * { animation: none !important; } }
-
-/* ---- Phase G 4: THE BAR IS THE WHOLE UI. The side buttons are gone. The arrow key is the buy key. The stone panel is a deck of the
-   same stone and brass: three plates (balance, bet, win) and four keys (menu, bet down, bet up, sound). ---- */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#bBuy #buyPlate { position: absolute; left: 14%; top: 22%; width: 72%; height: 56%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9%; color: var(--gold); line-height: 1; letter-spacing: 0; pointer-events: none; }   /* the words stand on the painted stone itself; Layout sets the box */
+#bBuy #buyPlate { position: absolute; left: 14%; top: 22%; width: 72%; height: 56%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9%; color: var(--gold); line-height: 1; letter-spacing: 0; pointer-events: none; }   
 #buyPlate span { display: flex; align-items: center; justify-content: center; white-space: nowrap; min-height: .9em; }
-/* Phase S11, the smudge: the painted letters keep an invisible copy of the text (.lt-t) for screen readers; the rule above (#buyPlate span) also matched it and cast a dark text-shadow of the plain serif font behind the gold glyphs. The copy never casts one. */
 #bBuy:disabled { cursor: default; } #bBuy:disabled #buyPlate { filter: saturate(.45) brightness(.72); }
 #panel { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 58fr 42fr; gap: 5px 5px; padding: 6px 7px; align-items: stretch; border-radius: 10px; border: 3px solid var(--ink); background: linear-gradient(rgba(11,16,48,.42), rgba(11,16,48,.66)), var(--stone) center / 100% 100% no-repeat var(--navy); box-shadow: inset 0 0 0 2px rgba(242,169,59,.6), inset 0 0 0 4px rgba(5,6,15,.55); }
 #panel .ro { position: relative; border-radius: 6px; background: linear-gradient(rgba(5,6,15,.78), rgba(11,16,48,.7)); padding: 0 6px; }
@@ -992,12 +794,11 @@ body.qa-still #room *, body[data-bonus] #room * { animation: none !important; }
 .pk:active { filter: brightness(1.22); transform: translateY(1px); }
 .pk:disabled { cursor: default; opacity: .5; }
 #bBuy::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
-.pk::after, #roBet::after { content: ''; position: absolute; left: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translateX(-50%); }   /* the touch areas grow away from each other: the keys of the lower row downward, the upper row upward */
+.pk::after, #roBet::after { content: ''; position: absolute; left: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translateX(-50%); }   
 .pk::after { top: 0; } #roBet::after { bottom: 0; }
 #panel.small .pk::after { top: auto; bottom: 0; } #panel.small #roBet::after { bottom: auto; top: 0; }
-.pk { z-index: 1; }   /* 44 px to touch at every size */
+.pk { z-index: 1; }   
 #bSound .off { display: none; } #bSound.off .on { display: none; } #bSound.off .off { display: inline; }
-/* small windows (phones): menu, balance, sound on the first row; bet and win on the second. No labels. Bet down and up are in the bet list */
 #panel.small { grid-template-rows: 1fr 1fr; gap: 4px 4px; padding: 5px 6px; }
 #panel.small .ro .val { margin-top: 0; } #panel.small .ro { justify-content: center; }
 #panel.small #bInfo { grid-area: 1 / 1 / 2 / 3; } #panel.small #roBal { grid-area: 1 / 3 / 2 / 11; } #panel.small #bSound { grid-area: 1 / 11 / 2 / 13; }
@@ -1006,60 +807,42 @@ body.qa-still #room *, body[data-bonus] #room * { animation: none !important; }
 #panel.small .pk svg { height: 74%; max-width: 82%; }
 #betPick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 #betPick .chunk { min-height: 44px; padding: 6px 4px; }
-
-/* ---- Phase H: art round 6, the painted bar ---- */
-/* 1. The buy key is the painted blank stone. Its words stand on the stone, in the box the art gives (set by Layout).
-   Pressed: the stone darkens and
-   the words go 2 px down. */
-#iArrow { transform: scale(1.03); }   /* the painted stone is drawn 3% smaller in its picture than the old arrow stone was (5 px of air at its left of 326). Grown from its middle it has the old outline again, so the bar still ends on the frame's corner */
+#iArrow { transform: scale(1.03); }   
 #bBuy:active:not(:disabled) #iArrow { filter: brightness(.78); }
 #bBuy:active:not(:disabled) #buyPlate { filter: none; transform: translateY(2px); }
 #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8); }
-/* 2. The deck is one painted picture (#iDeck) with its own stone edge, wells and key seats. The readouts and keys are laid on it by
-   the boxes the art gives (Layout). So the CSS deck, plates and key faces of Phase G are switched off here. */
 #panel, #panel.small { display: block; padding: 0; gap: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 #iDeck { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 #panel > .ro, #panel > .pk { position: absolute; }
 #panel .ro { border-radius: 0; background: none; box-shadow: none; padding: 0 3.5%; }
-#panel:not(.small) .ro { padding-top: 0; } #panel.small .ro { padding-top: 4.4px; }   /* S22: the label + value pair, centred in the dark well by its letters: the dollar sign and comma hang below the baseline, so the pair's boxes are centred 1.4 px (art) low to leave equal air above and below */
-#panel.inl .ro { display: grid; grid-auto-flow: column; justify-content: center; align-content: center; align-items: baseline; column-gap: .3em; }   /* small: label and value on one baseline, in the middle of the well */
+#panel:not(.small) .ro { padding-top: 0; } #panel.small .ro { padding-top: 4.4px; }   
+#panel.inl .ro { display: grid; grid-auto-flow: column; justify-content: center; align-content: center; align-items: baseline; column-gap: .3em; }   
 #panel .pk { border: 0; border-radius: 8%/22%; background: none; box-shadow: none; }
 #panel .pk::before { content: ''; position: absolute; inset: 4% 1.5%; border-radius: inherit; background: rgba(5,6,15,.34); opacity: 0; pointer-events: none; }
-/* 3. The key icons are painted pictures, all on one square canvas, so they share one box and one stroke weight. The two speakers
-   (sound, muted) lie in the same box with the speaker body on the same spot: nothing moves on a tap but the waves and the cross. */
 #panel .pk .ki { flex: none; height: 100%; width: auto; aspect-ratio: 1; pointer-events: none; }
-#panel.small .pk .ki { height: 100%; }   /* S22: the key boxes are the painted tile faces themselves (art-extra.json), so the icon square is the face's height and its own picture is centred in it */
-#panel .pk .ki.off { transform: translateX(2.6%); }   /* the muted speaker's drawing sits 2.5 of its 96 px left of its square's middle (the cross hangs right of the cone): moved so the visible glyph is what is centred */
+#panel.small .pk .ki { height: 100%; }   
+#panel .pk .ki.off { transform: translateX(2.6%); }   
 #panel .pk:disabled { opacity: 1; } #panel .pk:disabled .ki { opacity: .45; }
 #panel .pk:active { filter: none; transform: none; } #panel .pk:active:not(:disabled)::before { opacity: 1; } #panel .pk:active:not(:disabled) > svg, #panel .pk:active:not(:disabled) > img { transform: translateY(1px); }
-/* ---- Phase L: the key row (phones, small popouts). Layout puts the keys that do not fit the bar in one row of stone tiles, each
-   TAP px square. The menu, sound and bet keys wear the bar's own blank painted stone (the buy key's picture) with their painted icon. ---- */
 #deckFix { position: absolute; pointer-events: none; background-repeat: no-repeat; }
 #panel .pk.tile { background: var(--tile) center / 100% 100% no-repeat; border-radius: 14%; }
-#panel .pk.tile .ki, #panel.small .pk.tile .ki { height: 54%; transform: translate(var(--tix, 3.1%), var(--tiy, -5.7%)); }   /* S22: the stone tile's lit face has its centre at 51.65 percent across, 46.9 percent down of the picture (hudBuy.webp, measured): the icon is moved there from the box's middle, as a share of the icon's own size (0.0165 / 0.54, -0.031 / 0.54) */
+#panel .pk.tile .ki, #panel.small .pk.tile .ki { height: 54%; transform: translate(var(--tix, 3.1%), var(--tiy, -5.7%)); }   
 #panel .pk.tile .ki.off { --tix: 5.7%; }
 #panel .pk.tile::before { display: none; }
 #panel .pk.tile::after, #panel.small .pk.tile::after { top: 0; bottom: auto; }
 #panel .pk.tile:active:not(:disabled) { filter: brightness(1.2); }
 #panel .pk.tile:active:not(:disabled) > img { transform: translate(var(--tix, 3.1%), var(--tiy, -5.7%)) translateY(1px); }
-/* the buy key on a phone: the two words stand on the painted stone itself, gold with a dark edge (the dark plate of Phase G is gone) */
-/* the bet well on a phone is a key: a small gold tab with an arrow at its right end says it opens the list of bets */
 #panel.small #roBet::before { content: ''; position: absolute; right: 3.5%; top: 50%; height: 70%; aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.2' y='1.2' width='17.6' height='17.6' rx='4' fill='%23F2A93B' stroke='%2305060f' stroke-width='1.8'/%3E%3Cpath d='M5.6 8 10 12.6 14.4 8' fill='none' stroke='%2305060f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 body.busy #panel.small #roBet::before { opacity: .4; }
 html.stake-replay #panel.small #roBet::before { display: none; }
-/* ---- Phase L: the panels ---- */
-/* every sheet grows with a big window: laid out at its own size, drawn --mz times as big (UI.zoom: 1 up to 1280 by 720, at most 1.75) */
 .sheet { transform: scale(var(--mz, 1)); max-height: calc(100% / var(--mz, 1)); width: min(440px, calc(100% / var(--mz, 1))); }
 .sheet.wide { width: min(760px, calc(100% / var(--mz, 1))); }
 .sheet.tall { height: calc(100% / var(--mz, 1)); }
 #modalBuy .sheet.wide { width: min(1000px, calc(100% / var(--mz, 1))); }
-/* On The Rocks: the painted glass on ice, from its layers (the reel's own glass), on its buy card and on its intro card */
 .b-glass { display: flex; align-items: center; justify-content: center; }
 .b-glass .wg { height: 100%; }
 #card .c-art .wg { height: 100%; flex: none; }
 #card .c-art .wg img { width: 100%; height: 100%; }
-/* ---- Phase L: life on a dead spin (68-room.js) ---- */
-/* the board's own lamps: a soft glow on each of the frame's eight painted lamps. Opacity and transform only. */
 #blamps { inset: 0; z-index: 2; pointer-events: none; }
 .bl { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,226,170,.95), rgba(255,160,60,.55) 40%, rgba(255,160,60,0) 72%); opacity: .15; animation: bl-idle var(--d) ease-in-out var(--w) infinite; will-change: opacity; }
 .bl.r { background: radial-gradient(closest-side, rgba(255,190,190,.95), rgba(255,50,70,.6) 40%, rgba(255,50,70,0) 72%); }
@@ -1073,20 +856,12 @@ html.stake-replay #panel.small #roBet::before { display: none; }
 @keyframes bl-dip { 0% { opacity: .5; } 30%, 100% { opacity: .1; } }
 #blamps.won .bl { background: radial-gradient(closest-side, rgba(255,244,200,.98), rgba(242,169,59,.65) 40%, rgba(242,169,59,0) 72%); animation: bl-won .42s ease-in-out var(--q) 3 both; }
 @keyframes bl-won { 0%, 100% { opacity: .35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.7); } }
-/* a dead spin: the reflection crosses the glass back the other way, dimmer */
 #room.dead .rs { animation: rs-back 1.1s ease-out both; }
 @keyframes rs-back { 0% { opacity: .55; transform: translateX(310%); } 100% { opacity: .55; transform: translateX(-110%); } }
 body.qa-still .bl, body.qa-still #room .rs { animation: none !important; }
 body.qa-still .bl { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .bl { animation: none !important; } }
-/* Phase H: the smallest popout (400x225). A bonus intro with a three line note (On The Rocks, Compound Interest) stood 1.3 px out of the window, top and bottom.
-   The old check only ever met the two line note. A little less picture and padding there. */
 @media (max-height: 240px) { #card.full:not(.blind):not(.vaultc) .c-art { height: 5.4em; margin: 0; } #card.full #cardPanel { padding: .3em 2.2em; } }
-
-/* ---- Bank Bailout: the spotlight (Phase P). The room dims and one hard-edged pool of light sweeps the scene and lands on the man.
-   #spot i is the dark with the hole in it: one gradient the size of the window, redrawn each frame (no layout, one cheap paint).
-   Until it lands nothing here knows the outcome. Then: yes = a warm rim and the pool widens until the room is lit; no = a cold wash and
-   the pool pinches shut. The two words sit in the light by the pool. Nothing here takes a touch: a tap on the board is still a skip. */
 #spot { position: fixed; inset: 0; z-index: 24; overflow: hidden; pointer-events: none; contain: strict; }
 #spot i { position: absolute; inset: 0; }
 #spot b { position: absolute; width: calc(var(--rx) * 2); height: calc(var(--ry) * 2); border-radius: 50%; opacity: 0; }
@@ -1099,12 +874,8 @@ body.qa-still .bl { opacity: 0; }
 @keyframes spotwarm { 0% { opacity: 0; transform: scale(.9); } 35% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0; transform: scale(1.9); } }
 @keyframes spotcold { 0% { opacity: 0; } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.2); } }
 @keyframes spotword { from { transform: scale(.6); } to { transform: scale(1); } }
-
-/* ==== MATH v5 (71-v5.js). All code-drawn in the game's own letters, stone and brass, and red ink: art can replace each piece. ==== */
-/* the overlay of stamps and crosses over the well */
 #sx { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
 #sx > * { position: absolute; display: flex; align-items: center; justify-content: center; }
-/* THE STRIKE STAMP (code-drawn): red ink on the contract, double rule, a slight tilt, slammed down */
 .stamp5 { flex-direction: column; z-index: 2; }
 .stamp5 b, .stamp5 i { display: block; font-weight: normal; font-style: normal; color: var(--red); letter-spacing: .08em; white-space: nowrap; line-height: 1.05; text-shadow: 0 0 .25em rgba(243,241,234,.9), 0 0 .08em rgba(243,241,234,1); }
 .stamp5 b { font-size: 1.2em; padding: .18em .4em .1em; border: .16em double var(--red); background: rgba(243,241,234,.82); box-shadow: 0 0 0 .06em var(--ink); }
@@ -1112,32 +883,26 @@ body.qa-still .bl { opacity: 0; }
 .stamp5 { animation: stamp5 .34s cubic-bezier(.2,0,.3,1) both; }
 .stamp5.dim { opacity: .35; transition: opacity .15s; }
 @keyframes stamp5 { 0% { transform: scale(2.8) rotate(-22deg); opacity: 0; } 70% { transform: scale(.92) rotate(-7deg); opacity: 1; } 100% { transform: scale(1) rotate(-9deg); opacity: 1; } }
-/* THE RED INK CROSS (code-drawn): two pen strokes that draw themselves over every copy of the struck symbol */
 .cross5 { z-index: 1; }
 .x5 { width: 78%; height: 78%; overflow: visible; }
 .x5 path { fill: none; stroke: var(--red); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 2px rgba(5,6,15,.85)); animation: inkdraw .22s cubic-bezier(.35,0,.4,1) var(--d, 0ms) forwards; }
 .x5 path + path { animation-delay: calc(var(--d, 0ms) + .14s); }
-/* the shred: the crossed symbol tears into strips and falls away */
 .sym.shred .pic { animation: shred .5s cubic-bezier(.5,0,.9,.6) both; -webkit-mask-image: repeating-linear-gradient(100deg, #000 0 15%, transparent 15% 17%); mask-image: repeating-linear-gradient(100deg, #000 0 15%, transparent 15% 17%); }
 @keyframes shred { 0% { transform: none; opacity: 1; } 35% { transform: rotate(-3deg) scale(.97); opacity: 1; } 100% { transform: translateY(22%) rotate(7deg) scale(.8, .7); opacity: 0; } }
-/* the refill: new symbols drop into the emptied cells */
 .sym.dropin .pic { animation: dropin .34s cubic-bezier(.3,.9,.5,1.1) both; animation-delay: inherit; }
 @keyframes dropin { 0% { transform: translateY(-120%); opacity: 0; } 45% { opacity: 1; } 66% { transform: translateY(5%) scale(1.08,.84); } 84% { transform: translateY(-2%) scale(.97,1.04); } 100% { transform: none; opacity: 1; } }
-/* THE STRIKE-ORDER STRIP beside the board (code-drawn): the yacht on top never struck, the next one marked, the struck ones inked out */
 #bbList .k5 .ink { position: absolute; left: -2%; top: -15%; width: 72%; height: 130%; overflow: visible; pointer-events: none; }
 #bbList .k5 .ink path { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 #bbList .k5.just .ink path { stroke-dashoffset: 1; animation: inkdraw var(--ink-ms, 300ms) cubic-bezier(.35,0,.4,1) forwards; }
 #bbList .k5.out::after { display: none; }
 #bbList .k5 b.keep { color: var(--gold); border-color: var(--gold); transform: none; font-size: max(.62em, var(--minpx, 0px)); }
-#bbList .k5 b { font-size: max(.8em, var(--minpx, 0px)); }   /* Phase R: NEXT and OUT never under the floor size */
+#bbList .k5 b { font-size: max(.8em, var(--minpx, 0px)); }   
 #bbList .k5 b.nx { color: var(--white); border-color: var(--white); background: var(--red); transform: rotate(-4deg); }
 #bbList .k5.next img { filter: drop-shadow(0 0 .25em rgba(215,38,61,.9)); }
 body[data-layout=port] #bbList .k5 b.keep, #side.tight #bbList .k5 b.keep { display: none; }
 body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 100%; }
-/* a held glass (One For The Road, the sleep trade): the neat glass and its rung, no ice, no seal. Stepping up, its badge pops */
 .gl.held.up .gx { animation: winhit .45s cubic-bezier(.3,1.6,.5,1); }
 .gl.held.in .wg { animation: glassin .4s cubic-bezier(.3,1.4,.5,1) both; }
-/* THE TIER INTRO CARD (code-drawn): its buttons and the strike-order strip with the symbols it opens without */
 #card .c-art .t5art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3em; height: 100%; }
 #card .c-art .t5art .c-ph { height: 38%; }
 #card.tier5 .c-art { height: 5.4em; }
@@ -1147,25 +912,19 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 .t5strip i.x img { opacity: .38; filter: grayscale(.6); }
 .t5strip i.x .x5 { position: absolute; inset: 6%; width: 88%; height: 88%; }
 .t5strip i.x .x5 path { stroke-width: 11; animation-duration: .2s; }
-.t5strip i:nth-child(2) .x5 path { animation-delay: .04s; } .t5strip i:nth-child(3) .x5 path { animation-delay: .08s; } .t5strip i:nth-child(4) .x5 path { animation-delay: .12s; }   /* S15: the strikes draw one after another, all done by half a second (a still of the strip showed the fourth one still unwritten) */
+.t5strip i:nth-child(2) .x5 path { animation-delay: .04s; } .t5strip i:nth-child(3) .x5 path { animation-delay: .08s; } .t5strip i:nth-child(4) .x5 path { animation-delay: .12s; }   
 .t5strip i:nth-child(5) .x5 path { animation-delay: .16s; } .t5strip i:nth-child(6) .x5 path { animation-delay: .2s; } .t5strip i:nth-child(7) .x5 path { animation-delay: .24s; }
 #card .c-art .t5art .c-ph { gap: .25em; } #card .c-art .t5art .c-ph img { height: 100%; width: auto; flex: none; }
 .t5strip i.top { box-shadow: inset 0 0 0 .06em var(--gold); border-radius: .14em; }
-/* THE VOTE PANEL (code-drawn): one row a tier, its bar exactly as long as its chance, then CARRIED on the book's tier */
 #card.votec .c-art { height: auto; margin: .35em 0; }
-/* Phase Q (Oz: the bonus intro card is small and see-through). The v5 tier intro, the Board Vote and the resume card are one small
-   glass panel over the board: the board and the room stay in view behind it, lightly dimmed. No rays, no full-screen cover, no hole
-   cut for the man (he is simply in view). The name is set smaller so the panel stays small on a phone too. */
 #card.full.intro.tier5, #card.full.intro.votec { background: rgba(5,6,15,.3); font-size: clamp(11.5px, 2.3vmin, 26px); -webkit-mask-image: none; mask-image: none; }
 #card .c-art .t5art .c-ph { align-self: center; margin-right: 0; }
 #card.full.tier5 .c-name, #card.full.votec .c-name { font-size: 1.25em; }
 #card.full.tier5 .c-art { height: 4.6em; }
-#card.tier5 #cardRays, #card.votec #cardRays { opacity: 0; }
-#card.full.tier5 #cardPanel, #card.full.votec #cardPanel { translate: 0 var(--py, 0px); }   /* Phase R: on a tall window the panel stands over the board, off the man (cardPlace) */
+#card.full.tier5 #cardPanel, #card.full.votec #cardPanel { translate: 0 var(--py, 0px); }   
 #card.full.tier5 #cardPanel, #card.full.votec #cardPanel { background: rgba(11,16,48,.64); border: .12em solid var(--gold); border-radius: .5em; box-shadow: 0 0 0 .1em var(--ink), 0 .6em 1.6em rgba(5,6,15,.5); min-width: 0; max-width: min(92vw, 25em); padding: .55em 1em .7em; }
-
-#card.votec .c-top { position: relative; z-index: 2; background: rgba(5,6,15,.88); border: .08em solid rgba(242,169,59,.5); border-radius: .3em; padding: .1em .7em; }   /* the money flies behind a plate, so the line always reads (phone too) */
-.vote5 { display: flex; flex-direction: column; gap: .28em; width: min(28em, 84vw); font-size: max(11.5px, .62em); }   /* Phase R: never under 11.5 px (it was 7 px on a phone) */
+#card.votec .c-top { position: relative; z-index: 2; background: rgba(5,6,15,.88); border: .08em solid rgba(242,169,59,.5); border-radius: .3em; padding: .1em .7em; }   
+.vote5 { display: flex; flex-direction: column; gap: .28em; width: min(28em, 84vw); font-size: max(11.5px, .62em); }   
 .v-row { position: relative; display: grid; grid-template-columns: 12.6em 1fr 3.2em; align-items: center; gap: .5em; padding: .3em .55em; border: .1em solid rgba(242,169,59,.55); border-radius: .2em; background: rgba(11,16,48,.86); }
 .v-name { color: var(--gold); letter-spacing: .08em; white-space: nowrap; text-align: left; }
 .v-bar { height: .8em; border: .08em solid var(--ink); background: rgba(243,241,234,.12); border-radius: .1em; overflow: hidden; }
@@ -1176,30 +935,18 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 .v-row.won .v-stamp { opacity: 1; transform: translateY(-50%) rotate(-8deg); transition: transform .26s cubic-bezier(.2,0,.3,1), opacity .12s; }
 .v-row.won { border-color: var(--gold); box-shadow: 0 0 0 .08em var(--ink), 0 0 .8em rgba(242,169,59,.45); }
 #card.carried .v-row:not(.won) { opacity: .55; }
-/* the Blind Trust letter: the tier's numeral */
 .env-letter .tier-n { font-weight: normal; color: var(--gold); font-size: 2.2em; letter-spacing: .04em; }
-/* THE TIER BUY CARDS (code-drawn): the numeral on a brass seal and the buttons that start the tier */
-.b-pic.b-tier { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }   /* Phase S: the letters stand low, under the i coin */
-.b-tier .bt-ph { width: 100%; height: 100%; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0; align-content: center; justify-items: center; }   /* the scatters in a block, 2 + 1 or 2 + 2, as big as the card allows; in a low card (a phone on its side) one row */
-.b-tier .bt-ph img { grid-column: span 2; } .b-tier .bt-ph img:nth-child(3):last-child { grid-column: 2 / span 2; }   /* S14: a 4-column grid so the third token sits in a cell exactly as big as the other two (it was a double-wide cell, so it drew larger) */
+.b-pic.b-tier { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }   
+.b-tier .bt-ph { width: 100%; height: 100%; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0; align-content: center; justify-items: center; }   
+.b-tier .bt-ph img { grid-column: span 2; } .b-tier .bt-ph img:nth-child(3):last-child { grid-column: 2 / span 2; }   
 .b-tier .bt-ph img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
-.b-tier .bt-ph img:nth-child(odd) { object-position: right bottom; } .b-tier .bt-ph img:nth-child(even) { object-position: left bottom; } .b-tier .bt-ph img:nth-child(n+3) { object-position: right top; } .b-tier .bt-ph img:nth-child(n+4) { object-position: left top; } .b-tier .bt-ph img:nth-child(3):last-child { object-position: center top; }   /* the tokens sit tight against each other, one block at every size */
-
-/* ================= Phase S2: the free fixes from the polish check (41-polish-check) ================= */
-/* TWO SWAP POINTS for the drawn overlay art (art/overlay, Phase S3). Nothing else needs to change when the images arrive.
-   --plate: the face of every plate: the banners across the board (#banner.seal), the Bailout's word (#spot em) and anything of class .plate.
-            Today the carved stone. For the brass 9-slice: give .plate, #banner.seal and #spot em a border-image and set --plate to none.
-   --num:   the fill of every numeral run: a held glass's multiplier (.gl .gx) and anything of class .num. Today a gold gradient clipped
-            to the type. For the glyph sheet: build the run from glyph images in one place (Letters.set already sets a run from a sheet). */
+.b-tier .bt-ph img:nth-child(odd) { object-position: right bottom; } .b-tier .bt-ph img:nth-child(even) { object-position: left bottom; } .b-tier .bt-ph img:nth-child(n+3) { object-position: right top; } .b-tier .bt-ph img:nth-child(n+4) { object-position: left top; } .b-tier .bt-ph img:nth-child(3):last-child { object-position: center top; }   
 :root { --plate: linear-gradient(rgba(11,16,48,.38), rgba(11,16,48,.62)), var(--stone) center / 100% 100% no-repeat; --num: linear-gradient(#fff3c4, #f2a93b 52%, #b8741a); }
 .plate { background: var(--plate); }
-/* the load screen and the splash: the painted plate over the dimmed office, a slab bar, three cards and a CONTINUE slab */
 #loader { background: #0b1030; overflow: hidden; }
 #bg { isolation: isolate; }
 #office { position: absolute; pointer-events: none; }
-/* Keep the office quiet behind the sharp reel ink. The splash uses the original full-strength painting. */
 #bg > #office { z-index: -1; filter: blur(clamp(.75px, .26vmin, 2.7px)) brightness(.8); inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
-/* Layout keeps the game crop current underneath this splash-specific cover rule. */
 #loader > #office { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; object-position: center bottom; opacity: 0; transition: opacity .5s; filter: brightness(.42) saturate(.9); }
 #loader.art > #office { opacity: 1; }
 #loader::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(5,6,15,0), rgba(5,6,15,.74)); }
@@ -1210,29 +957,19 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 #loaderFill { background: linear-gradient(#ffe9a6, var(--gold) 45%, #B8741A); }
 #loaderMsg { text-shadow: 0 1px 0 var(--ink); }
 #loader.splash #loaderBar, #loader.splash #loaderMsg { display: none; }
-/* ---- Phase S13 (Oz: "remove the gold outline make it stone completely and make sure it fits"): the three cards and the play key are carved stone slabs in this
-   game's own kit: the chunky dark outline, the lit chiselled rim and the blue stone, the same as the Buy Bonus key, the Spin key and the bar. The key art is drawn in
-   perspective (a skewed quad), so it cannot be sliced; the slab is built here from the kit's own colours (rim light #b4effc to #2a569e, outline #05060f) and the face is a crop
-   of hudBuy's stone texture, darkened on the cards (a dark recessed face inside the rim, the way Time's Up builds its intro cards). No gold, no shadows, no navy box. ---- */
 .stone { --ol: clamp(2px, .26vw, 4px); --rim: clamp(4px, .72vw, 10px); box-sizing: border-box; border: var(--ol) solid var(--ink); border-radius: calc(var(--rim) * 1.15); padding: var(--rim); background: linear-gradient(160deg, #b4effc 0, #74cdf3 16%, #4a9fda 46%, #3874ba 76%, #2a569e 100%); }
 .stone > .st-in { box-sizing: border-box; border: max(1.5px, calc(var(--rim) * .3)) solid #0b1a4c; border-radius: calc(var(--rim) * .7); background: linear-gradient(rgba(14, 30, 78, .34), rgba(10, 22, 62, .52)), var(--tile) 58% 52% / 430% 430% no-repeat #1d3f78; }
-/* Phase S17 (Oz: "stone completely"): the intro cards and the buy cards are one painted stone slab (assets/stoneCard.webp), cut in nine so the corners and the rim keep their painted proportions at any card shape. Rim width is one number for the whole screen (--rw), so every card shows the same rim. No CSS outline, no shadow, no panel colour: the face is the picture. */
 .buy.stone { --rw: clamp(8px, calc(min(2.2vw, 2.1vh) + 1px), 21px); border: var(--rw) solid transparent; border-image: var(--slab) 45 fill / var(--rw) stretch; border-radius: 0; padding: 0; box-shadow: none;
-  /* under-fill only: closes the hairline the browser leaves between slices on a scaled sheet; inset so none of it shows outside the painted edge */
   background: linear-gradient(#034175, #034175) 50% 50% / calc(100% - 2 * var(--rw) + 6px) calc(100% - 2 * var(--rw) + 6px) no-repeat, linear-gradient(#7793ba, #7793ba) 50% 50% / calc(100% - 8px) calc(100% - 8px) no-repeat; background-origin: border-box; background-clip: border-box; }
 .buy.stone > .st-in { border: 0; border-radius: 0; background: none; }
-/* ---- Round 3 (polish bar s7 line 27, Oz 2026-12-14): the intro splash is three painted feature cards over the game's own office at full strength.
-   Each card is ONE painted picture (frame, gold trim, winged sapphire crest and a lit backdrop together; cardTicker / cardTakeover / cardMaxwin, never stretched or sliced).
-   The hero, the title, the one rule line and the big number are laid over its inner trim in the card's own units (cqw / cqh), so every size scales the same way.
-   Frames are still; the heroes move in place; a slow glow breathes over each backdrop. Logo top-centre, side cards raised, the centre card lower, CLICK TO CONTINUE at the foot. ---- */
 #loader.splash { background: #0b1030; }
-#loader.splash > #office { opacity: 1; filter: none; transition: none; }   /* the real office, as painted: no blur, no dimming, no scrim */
+#loader.splash > #office { opacity: 1; filter: none; transition: none; }   
 #loader.splash::after { content: none; }
 #loader.splash #loaderIn { width: min(100%, 1280px); height: 100%; max-height: 100%; justify-content: center; gap: clamp(4px, 1.6vh, 18px); padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); transition: transform .3s ease-in, opacity .3s ease-in; --ch: min(59vh, 74vw); }
 #loader.splash #loaderLogo { width: auto; height: min(17vh, 30vw); filter: drop-shadow(0 .8vmin 1.2vmin rgba(5, 6, 15, .75)); animation: spDrop .55s cubic-bezier(.25, 1.35, .4, 1) both; }
 @keyframes spDrop { 0% { opacity: 0; transform: translateY(-34px) scale(.94); } 60% { opacity: 1; } }
 @keyframes spFade { from { opacity: 0; } }
-#loader.wait #splash, #loader.wait #splash *, #loader.wait #loaderLogo { animation-play-state: paused !important; }   /* the studio ident is still up: the splash waits for it to go, then plays in */
+#loader.wait #splash, #loader.wait #splash *, #loader.wait #loaderLogo { animation-play-state: paused !important; }   
 #loader.splash #loaderBar, #loader.splash #loaderMsg { display: none; }
 #splash { display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1.6vh, 18px); width: 100%; }
 #splash[hidden] { display: none; }
@@ -1241,7 +978,6 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 .sp-card:nth-child(1) { --i: 0; } .sp-card:nth-child(2) { --i: 1; --ar: calc(824 / 1323); margin-top: calc(var(--ch) * .09); } .sp-card:nth-child(3) { --i: 2; --ar: calc(805 / 1323); }
 @keyframes spCardIn { 0% { opacity: 0; transform: translateY(-9vh) scale(.94); } 55% { opacity: 1; } }
 .sp-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 1.2vmin 1.5vmin rgba(5, 6, 15, .7)); }
-/* the slow breathing light over the backdrop's centre: a radial, screen-blended, never particles */
 .sp-card:nth-child(2) .sp-title { font-size: max(11px, 6.7cqw); flex-wrap: nowrap; left: 8cqw; right: 8cqw; }
 .sp-glow { position: absolute; left: 11cqw; right: 11cqw; top: 12cqh; bottom: 6cqh; border-radius: 4cqw; overflow: hidden; pointer-events: none; }
 .sp-glow::before { content: ''; position: absolute; inset: -10%; background: radial-gradient(ellipse 52% 40% at 50% 47%, var(--gl, rgba(255, 238, 170, .55)), transparent 70%); mix-blend-mode: screen; animation: spBreathe 5.2s ease-in-out infinite alternate; }
@@ -1254,16 +990,13 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 .sp-line { position: absolute; left: 12cqw; right: 12cqw; top: 80.5cqh; text-align: center; font-size: max(11px, 4.7cqw); line-height: 1.16; letter-spacing: .02em; text-transform: uppercase; color: #ffe9b0; text-wrap: balance; text-shadow: 0 .09em 0 #05060f, 0 0 .5em #05060f, 0 0 .9em rgba(5, 6, 15, .9); }
 .sp-hero { position: absolute; left: 13cqw; right: 13cqw; top: 26cqh; height: 44cqh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
 .sp-hero img { display: block; pointer-events: none; }
-/* Ticker card. Step through the real ladder in free-standing painted type. */
 .tk-boat { height: 29cqh; width: auto; animation: spBob 3.6s ease-in-out infinite; filter: drop-shadow(0 1.4cqh 1.2cqh rgba(5, 6, 15, .65)); }
 .tk-box { position: relative; margin-top: 2cqh; width: 64cqw; height: 12cqh; }
 .tk-box > .pt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: max(15px, 18cqw); color: var(--gold); opacity: 0; animation: spLad 7.5s steps(1, end) infinite; animation-delay: calc(-1 * (7.5s - var(--k) * .5s)); filter: drop-shadow(0 .055em 0 #05060f) drop-shadow(0 0 .075em #05060f); }
 .tk-box > .pt.hold { animation-name: spLadHold; }
 @keyframes spLad { 0% { opacity: 1; } 6.6667% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes spLadHold { 0% { opacity: 1; } 26.667% { opacity: 0; } 100% { opacity: 0; } }
-
 @keyframes spBob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-2.2%) rotate(1.2deg); } }
-/* card 2: three scatters on glowing discs over the three painted rings, pulsing in turn */
 .sp-hero.sc { display: block; }
 .sc-i { position: absolute; width: 33cqw; aspect-ratio: 1; display: grid; place-items: center; }
 .sc-i::before { content: ''; position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 232, 150, .85) 0, rgba(255, 190, 70, .5) 38%, rgba(255, 190, 70, 0) 70%); animation: spDisc 3.6s ease-in-out infinite; animation-delay: var(--d); }
@@ -1271,7 +1004,6 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 .sc-i:nth-child(1) { left: 20.5cqw; top: 0; --d: 0s; } .sc-i:nth-child(2) { left: 0; top: 21cqh; --d: -1.2s; } .sc-i:nth-child(3) { left: 41cqw; top: 21cqh; --d: -2.4s; }
 @keyframes spDisc { 0%, 100% { opacity: .35; transform: scale(.85); } 30% { opacity: 1; transform: scale(1.12); } 60% { opacity: .5; transform: scale(.95); } }
 @keyframes spScat { 0%, 100% { transform: scale(1); filter: drop-shadow(0 .8cqh .7cqh rgba(5, 6, 15, .65)) brightness(1); } 30% { transform: scale(1.1) rotate(-2deg); filter: drop-shadow(0 .8cqh .7cqh rgba(5, 6, 15, .65)) brightness(1.2); } 60% { transform: scale(1.02); } }
-/* card 3: the gold bars in front of the vault light, glinting; the big number under them */
 .mx-bars { position: relative; width: 70cqw; margin-top: 1cqh; animation: spGlint 4.2s ease-in-out infinite; filter: drop-shadow(0 1.4cqh 1.2cqh rgba(5, 6, 15, .65)); }
 .mx-bars > img { width: 100%; height: auto; }
 @keyframes spGlint { 0%, 100% { filter: drop-shadow(0 1.4cqh 1.2cqh rgba(5, 6, 15, .65)) brightness(1); } 18% { filter: drop-shadow(0 1.4cqh 1.2cqh rgba(5, 6, 15, .65)) brightness(1.28) saturate(1.1); } 34% { filter: drop-shadow(0 1.4cqh 1.2cqh rgba(5, 6, 15, .65)) brightness(1); } }
@@ -1294,9 +1026,8 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
 #splashSkip input:checked { background: #1d3f78; }
 #splashSkip input:checked::after { content: ""; width: .32em; height: .6em; margin-top: -.12em; border: solid var(--gold); border-width: 0 .16em .16em 0; transform: rotate(45deg); }
 #splashSkip input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-#loader.splash.lean #splashCards, #loader.splash.lean #splashSkip { display: none; }   /* the player turned the cards off: the plate and CONTINUE are what is left */
+#loader.splash.lean #splashCards, #loader.splash.lean #splashSkip { display: none; }   
 #loader.gone #loaderIn { transform: scale(1.04); opacity: 0; }
-/* a short window or a phone on its side: the same three cards in a row, a smaller logo, the title may wrap onto two lines; the rule line goes where it cannot be 11 px */
 @media (orientation: landscape) and (max-height: 520px) {
   #loader.splash #loaderIn { gap: 2px; --ch: min(60vh, 62vw); }
   #loader.splash #loaderLogo { height: 13vh; }
@@ -1319,8 +1050,6 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
   .sp-num { top: 74cqh; }
   #splashGo { font-size: 14px; }
 }
-/* a phone upright (round 4, Oz: all three visible at once): logo, the three painted cards in ONE row across the full width, side cards raised and the centre one lower, CLICK / TAP TO CONTINUE, the opt-out.
-   No scrolling; the group is centred up and down. The cards are narrow, so titles may wrap to two lines (11 px or more, inside the gold trim) and the rule lines are dropped. */
 @media (orientation: portrait) and (max-width: 620px) {
   #loader.splash #loaderIn { justify-content: center; overflow: hidden; gap: clamp(10px, 3vh, 28px); --cg: 5px; --ch: min(calc((100vw - 2 * var(--cg) - 14px) / 1.845), 58vh); padding-left: 7px; padding-right: 7px; }
   #loader.splash #loaderLogo { height: auto; width: min(64vw, 280px, 22vh * 800 / 407); flex: none; }
@@ -1338,13 +1067,7 @@ body[data-layout=port] #bbList .k5 .ink, #side.tight #bbList .k5 .ink { width: 1
   #splashSkip { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .sp-card, #splashFoot, #splashGo, #loader.splash #loaderLogo { animation: spFade .4s both !important; } .sp-glow::before, .tk-boat, .sc-i::before, .sc-i > img, .mx-bars, .mx-star, .tk-box { animation: none; } .tk-box > .pt:not(.hold) { display: none; } .tk-box > .pt.hold { animation: none; opacity: 1; } #loader.gone #loaderIn { transform: none; } }
-
-/* one end card for every result: a round under its price keeps the rays (low) and the loot; only the coin burst is held back */
-#card.dry #cardRays { opacity: .2 !important; }
-/* no piece of the HUD inside the man's round window */
 body:has(#card.star:not([hidden])) :is(#bTurbo, #bAuto) { visibility: hidden; }
-
-/* the Board Vote reads as a moment: each row is a name, its chance, and a full-width bar */
 #card.full.votec #cardPanel { max-width: min(95vw, 34em); padding: .7em 1em .8em; }
 #card.votec .vote5 { width: min(27em, 86vw); font-size: max(14px, .8em); gap: .5em; }
 #card.votec .v-row { grid-template-columns: 1fr auto; grid-template-areas: "n p" "b b"; row-gap: .3em; column-gap: .6em; padding: .4em .65em .55em; border-width: .12em; }
@@ -1359,18 +1082,12 @@ body:has(#card.star:not([hidden])) :is(#bTurbo, #bAuto) { visibility: hidden; }
 #card.full.votec .c-name { font-size: 1.5em; }
 @keyframes vwon { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1.03); } }
 @media (max-height: 420px) { #card.votec .vote5 { font-size: max(13px, .7em); gap: .3em; } #card.votec .v-row { padding: .25em .6em .35em; row-gap: .18em; } #card.votec .v-bar { height: .85em; } }
-
-/* the bonus intro card: body text never under 13 px, and the falling coins pass behind the card, not over its top line */
 #card.full.tier5 .c-note { font-size: max(13px, .6em); line-height: 1.22; }
 #card.full.intro.tier5 #cardPanel { max-width: min(94vw, 29em); }
 #card.tier5 #cardFx, #card.votec #cardFx { z-index: 1; }
-@media (max-height: 260px) { #card.full.tier5 .c-note { font-size: 11.5px; line-height: 1.12; } #card.full.intro.tier5 #cardPanel { max-width: min(96vw, 36em); } }   /* a 400x225 popout: the longest note must stay inside the window */
-
-/* Very small popouts without room for the picture. */
+@media (max-height: 260px) { #card.full.tier5 .c-note { font-size: 11.5px; line-height: 1.12; } #card.full.intro.tier5 #cardPanel { max-width: min(96vw, 36em); } }   
 #buyList.nopic .b-pic { display: none; }
-body[data-layout=port] #card.max #cardPanel { background: #0b1030; }   /* max win on a phone: the panel stands under the board, over the bar; nothing shows through it */
-
-/* anticipation: the waiting reel is a lit gold column with a light running down it, the frame's lamps chase in gold, the frame breathes */
+body[data-layout=port] #card.max #cardPanel { background: #0b1030; }   
 .reel.antic::after { background: linear-gradient(90deg, rgba(242,169,59,.85), rgba(242,169,59,.16) 20%, rgba(242,169,59,.16) 80%, rgba(242,169,59,.85)); box-shadow: inset 0 0 0 4px rgba(255,233,166,.9), inset 0 0 46px rgba(242,169,59,.8); animation: antic .22s ease-in-out infinite alternate; }
 .reel.antic::before { content: ''; position: absolute; left: 0; right: 0; top: -40%; height: 40%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(255,233,166,.5), transparent); animation: anticSweep .55s linear infinite; }
 @keyframes anticSweep { to { transform: translateY(350%); } }
@@ -1379,27 +1096,17 @@ body[data-layout=port] #card.max #cardPanel { background: #0b1030; }   /* max wi
 #board:has(.reel.antic) #frame { animation: frameTease .36s ease-in-out infinite alternate; }
 @keyframes frameTease { from { filter: none; } to { filter: brightness(1.22) drop-shadow(0 0 12px rgba(242,169,59,.7)); } }
 @media (prefers-reduced-motion: reduce) { .reel.antic::before, #board:has(.reel.antic) #frame, #blamps.hold .bl { animation: none; } }
-
-/* the banners across the board (SEALED DEAL, the floor's name): a carved slab with gold rails and the painted capitals, not type on a flat yellow bar */
 #banner.seal { color: var(--gold); background: var(--plate); border-top: 7px solid var(--gold); border-bottom: 7px solid var(--gold); text-shadow: 0 4px 0 var(--ink); box-shadow: 0 0 0 5px var(--ink), inset 0 0 0 3px var(--ink), 0 22px 40px rgba(5,6,15,.55); }
 #banner { display: flex; align-items: center; justify-content: center; min-height: 1.5em; }
 #banner[hidden] { display: none; }
-
-/* one kind of panel: the strike list and the glass cards get the slab kit's heavy edge (ink, gold rail, ink) and corner rivets, not a 1 px gold line */
-#bonusBox { border: .1em solid var(--ink); box-shadow: 0 0 0 .1em var(--gold), inset 0 0 0 .06em rgba(242,169,59,.5), inset 0 -.2em 0 rgba(5,6,15,.6);   /* Phase S3: the heavy edge is drawn inside the box, so the box is no bigger than before S2 and stays off the bar */
+#bonusBox { border: .1em solid var(--ink); box-shadow: 0 0 0 .1em var(--gold), inset 0 0 0 .06em rgba(242,169,59,.5), inset 0 -.2em 0 rgba(5,6,15,.6);   
   background: radial-gradient(circle at .42em .42em, var(--gold) 0 .11em, var(--ink) .12em .17em, transparent .18em), radial-gradient(circle at calc(100% - .42em) .42em, var(--gold) 0 .11em, var(--ink) .12em .17em, transparent .18em), radial-gradient(circle at .42em calc(100% - .42em), var(--gold) 0 .11em, var(--ink) .12em .17em, transparent .18em), radial-gradient(circle at calc(100% - .42em) calc(100% - .42em), var(--gold) 0 .11em, var(--ink) .12em .17em, transparent .18em), linear-gradient(rgba(11,16,48,.8), rgba(11,16,48,.9)), var(--stone) center / 100% 100% no-repeat; }
 #card.full.tier5 #cardPanel, #card.full.votec #cardPanel { border: .12em solid var(--ink); box-shadow: 0 0 0 .14em var(--gold), 0 0 0 .26em var(--ink), 0 .34em 0 .24em var(--ink), 0 .9em 1.8em rgba(5,6,15,.5); }
-/* a held glass's multiplier: chunky gold numerals with a dark outline, not a flat yellow tag */
 .num, .gl .gx, .gl.last .gx { background: var(--num); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; border-color: transparent; font-size: 1.22em; line-height: 1.05; filter: drop-shadow(0 .07em 0 #05060f) drop-shadow(.05em 0 0 #05060f) drop-shadow(-.05em 0 0 #05060f) drop-shadow(0 -.05em 0 #05060f); }
 .gl.last .gx { --num: linear-gradient(#ffe1e5, #ff6b7d 50%, #d7263d); }
-/* the Bailout's word (APPROVED, DECLINED, PAID IN FULL): a slab plate with a rail, in gold or red letters */
 #spot[data-outcome=yes] em { color: var(--gold); background: var(--plate); box-shadow: 0 0 0 .1em var(--gold), 0 0 0 .2em var(--ink), 0 .26em 0 .18em var(--ink); text-shadow: 0 .08em 0 var(--ink); }
 #spot[data-outcome=no] em { color: #ff9aa6; background: var(--plate); box-shadow: 0 0 0 .1em var(--red), 0 0 0 .2em var(--ink), 0 .26em 0 .18em var(--ink); text-shadow: 0 .08em 0 var(--ink); }
-/* the vote card on a phone held wide stays between the man and the bar */
 @media (orientation: landscape) and (max-height: 460px) { #card.votec .vote5 { width: min(21em, 86vw); } #card.full.votec #cardPanel { padding: .4em .8em .45em; } #card.full.votec .c-name { font-size: 1.15em; } }
-
-/* ---- Phase S3: the overlay art (art pass 7). The gold glyphs (.gd, 68-gold.js), the drawn tier titles (.ttlw) and the brass
-   9-slice plate (.plate9 for banners and cards, .tag9 for multiplier tags). --plate9 and --tag9 are set by Gold.init. ---- */
 .gd { position: relative; display: inline-block; flex: none; height: 1em; line-height: 1; white-space: nowrap; letter-spacing: 0; text-shadow: none; vertical-align: baseline; }
 .gd .lt-t, .ttlw .lt-t { position: absolute; inset: 0; overflow: hidden; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; user-select: none; line-height: 1; white-space: nowrap; }
 .gd img { position: absolute; top: -.1872em; height: 1.5911em; max-width: none; pointer-events: none; }
@@ -1408,24 +1115,19 @@ body[data-layout=port] #card.max #cardPanel { background: #0b1030; }   /* max wi
 .has-ttl { display: flex; align-items: center; justify-content: center; text-shadow: none; }
 .plate9 { border: var(--p9, 1em) solid transparent; border-image: var(--plate9) 150 fill / var(--p9, 1em) stretch; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
 .tag9 { border: var(--t9, .5em) solid transparent; border-image: var(--tag9) 60 fill / var(--t9, .5em) stretch; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
-/* the banner across the board: the plate as wide as its word */
-#banner.plate9 { left: 50%; right: auto; translate: -50% 0; width: max-content; max-width: 98%; top: 33%; font-size: 64px; line-height: 1; letter-spacing: 0; min-height: 0; padding: 0 .1em; border: 0; background: none; box-shadow: none; color: var(--gold); text-shadow: none; filter: none; }   /* Phase S13 (Oz): a banner over the game is free painted gold lettering with its own dark outline: no plate, no box, no gold frame, no shadow */
+#banner.plate9 { left: 50%; right: auto; translate: -50% 0; width: max-content; max-width: 98%; top: 33%; font-size: 64px; line-height: 1; letter-spacing: 0; min-height: 0; padding: 0 .1em; border: 0; background: none; box-shadow: none; color: var(--gold); text-shadow: none; filter: none; }   
 #banner .bn-w { display: flex; align-items: center; justify-content: center; margin: -.2em 0 -.12em; white-space: nowrap; }
-/* a held glass's multiplier and the stamps on a cell: the small plate with gold numerals */
 .gl .gx.tag9, .gl.last .gx.tag9 { --t9: .46em; border: var(--t9) solid transparent; border-image: var(--tag9) 60 fill / var(--t9) stretch; -webkit-background-clip: border-box; background-clip: border-box; color: var(--gold); -webkit-text-fill-color: currentColor; filter: drop-shadow(0 .08em .1em rgba(5,6,15,.6)); font-size: 1em; line-height: 1; padding: 0 .02em; display: flex; }
 .gl .gx.tag9 .gd { font-size: .8em; margin: -.2em 0 -.14em; }
 .gl.last .gx.tag9 .gd img { filter: hue-rotate(-38deg) saturate(1.8); }
 .stamp5 b.tag9 { --t9: .56em; border: var(--t9) solid transparent; border-image: var(--tag9) 60 fill / var(--t9) stretch; padding: 0 .05em; font-size: 1em; text-shadow: none; display: flex; filter: drop-shadow(0 .1em .16em rgba(5,6,15,.6)); }
 .stamp5 b.tag9 .gd { font-size: .66em; margin: -.22em 0 -.14em; }
-/* the Bailout's word under the light */
 #spot em.plate9 { --p9: .8em; border: var(--p9) solid transparent; border-image: var(--plate9) 150 fill / var(--p9) stretch; padding: 0 .1em; letter-spacing: 0; text-shadow: none; line-height: 1; display: flex; }
 #spot em.plate9 .ttlw, #spot em.plate9 .gd { margin: -.28em 0 -.18em; }
 #spot em.plate9 .ttlw img { height: 1.16em; width: auto; max-width: none; }
-/* cards: the line over the name and the name in the glyphs or as a drawn title */
 #card .c-top.has-gd, #card .c-top.has-ttl { min-height: 1.3em; }
 #card.end .c-top.has-ttl, #card.end .c-top { margin-bottom: .2em; }
 #card.max .c-top.has-gd { font-size: 1.5em; }
-/* the bonus entry: a full-screen moment. The drawn two line title, the spins in gold, the list as the round opens it */
 #card.in5 #cardPanel { max-width: min(94vw, 34em); }
 #card.in5 .c-top { font-size: max(13px, .8em); letter-spacing: .12em; }
 #card.in5 .c-name { min-height: 0; margin: .15em 0 .2em; animation: in5title .42s cubic-bezier(.2,1.5,.4,1) both; }
@@ -1433,117 +1135,85 @@ body[data-layout=port] #card.max #cardPanel { background: #0b1030; }   /* max wi
 #card.in5 .c-name .ttlw.t3 img { max-height: 31vh; }
 #card.in5 .c-art { height: auto; }
 #card .c-art .t5art.in5art { height: auto; gap: .45em; }
-#card .c-art .t5art.in5art .c-ph { height: 2.3em; margin-bottom: 1.05em; }   /* S16: the fanned tokens lean out below their row (the fifth drops .3em and every one is tilted): the margin keeps a quarter token of air above the FREE SPINS line */
+#card .c-art .t5art.in5art .c-ph { height: 2.3em; margin-bottom: 1.05em; }   
 .in5art .fs5 { display: flex; justify-content: center; font-size: 1.7em; animation: in5title .42s cubic-bezier(.2,1.5,.4,1) .12s both; }
 .in5art .t5strip { height: 2.7em; }
 #card.in5 .c-note { font-size: max(13px, .62em); line-height: 1.25; max-width: 30em; margin-left: auto; margin-right: auto; }
 @keyframes in5title { 0% { transform: scale(1.7); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @media (max-height: 420px) { #card.in5 .c-name .ttlw img { max-height: 21vh; } #card.in5 .c-name .ttlw.t3 img { max-height: 26vh; } .in5art .fs5 { font-size: 1.35em; } #card .c-art .t5art.in5art .c-ph { height: 1.7em; margin-bottom: .95em; } .in5art .t5strip { height: 2.1em; } #card .c-art .t5art.in5art { gap: .25em; } }
-/* the vote rows, the side box and the buy cards: the one line titles */
 .vote5 .v-name .ttlw img { height: max(17.5px, 1.35em); width: auto; max-width: none; }
 #bbName.has-ttl, .b-name.has-ttl { overflow: visible; padding: 0; }
 #card.in5 #cardPanel { display: flex; flex-direction: column; align-items: center; }
 #card.in5 .c-top { order: 0; } #card.in5 .c-name { order: 1; } #card.in5 .c-art { order: 2; } #card.in5 .c-sub { order: 3; } #card.in5 .c-note { order: 4; } #card.in5 .c-btn { order: 5; }
-body[data-layout=port] #card.in5 .in5art .c-ph { display: none; }   /* a phone held upright: the scatters stand on the board above, the panel keeps to the title, the spins and the list */
+body[data-layout=port] #card.in5 .in5art .c-ph { display: none; }   
 body[data-layout=port] #card.in5 .c-name .ttlw img { max-height: 19vh; } body[data-layout=port] #card.in5 .c-name .ttlw.t3 img { max-height: 21vh; }
 #card .vote5 .v-name .ttlw img { height: max(17.5px, 1.35em) !important; width: auto !important; max-width: none; }
 body[data-layout=port] #card.in5 #cardPanel { translate: 0 4.5vh; }
-/* the end card: TOTAL WIN in the glyphs on its own line over the amount; the win tier's name slams in over it as the count passes it */
 #cardPayLab.blk { display: flex; justify-content: center; font-size: .4em; margin: 0 0 .5em; }
 #card.end .c-name:empty { min-height: 0; margin: 0; }
 body[data-layout=port] #card.in5 #cardPanel { translate: 0 9vh; }
-/* the floor's line on the end card stands on a small brass plate */
 #card .c-note.np { display: inline-block; width: auto; max-width: min(92%, 30em); --t9: .8em; border: var(--t9) solid transparent; border-image: var(--tag9) 60 fill / var(--t9) stretch; padding: 0 .2em; margin-top: .5em; color: var(--gold); font-size: max(13px, .6em); line-height: 1.2; }
 #card .c-note.np::first-line { line-height: 1.2; }
-#card.in5 #cardFx { z-index: 1; }   /* the falling money passes behind the entry panel, never over its top line */
-@media (max-height: 260px) { #card.in5 .in5art .c-ph { display: none; } #card.in5 .c-sub { visibility: hidden; height: 0; margin: 0; overflow: hidden; } #card.in5 .c-name .ttlw img, #card.in5 .c-name .ttlw.t3 img { max-height: 24vh; } #card.in5 .c-name { margin: .05em 0; } .in5art .fs5 { font-size: 1.15em; } .in5art .t5strip { height: 1.75em; } #card.in5 .c-note { font-size: 11.5px; line-height: 1.12; max-width: 19.5em; } }   /* a 400x225 popout: the whole entry panel stays inside the window */
-@media (max-width: 380px) { #card.votec .vote5 { width: min(27em, 78vw); } }   /* the carried row's glow stays inside a 360 px window */
-
-/* ---- Phase S4 ---- */
-/* the load screen: the painted logo at full brightness from the first frame (its address is in the page itself) */
+#card.in5 #cardFx { z-index: 1; }   
+@media (max-height: 260px) { #card.in5 .in5art .c-ph { display: none; } #card.in5 .c-sub { visibility: hidden; height: 0; margin: 0; overflow: hidden; } #card.in5 .c-name .ttlw img, #card.in5 .c-name .ttlw.t3 img { max-height: 24vh; } #card.in5 .c-name { margin: .05em 0; } .in5art .fs5 { font-size: 1.15em; } .in5art .t5strip { height: 1.75em; } #card.in5 .c-note { font-size: 11.5px; line-height: 1.12; max-width: 19.5em; } }   
+@media (max-width: 380px) { #card.votec .vote5 { width: min(27em, 78vw); } }   
 #loaderLogo { opacity: 1; transition: none; }
-/* max win, the peak of the game: MAX WIN and 33,333x free over the rays in the gold glyphs, the money under them. No box, no sentence */
 #card.max.full #cardPanel { background: radial-gradient(ellipse closest-side, rgba(5,6,15,.8), rgba(5,6,15,.55) 60%, rgba(5,6,15,0)); border-color: transparent; box-shadow: none; padding: .6em 2em; gap: 0; }
 body[data-layout=port] #card.max.full #cardPanel { background: radial-gradient(ellipse closest-side, rgba(5,6,15,.8), rgba(5,6,15,.55) 60%, rgba(5,6,15,0)); }
 #card.max .c-top.has-gd { font-size: 2.3em; min-height: 1.5em; margin: 0; }
 #card.max .c-name { font-size: 3.5em; margin: .06em 0 .1em; min-height: 1.4em; }
 #card.max #cardPayRow { font-size: 1.5em; }
-#card.max { font-size: clamp(13px, 4.5vmin, 38px); } #card.max.full #cardPanel { z-index: 3; }   /* the words stand in front of the loot */
+#card.max { font-size: clamp(13px, 4.5vmin, 38px); } #card.max.full #cardPanel { z-index: 3; }   
 body[data-layout=land] #card.max.full #cardPanel { translate: 0 -7vh; }
 body[data-layout=port] #card.max { font-size: clamp(13px, 5.3vw, 30px); } body[data-layout=port] #card.max .loot { height: calc(min(var(--h), 9vh) * var(--lootk, 1)); }
 @media (max-height: 420px) { #card.max .c-top.has-gd { font-size: 1.9em; } #card.max .c-name { font-size: 3em; } #card.max #cardPayRow { font-size: 1.3em; } }
-/* the plus sign of "+5 SPINS": two gold bars with the glyphs' ink edge */
 .gd .gplus { position: absolute; top: .2em; width: .62em; height: .62em; filter: drop-shadow(.035em 0 0 #0b1030) drop-shadow(-.035em 0 0 #0b1030) drop-shadow(0 .035em 0 #0b1030) drop-shadow(0 -.035em 0 #0b1030) drop-shadow(0 .05em 0 #05060f); }
 .gd .gplus i { position: absolute; inset: 0; background: linear-gradient(#ffe9a6, #F2A93B 42%, #B8741A); clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
-/* The Ticker punch on its separate brass plate. */
 #tpunch { position: absolute; z-index: 8; width: 0; height: 0; pointer-events: none; line-height: 1; }
 #tpunch .tag9 { position: absolute; left: 0; bottom: 0; translate: -50% 0; display: flex; align-items: center; gap: .12em; white-space: nowrap; --t9: .5em; border: var(--t9) solid transparent; border-image: var(--tag9) 60 fill / var(--t9) stretch; padding: 0 .1em; transform-origin: 50% 100%; animation: tpunch var(--own, 1.2s) cubic-bezier(.2,0,.3,1) both; filter: drop-shadow(0 .12em .2em rgba(5,6,15,.7)); }
 #tpunch img { height: 1.05em; width: auto; margin: -.2em 0 -.12em; }
 #tpunch .gd { font-size: .9em; margin: -.14em 0 -.06em; }
 @keyframes tpunch { 0% { transform: scale(.3); opacity: 0; } 12% { transform: scale(1.22); opacity: 1; } 22% { transform: scale(1); } 80% { transform: scale(1); opacity: 1; } 100% { transform: scale(.32); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #tpunch .tag9 { animation: none; } }
-
-/* ---- Phase S5 (the final review's fixes 1 to 12) ---- */
-/* one message family: the ready notice, the toasts, the speed's name and the tap bars are the small brass plate */
 #toast { position: fixed; border: var(--t9) solid transparent; border-image: var(--tag9) 60 fill / var(--t9) stretch; background: none; outline: none; box-shadow: none; border-radius: 0; color: #FFE9A6; text-align: center; filter: drop-shadow(0 .3em .45em rgba(5,6,15,.65)); }
 #toast { z-index: 40; --t9: .62em; left: 50%; top: 50%; translate: -50% -100%; transform: none; width: max-content; padding: 0 .35em .1em; font-size: 15px; line-height: 1.25; opacity: 0; transition: opacity .2s ease-out; }
 #toast.on { transform: none; opacity: 1; }
 #card .c-btn.tag9 { --t9: .62em; border: var(--t9) solid transparent; border-image: var(--tag9) 60 fill / var(--t9) stretch; background: none; border-radius: 0; padding: 0 .25em; font-size: max(17px, .8em); letter-spacing: 0; line-height: 1; display: inline-flex; }
 #card .c-btn.tag9[hidden] { display: none; }
-@media (max-height: 260px) { #card .c-btn.tag9 { font-size: 13px; --t9: .5em; } }   /* Popout S: the entry card stays whole in the window */
+@media (max-height: 260px) { #card .c-btn.tag9 { font-size: 13px; --t9: .5em; } }   
 #card .c-btn.tag9 .gd { font-size: .8em; margin: -.14em 0 -.06em; }
-/* the Ticker punch: on the window, in front of the man, growing down from the plaque over the top row */
 #tpunch { position: fixed; z-index: 23; }
 #tpunch .tag9 { left: 0; top: 0; bottom: auto; transform-origin: 50% 0; }
-/* the side readouts stay in their box */
-#bonusBox { overflow-x: visible; overflow-y: clip; }   /* nothing runs out under the box; a strike's slash may still swing 49 px past its side for a blink, as it always did */
+#bonusBox { overflow-x: visible; overflow-y: clip; }   
 .bb-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 #bonusBox.nonote .bb-note { display: none; }
 #bonusBox.nototal .bb-row:has(#bbTotal) { display: none; }
 #bonusBox.smalllist #bbList { zoom: .64; }
 #bonusBox.tinylist #bbList { zoom: .5; }
-/* max win: the amount right under 33,333x, the loot low and small so its top stays under the amount */
 #card.max .c-top.has-gd { min-height: 1.15em; }
 #card.max .c-name { min-height: 1.1em; margin: 0 0 .04em; }
 #card.max.full #cardPanel { padding: .2em 2em .3em; }
 body[data-layout=land] #card.max .loot { height: calc(min(var(--h), 23vh) * var(--lootk, 1)); }
 body[data-layout=port] #card.max .loot { height: calc(min(var(--h), 6.5vh) * var(--lootk, 1)); }
-/* the vote card on a short window on its side (568x320): narrower and lower built, so it stands on the board only, off the bar and the man */
 @media (max-height: 340px) and (min-aspect-ratio: 1/1) { #card.full.votec #cardPanel { padding: .35em .8em .45em; translate: 0 calc(var(--py, 0px) - 6.5vh); } #card.votec .vote5 { width: min(17.2em, 86vw); gap: .25em; } #card.votec .v-row { padding: .25em .55em .35em; row-gap: .2em; } #card.votec .c-art { margin: .2em 0; } }
-/* plaque words: light on dark, whatever the news */
 #ticker.flash.gold #tstop { color: #FFE9A6; text-shadow: 0 2px 0 var(--ink); }
 #ticker.flash.red #tstop { color: #ffd0d6; text-shadow: 0 2px 0 var(--ink); }
-/* Bank Bailout declined: the word twice the size */
 #spot em.no { font-size: clamp(26px, 6.8vmin, 60px); }
-/* a held glass's multiplier on a phone: bigger */
 @media (max-width: 900px), (max-height: 500px) { .gl .gx.tag9, .gl.last .gx.tag9 { font-size: 1.55em; } }
-/* the buy menu: every title in the gold glyphs; two lines where one would be small */
 .b-name.has-gd { overflow: visible; padding: 0; }
 #buyList.two .b-plate { height: auto; min-height: 40px; padding: 4px 0 7px; overflow: hidden; }
 #buyList.two .bwide .b-plate { padding: 2px 0 5px; }
 #buyList .b-name.g2, #buyList.low .b-name.g2 { font-size: 21px; display: flex; flex-direction: column; align-items: center; gap: .3em; position: relative; }
-
 .b-name.g2 > .lt-t { position: absolute; inset: 0; overflow: hidden; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; user-select: none; white-space: nowrap; }
-
-/* ---- Phase S6 (the re-review's last items) ---- */
-/* the ready notice: words and X always inside the plate. The words may shrink and wrap; the X never leaves the row */
-/* the X: a 44 px key of its own, the red coin is drawn inside it. It adds no height to the plate */
-/* a glass's multiplier on a phone: in the glass's top right corner, off the W */
 @media (max-width: 900px), (max-height: 500px) { .gl .gx.tag9, .gl.last .gx.tag9 { font-size: 1.2em; right: -5%; top: -7%; } }
-
-/* ---- Phase S7: the vote card and the side readouts on the brass plate family (polish lines 3 and 10) ---- */
 #card.full.tier5.votec #cardPanel, #card.full.votec #cardPanel { --p9: .8em; border: var(--p9) solid transparent; border-image: var(--plate9) 150 fill / var(--p9) stretch; background: none; box-shadow: none; border-radius: 0; padding: 0 .12em .05em; }
 #card.votec .c-top { background: none; border: 0; padding: 0 .4em; color: #FFE9A6; }
 #card.votec .v-row { border-color: rgba(242,169,59,.55); }
-#bonusBox { border: .1em solid transparent; border-image: var(--plate9) 150 fill / .5em stretch; background: none; box-shadow: none; border-radius: 0; padding: .45em .5em; }   /* the plate edge is painted over the old padding: border and padding are what they were, so the words have the room they had */
+#bonusBox { border: .1em solid transparent; border-image: var(--plate9) 150 fill / .5em stretch; background: none; box-shadow: none; border-radius: 0; padding: .45em .5em; }   
 #bonusBox .bb-name.has-gd { display: flex; justify-content: center; overflow: visible; }
-/* Short landscape menus keep both title lines clear of the picture. */
 #buyList.low.two .b-plate { height: 34px; min-height: 34px; padding: 2px 0 4px; }
 #buyList.low.two .b-name.g2 { gap: .18em; }
 #buyList.low.nopic .buy > .st-in { gap: 1px; padding-block: 3px; } #buyList.low.nopic .b-foot { min-height: 0; gap: 1px; } #buyList.low.nopic .b-foot > button { min-height: 26px; height: 26px; }
-
-/* Popout S. The five carved cards become rows. The complete price, recurring
-   rate and key sit together, independently of the scrollable descriptions. */
 body.popout .modal, body.popout #modalBuy { padding: max(3px, env(safe-area-inset-top)) 4px max(3px, env(safe-area-inset-bottom)); }
 body.popout .sheet, body.popout #modalBuy .sheet { padding: 5px; font-size: 13px; line-height: 1.18; }
 body.popout .sheethd, body.popout #modalRules .sheethd, body.popout #modalBuy .sheethd { margin: 0; padding: 0 0 5px; top: -5px; gap: 4px; }
@@ -1587,28 +1257,19 @@ body.popout .set-row input { width: 52%; min-width: 0; }
 body.popout .switch { height: 32px; width: 56px; }
 body.popout #rules h3 { margin: 6px 0 4px; padding-block: 5px; font-size: 16px; }
 body.popout #rules, body.popout .r-lead { font-size: 13px; line-height: 1.25; }
-
-/* ---- Phase S8: the win line. A soft glow under a clean gold stroke, a bright head that runs the line, the winners pop in order. No boxes, no particles ---- */
 #lines polyline { animation-duration: .34s; }
 #lines polyline.l-glow { stroke: var(--gold); opacity: .34; filter: blur(5px); }
 #lines polyline.l-head { stroke: #FFF8DC; stroke-dasharray: .09 1; stroke-dashoffset: .09; opacity: .95; animation: linehead 1s linear .12s infinite; }
 @keyframes linehead { from { stroke-dashoffset: .09; } to { stroke-dashoffset: -1; } }
-
-/* Oz 2026-12-13: no text box says what the next Spin takes. An armed buy shows on the keys: the Buy key lit, the Spin key pulsing the kit's ready glow. */
 body.buy-ready #bBuy #iArrow { filter: brightness(1.5) saturate(1.5); }
 body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infinite alternate; }
 @keyframes buyReady { from { filter: brightness(1); } to { filter: brightness(1.5) saturate(1.5); } }
-#card .c-sub.has-gd { font-size: max(20px, 1.1em); line-height: 1.15; margin-top: .25em; }   /* S15: the floor line in painted gold lettering, readable on a phone */
-
-/* S15: a board banner sits in the middle of the reels (one or two lines of free lettering), and the symbols dim while it is up, like the losers of a line win */
+#card .c-sub.has-gd { font-size: max(20px, 1.1em); line-height: 1.15; margin-top: .25em; }   
 #banner.plate9 { top: 50%; translate: -50% -50%; flex-direction: column; font-size: 64px; }
 #well.bnup .sym .pic, #well.bnup .gl .pic { transition: opacity .2s; opacity: .4; }
 #spot[data-outcome] em.free { background: none; border: 0; box-shadow: none; padding: 0; letter-spacing: 0; text-shadow: none; color: var(--gold); display: flex; line-height: 1; }
 #spot em.free .bn-w { display: flex; align-items: center; justify-content: center; margin: -.2em 0 -.12em; white-space: nowrap; }
-#banner.two .bn-w { margin: .12em 0 .38em; }   /* two stacked lines: the pictures reach above and below their line box, so each line gets room */
-
-/* S27. The object, its registered cuts and its highlights share one win
-   clock. A cue never touches the Ticker tag, win amount or held value. */
+#banner.two .bn-w { margin: .12em 0 .38em; }   
 #reels .sym { transform-origin: 50% 91%; }
 .prop { position: relative; display: block; flex: none; pointer-events: none; }
 .prop > img, .prop > i { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -1631,8 +1292,6 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
 #well.haswin .win[data-s="9"] .pic { --act: stackStrike; }
 #well.haswin .win[data-s="10"] .pic { --act: signDeed; }
 @keyframes payLight { 0%,100% { filter: brightness(1); } 32% { filter: brightness(calc(1 + var(--l))); } }
-/* A stamp, a hinged K, a rolling Q, the hook of the J and a flip on the
-   broad plane of the 10. Return to face-on so a held board stays readable. */
 @keyframes aceStamp {
   0%,100% { transform: none; }
   21% { transform: translateY(-9%) scale(.84,.93) skewX(-5deg); }
@@ -1667,7 +1326,6 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
   55% { transform: translateY(2%) scale(.95,1.1); }
   76% { transform: scale(1.04,.92); }
 }
-/* The hull lifts first. Keep room for the wake and mast inside the cell. */
 @keyframes setSail {
   0%,100% { transform: none; }
   16% { transform: translate(-5%,4%) rotate(-7deg) scale(.94); }
@@ -1690,7 +1348,6 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
   62% { transform: translateY(15%) skewX(-7deg) scale(1.08,.9); opacity: 1; }
   81% { transform: translateY(15%) skewX(6deg) scale(.9,.78); opacity: 1; }
 }
-/* One registered lid and one fixed purse. The brass hinge is on the right. */
 .case::before, .case::after { content: ''; pointer-events: none; position: absolute; }
 .case::after {
   inset: 25% 12% 32% 9%;
@@ -1723,7 +1380,6 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
   58% { opacity: .9; transform: scale(1.12,1.3); }
   78% { opacity: .25; transform: scale(.7); }
 }
-/* Let the actual hands run in opposite phases. Both stop at ten past ten. */
 @keyframes windWatch {
   0%,100% { transform: none; }
   17% { transform: rotate(-14deg) scale(.92); }
@@ -1742,8 +1398,6 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
   43% { transform: scaleX(var(--sq)) rotate(56deg); }
   76% { transform: scaleX(var(--sq)) rotate(-73deg); }
 }
-/* Neat whisky and held glasses share the liquid rig. Ice stays conditional
-   on the book. The W uses independent scale to retain its small icy pose. */
 @keyframes toastGlass {
   0%,100% { transform: none; }
   18% { transform: rotate(-9deg) scale(1.04,.88); }
@@ -1781,8 +1435,6 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
   81% { transform: scale(.94,1.06); }
   100% { transform: none; }
 }
-/* Gold on velvet. The slash follows the real FS alpha and stops above
-   the cushion. Absolute spans share the art's original aspect ratio. */
 .sc-i::after, .mx-bars::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   -webkit-mask: var(--face) center / contain no-repeat; mask: var(--face) center / contain no-repeat;
@@ -1804,7 +1456,6 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
   80% { transform: scale(.98,1.03); }
 }
 @keyframes goldCut { 0%,13% { opacity: 0; mask-position: 100% 0; } 25%,68% { opacity: 1; } 83%,100% { opacity: 0; mask-position: 0 0; } }
-/* Contracts are stamped on takeover links, never awarded a line pay. */
 .sym.slam .deed { animation: signDeed var(--accent-time) ease-out both; animation-delay: inherit; }
 .sym.slam .deed .wax, .win .deed .wax {
   display: block;
@@ -1817,12 +1468,9 @@ body.buy-ready #bSpin:not(:disabled) { animation: buyReady 1.3s ease-in-out infi
   62% { transform: rotate(4deg) scale(.95,1.04); }
 }
 @keyframes waxPress { 0%,100% { transform: none; } 18% { transform: scale(1.75) rotate(-17deg); } 37% { transform: scale(.91); } 61% { transform: scale(1.1); } }
-/* Off-screen idles pause. Real winners still act beneath tier and max art. */
 body.amb-off #well.haswin .win .pic, body.amb-off #well.haswin .win .pic * { animation-play-state: running !important; }
 body.amb-off .case::after, body.amb-off .wg > img { animation-play-state: paused; }
 body.amb-off #well.haswin .win .case::after { animation-play-state: running; }
-/* One moving reflection in the existing polished floor, clipped to the
-   lower glass sill. Keep the navigation beacon at the skyline scale. */
 .floor-light { position: absolute; inset: 86% 0 0; overflow: hidden; clip-path: polygon(0 59%,50% 4%,100% 59%,100% 100%,0 100%); }
 .floor-light::before {
   content: ''; position: absolute; inset: 0 65% 0 1%;
@@ -1833,8 +1481,6 @@ body.amb-off #well.haswin .win .case::after { animation-play-state: running; }
 .rp { animation-name: rp-fly, aircraftSignal; animation-duration: 35s,1.9s; animation-delay: -2.8s,-.26s; }
 @keyframes aircraftSignal { 0%,15% { opacity: .95; } 7%,23%,100% { opacity: .11; } }
 body.amb-off .floor-light::before, body.qa-still .floor-light::before { animation-play-state: paused; }
-/* The wake draws over the bow. The three FS stacks catch in succession,
-   then a longer double reflection travels across the bullion. */
 .tk-boat { animation: boatRise 3.6s ease-in-out infinite; transform-origin: 50% 78%; }
 .tk-wake { position: absolute; top: 19cqh; width: 28cqh; pointer-events: none; animation: bowSpray 3.6s ease-in-out infinite; transform-origin: 50% 75%; }
 @keyframes boatRise { 0%,100% { transform: rotate(-4deg) translateY(2%); } 45% { transform: rotate(5deg) translateY(-5%); } 75% { transform: rotate(-1deg); } }
@@ -1860,8 +1506,6 @@ body.amb-off .floor-light::before, body.qa-still .floor-light::before { animatio
   #well .sym .pic, #well .gl .pic, #well .pic *, #well .pic::after,
   .tk-wake, .tk-boat, .sc-i::after, .mx-bars::before, .floor-light::before { animation: none !important; }
 }
-
-/* Phone deck. Keep the hand-painted rims at the original weight and extend only the middle of the lower wells. */
 #panel.touch-deck #iDeck { height: var(--deck-h); clip-path: inset(0 0 45%); }
 #panel.touch-deck::before, #panel.touch-deck::after { content: ''; position: absolute; left: 0; width: 100%; pointer-events: none; background: var(--deck-img) no-repeat; }
 #panel.touch-deck::before { top: var(--deck-cut); height: var(--tap); background-size: 100% 344.8276%; background-position: center 77.4648%; }
@@ -1869,20 +1513,13 @@ body.amb-off .floor-light::before, body.qa-still .floor-light::before { animatio
 #panel.small.touch-deck #roBet::before { height: calc(var(--tap) * .31); }
 #panel.small.touch-deck #roBet, #panel.small.touch-deck #roWin { grid-auto-flow: row; justify-items: center; row-gap: .3em; }
 #panel:not(.small) .ro .val { margin-top: .05em; }
-/* The quiet setting uses cold silver. Both accelerated settings use gold. */
 #bTurbo[data-speed="0"] > #iTurbo { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f7ffff'/%3E%3Cstop offset='.5' stop-color='%23c2defb'/%3E%3Cstop offset='1' stop-color='%2382b3e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(0 0)'%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='%2305060f' stroke='%2305060f' stroke-width='4.6' stroke-linejoin='round'/%3E%3Cpath d='M19 3 7 18h8l-3 11 13-16h-8z' fill='url(%23g)' stroke='%235379a8' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M18.4 6.2 10.2 17.2h6.1z' fill='%23ffffff' fill-opacity='.6'/%3E%3C/g%3E%3C/svg%3E"); }
 #hud #bTurbo[data-speed], #hud #bAuto.on { filter: none; }
-/* The raised footrest is closer than the chair. Keep the whole chair behind its face, with the soles on the top lip. */
 body:has(#hud.raised-ledge) #man { z-index: 1; }
 #panel.small.touch-deck #roBet::before { right: 5%; }
-
 #panel.small.touch-deck #roBal { padding-top: 2.5px; }
 #panel:not(.small) #roBet { padding-top: 1.6px; }
-
 #hud.wslab.raised-ledge #bAuto #autoN { transform: translate(var(--ix, 0px), calc(-50% + var(--iy, 0px) + .04em)); }
-
-/* S30. A single quiet gesture in the idle well. The active line, a
-   trigger, the ink stamp and the strike each take over immediately. */
 @media (prefers-reduced-motion: no-preference) {
   #reels .rest-cue[data-s="3"] { --at-rest: rankAce; --pivot: 50% 93%; }
   #reels .rest-cue[data-s="4"] { --at-rest: rankKing; --pivot: 18% 87%; }
@@ -1923,9 +1560,6 @@ body:has(#hud.raised-ledge) #man { z-index: 1; }
     37% { transform: rotate(-3deg) skewX(1.2deg); }
     72% { transform: rotate(1.3deg); }
   }
-
-  /* A staggered fan retains each painted stack's original angle. The
-     reward props land from below and compress inside their fitted bounds. */
   #card[data-pace="0"] { --deal-ms: 400ms; --gap-ms: 44ms; }
   #card[data-pace="1"] { --deal-ms: 210ms; --gap-ms: 19ms; }
   #card[data-pace="2"] { --deal-ms: 1ms; --gap-ms: 0ms; }
@@ -1954,20 +1588,14 @@ body:has(#hud.raised-ledge) #man { z-index: 1; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #card #cardRays, #card #cardPanel, #card #cardPanel *, #card .loot,
+  #card #cardPanel, #card #cardPanel *, #card .loot,
   #well .sym, #well .reel::before, #well .reel::after, #well #sx *,
   #well .gl, #well .gl *, #plaque, #ticker #tape, #ticker #tstop,
   #bbList .k5.just .ink path { animation: none !important; }
   #bbList .k5.just .ink path, #well #sx .x5 path, #card .x5 path { stroke-dashoffset: 0; }
 }
-
-/* S30. The hit areas, painted lettering metrics and slab cuts stay fixed.
-   The pictures sit in the same apertures at every phase of their move. */
 .b-object { position: relative; }
 .b-object > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-
-/* The active kit used an expensive animated brightness filter on the whole
-   spin button. Keep its ready colour and let the relief breathe instead. */
 body.buy-ready #bSpin:not(:disabled) { animation: none; }
 body.buy-ready:not(.busy) #iSpin { filter: brightness(1.16) saturate(1.15); }
 body.buy-ready.busy #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8); }
@@ -1976,7 +1604,6 @@ body.buy-ready.busy #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8)
 #hud #panel .pk:active:enabled > img { transform: none; }
 #hud #panel .pk:active:enabled > img.off { transform: translateX(2.6%); }
 #hud #panel .pk.tile:active:enabled > img { transform: translate(var(--tix, 3.1%), var(--tiy, -5.7%)); }
-
 @media (prefers-reduced-motion: no-preference) {
   body {
     --ui-open: 236ms; --ui-beat: 390ms; --ui-stagger: 35ms;
@@ -1984,9 +1611,6 @@ body.buy-ready.busy #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8)
   }
   body[data-speed="1"] { --ui-open: 126ms; --ui-beat: 180ms; --ui-stagger: 15ms; --ui-up: 80ms; --ui-down: 32ms; }
   body[data-speed="2"] { --ui-open: 72ms; --ui-beat: 82ms; --ui-stagger: 0ms; --ui-up: 48ms; --ui-down: 16ms; }
-
-  /* Seat the keys once as the bar becomes playable. No rippling row of
-     permanent idle loops. A press moves the relief, never the touch box. */
   body.ready:not(.qa-still) #hud :is(#iArrow, #buyPlate, #iSpin, .ki, #iAuto) {
     animation: uiSeat var(--ui-open) var(--ui-seat);
   }
@@ -2017,9 +1641,6 @@ body.buy-ready.busy #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8)
     animation: uiReady 2.8s ease-in-out infinite;
   }
   body.amb-off #hud :is(#iSpin, #buyPlate) { animation-play-state: paused !important; }
-
-  /* The sheet shell and its heading take the weight. The rule settles
-     behind the type. All choices are reachable on the first frame. */
   .modal.on > .sheet, #fatal:not([hidden]) #fatalCard { animation: uiReveal var(--ui-open) ease-out; }
   .modal.on .sheethd h2, .modal.on .sheethd::after, .modal.on .b-bar, #fatal:not([hidden]) #fatalText,
   .modal.on :is(#cfWhat, #cfBetRow > div, #cfPriceRow, #cfWarn:not([hidden]), .set-row > span),
@@ -2035,9 +1656,6 @@ body.buy-ready.busy #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8)
     animation: uiStamp var(--ui-open) var(--ui-seat);
   }
   #toast { transition-duration: var(--ui-up); }
-
-  /* One quick stagger per opening. Tier tokens fold in towards the
-     centre of their existing grid, with no travel over a price or key. */
   .buy[data-mode="TIP"] { --entry: uiCase; --order: 0; }
   .buy[data-mode="BULL"] { --entry: uiHull; --order: 1; }
   .buy[data-mode="T1"] { --entry: uiStamp; --order: 2; }
@@ -2057,7 +1675,6 @@ body.buy-ready.busy #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8)
   .buy:focus-within .b-object > img, .buy:focus-within .bt-ph { scale: .965; }
   .buy .b-object > img, .buy .bt-ph { transition: scale var(--ui-up) ease-out; }
 }
-
 @keyframes uiReveal { from { opacity: .58; } }
 @keyframes uiSwitchOn { from { translate: -9% 0; opacity: .62; } }
 @keyframes uiSwitchOff { from { translate: 9% 0; opacity: .62; } }
@@ -2076,25 +1693,18 @@ body.buy-ready.busy #bBuy:disabled #iArrow { filter: saturate(.6) brightness(.8)
 @keyframes uiCase { from { rotate: -6deg; scale: .84; } 55% { rotate: 2deg; scale: .97; } 78% { rotate: -1deg; } }
 @keyframes uiHull { from { rotate: 4deg; scale: .89; translate: 3% 1%; } 54% { rotate: -2deg; scale: .97; translate: -1% -1%; } }
 @keyframes uiSafe { from { scale: .94 .84; translate: 0 -7%; } 52% { scale: 1 .88; } 75% { scale: .98 1; } }
-
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 body.qa-still :is(#hud *, .modal *, .modal .sheethd::after, .buy.on::after, #fatal *, #sess, #replayInfo, #toast) {
   animation: none !important; transition: none !important;
 }
-
-/* S30. One registered light plane above the two existing office plates.
-   Its bounds are those of the actual painting, including the phone crop. */
 #bg #room { z-index: 1; }
 #bg::before { z-index: 1; pointer-events: none; }
 #room::before, #room::after {
   content: ""; position: absolute; pointer-events: none; opacity: 0;
   background: linear-gradient(106deg, transparent 8%, #b7e4ff75 47%, #eff3ff8f 57%, transparent 82%);
 }
-/* Two quiet changes of value across the broad faces inside the mullions. */
 #room::before { inset: 26.4% 76.4% 15.8% 12.5%; clip-path: polygon(0 2%, 48% 0, 100% 2%, 100% 99%, 0 100%); }
 #room::after { inset: 27.8% 17.5% 21.8% 76.4%; clip-path: polygon(0 2%, 55% 0, 100% 2%, 100% 100%, 0 99%); }
-/* The painted blue housing catches the same light on the clear lower
-   crossbar. The lamp canvas handles the reflections on the rivets. */
 #blamps::after {
   content: ""; position: absolute; inset: 88.45% 37% 5.9% 37%; opacity: 0;
   background: linear-gradient(118deg, transparent 12%, #b5e7ff73 44%, #e8f7ff96 53%, transparent 78%);
@@ -2104,7 +1714,6 @@ body.qa-still :is(#hud *, .modal *, .modal .sheethd::after, .buy.on::after, #fat
   body:not(.qa-still) #room::after { animation: towerLight 12s -8s ease-in-out infinite alternate-reverse; }
   body:not(.qa-still) #blamps::after { animation: railLight 8s linear infinite; }
   body.ready:not(.qa-still) #logo { transform-origin: 50% 8%; animation: logoEase 10s ease-in-out infinite; }
-  /* Legacy bonus CSS turned the entire room off under its opaque second plate. */
   body[data-bonus]:not(.qa-still) #room .rp { animation: rp-fly 35s -2.8s linear infinite, aircraftSignal 1.9s -.26s steps(1) infinite !important; }
   body[data-bonus]:not(.qa-still) #room.run .rs { animation: rs-sweep .95s ease-out both !important; }
   body[data-bonus]:not(.qa-still) #room.dead .rs { animation: rs-back 1.1s ease-out both !important; }
@@ -2128,13 +1737,8 @@ body.amb-off[data-bonus]:not(.qa-still) #room .rp, body.amb-off[data-bonus]:not(
   #bgBonus { transition: none; }
   .twk { visibility: hidden; }
 }
-
-/* S36 (math v7). The gold glass: the same whisky glass with a gilded rim, its W in gold and its multiplier tag.
-   No seal and no ice: it is a plain bonus glass, never a deal. It lands with the weight every glass has. */
 .gl.gold .wg :is(.glass-back, .glass-front) { opacity: .96; filter: sepia(1) saturate(2.3) hue-rotate(-12deg) brightness(1.1); }
 .gl.gold .wg .w-mark { filter: sepia(1) saturate(2.8) hue-rotate(-12deg) brightness(1.18); }
-
-/* The buy confirm screen (Oz 2026-12-19: "make it the image", then "remove the words ... put it in rules"): the buy's own picture, the bet, the price, two keys. */
 #cfPic { display: none; }
 #modalConfirm.cf-art #cfWhat { display: none; }
 #modalConfirm.cf-art .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; align-items: center; }
@@ -2152,3 +1756,209 @@ body.popout #modalConfirm.cf-art #cfPic { height: 82px; padding: 0; width: min(1
 body.popout #modalConfirm.cf-art :is(#cfBetRow, #cfPriceRow) { grid-row: 3; align-self: center; }
 body.popout #modalConfirm.cf-art #cfBetRow { justify-self: stretch; gap: 1px; margin: 0; } body.popout #modalConfirm.cf-art #cfBetRow div { min-width: 0; flex: 1; }
 body.popout #modalConfirm.cf-art #cfPriceRow { margin: 0; } body.popout #modalConfirm.cf-art #cfPriceRow b { font-size: 16px; }
+#card[data-tier="1"] #cardName .lt, #card[data-tier="1"] #cardName .gd, #card[data-tier="1"] #cardPay .gd { filter: hue-rotate(178deg) saturate(.8) brightness(1.08); }
+#card[data-tier="2"] #cardName .lt, #card[data-tier="2"] #cardName .gd, #card[data-tier="2"] #cardPay .gd { filter: hue-rotate(124deg) saturate(.95) brightness(1.02); }
+#card[data-tier="4"] #cardName .lt, #card[data-tier="4"] #cardName .gd, #card[data-tier="4"] #cardPay .gd { filter: hue-rotate(-27deg) saturate(1.6); }
+#card[data-tier="5"] #cardPay .gd { filter: hue-rotate(-40deg) saturate(2.3) brightness(.95) contrast(1.12); }
+#card[data-tier="1"] { background: radial-gradient(ellipse at 50% 45%, rgba(60,110,255,.30), rgba(11,16,48,.9) 55%, rgba(5,6,15,.97)); }
+#card[data-tier="2"] { background: radial-gradient(ellipse at 50% 45%, rgba(46,163,127,.32), rgba(11,16,48,.9) 55%, rgba(5,6,15,.97)); }
+#card[data-tier="3"] { background: radial-gradient(ellipse at 50% 45%, rgba(242,169,59,.30), rgba(11,16,48,.9) 55%, rgba(5,6,15,.97)); }
+#card[data-tier="4"] { background: radial-gradient(ellipse at 50% 45%, rgba(238,100,36,.38), rgba(11,16,48,.9) 55%, rgba(5,6,15,.97)); }
+#card[data-tier="5"] { background: radial-gradient(ellipse at 50% 45%, rgba(215,38,61,.44), rgba(11,16,48,.9) 55%, rgba(5,6,15,.97)); }
+.bflash { position: fixed; inset: 0; z-index: 90; background: #fff; pointer-events: none; }
+.coin5 { position: fixed; z-index: 85; width: 1.5vmin; height: 1.5vmin; min-width: 11px; min-height: 11px; margin: -.75vmin 0 0 -.75vmin; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 35% 30%, #fff1b0, #f2a93b 55%, #b8731a); border: 2px solid var(--ink); box-sizing: border-box; }
+.slam5 { position: fixed; z-index: 86; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: .3em; white-space: nowrap; transform: translate(-50%, -50%); width: max-content; max-width: none;  }
+.slam5 b, .slam5 i { display: block; font-weight: normal; font-style: normal; color: var(--gold); text-shadow: 0 .06em 0 var(--ink); }
+.slam5 b { font-size: 1.5em; } .slam5 i { font-size: max(.62em, 12px);  }
+.slam5.big b { font-size: 1.9em; } .slam5 .ttl5 .ttlw img { height: 1.3em; width: auto; }
+.slam5 .ttl5 .ttlw, .slam5 .ttl5 .ttlw img { max-width: none; } 
+#roWin.flash5 { animation: flash5 .4s ease-out; }
+@keyframes flash5 { 0% { filter: brightness(2.4); } 100% { filter: none; } }
+.deal5 { position: fixed; inset: 0; z-index: 80; background: rgba(5,6,15,.7); pointer-events: none; opacity: 0; transition: opacity calc(120ms * var(--k, 1)); }
+.deal5.on { opacity: 1; }
+.deal5-panel { position: absolute; border: 6px solid var(--ink); box-sizing: border-box; transform: rotate(-1.5deg); background: var(--ink); overflow: hidden; animation: dealin calc(140ms * var(--k, 1)) cubic-bezier(.2, 0, .3, 1) both; box-shadow: 0 0 0 2px rgba(243,241,234,.5), 0 1.4vmin 4vmin rgba(0,0,0,.75); }
+@keyframes dealin { 0% { transform: translateX(110vw) rotate(-1.5deg); } 80% { transform: translateX(-2px) rotate(-1.5deg); } 100% { transform: translateX(0) rotate(-1.5deg); } }
+.deal5-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transform-origin: 50% 55%; display: block; }
+.deal5-key { position: absolute; inset: 0; border: 3px solid #F3F1EA; pointer-events: none; z-index: 2; }
+.deal5-flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 3; pointer-events: none; }
+.deal5-cap { position: absolute; left: 2%; top: 3%; z-index: 4; background: #F3F1EA; border: 3px solid var(--ink); padding: .25em .5em .15em; transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--ink); }
+.deal5-card { width: var(--cw); box-sizing: border-box; transform-origin: 100% 50%;  position: absolute; left: 36%; top: 60%; z-index: 5; background: #F3F1EA; border: 4px solid var(--ink); padding: .5em .7em .4em; display: flex; flex-direction: column; align-items: center; gap: .3em; transform: translate(calc(-100% - var(--dx)), calc(-50% + var(--dy))) rotate(-6deg); transition: transform calc(200ms * var(--k, 1)) cubic-bezier(.3, 1.2, .5, 1); box-shadow: 5px 6px 0 rgba(5,6,15,.65); }
+.deal5-card > img { height: var(--sh); width: auto; max-width: 100%; object-fit: contain; display: block; } 
+.deal5-card .deal5-name { display: block; min-height: 1.2em; }
+.deal5-card.mid { transform: translate(-100%, -50%) rotate(-3deg) scale(1.22); }
+.deal5.port .deal5-card { left: 33%; } 
+.deal5.port .deal5-card.mid { transform: translate(-100%, -50%) rotate(-3deg) scale(1.15); }
+.deal5.port .deal5-img { object-position: 50% 45%; }
+.deal5-stamp { position: absolute; left: 50%; top: 56%; z-index: 2; white-space: nowrap; mix-blend-mode: multiply; opacity: 0; }
+.deal5-stamp b { display: block; font-weight: normal; padding: .12em .3em .06em; border: .12em double #D0121B; box-shadow: inset 0 0 0 .05em #D0121B; background: rgba(208,18,27,.06); -webkit-mask-image: radial-gradient(circle at 18% 30%, transparent 0 2%, #000 2.6%), radial-gradient(circle at 70% 70%, transparent 0 2.4%, #000 3%), linear-gradient(100deg, #000 0 40%, rgba(0,0,0,.82) 55%, #000 70%); -webkit-mask-composite: source-in, source-in; mask-image: radial-gradient(circle at 18% 30%, transparent 0 2%, #000 2.6%), radial-gradient(circle at 70% 70%, transparent 0 2.4%, #000 3%), linear-gradient(100deg, #000 0 40%, rgba(0,0,0,.82) 55%, #000 70%); mask-composite: intersect; }
+.deal5-stamp b .lt { filter: brightness(0) saturate(100%) invert(13%) sepia(98%) saturate(7000%) hue-rotate(352deg) brightness(.95); }
+.deal5-x { position: absolute; inset: -11%; z-index: 4; pointer-events: none; }
+.deal5-x svg { width: 100%; height: 100%; overflow: visible; }
+.deal5-x path { fill: none; stroke: var(--red); stroke-width: 9.5; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(5,6,15,.9)); }
+.deal5-card.shred > * { animation: shred calc(300ms * var(--k, 1)) cubic-bezier(.5, 0, .9, .6) both; -webkit-mask-image: repeating-linear-gradient(100deg, #000 0 15%, transparent 15% 17%); mask-image: repeating-linear-gradient(100deg, #000 0 15%, transparent 15% 17%); }
+.deal5-card.shred { background: transparent; border-color: transparent; box-shadow: none; transition: none; }
+.slam5::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: var(--ww, 100%); height: 135%; transform: translate(-50%, -50%); background: linear-gradient(90deg, transparent 0, rgba(5,6,15,.62) 14%, rgba(5,6,15,.62) 86%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+#well.slamdim #reels, #well.slamdim #cells { opacity: .45; transition: opacity .1s; }
+#volPop { position: fixed; z-index: 120; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: linear-gradient(rgba(11,16,48,.55), rgba(11,16,48,.8)), var(--stone) center / 100% 100% no-repeat; border: 4px solid var(--ink); box-shadow: 0 0 0 2px var(--gold), 0 6px 18px rgba(0,0,0,.6); box-sizing: border-box; }
+#volPop[hidden] { display: none; }
+#volPop #vpMute { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+#volPop #vpMute .ki { width: 100%; height: 100%; object-fit: contain; }
+#volPop #vpRange { flex: 1; max-width: none; }
+.deal5 .deal5-img {height:100%; object-position:55% 58%; transform-origin:61% 57%}
+.deal5-depth,.deal5-desk,.deal5-paper,.deal5-rig,.deal5-glint{position:absolute;pointer-events:none}
+.deal5-depth{inset:0;background:linear-gradient(180deg,#050d32a6,#09205830 37%,#0b123950 70%,#00042bc4)}
+.deal5-desk{left:-2%;right:-2%;height:25%;bottom:-1%;overflow:hidden;isolation:isolate;
+  background:linear-gradient(107deg,#0b0920,#302644 48%,#15122c 78%,#211d40);
+  border-top:clamp(2px,calc(.006 * var(--ph)),5px) solid #0a0b22;
+  box-shadow:inset 0 2px #a39adb,inset 0 8px 14px #00042877}
+.deal5-reflection{width:100%;height:380%;position:absolute;bottom:0;object-fit:cover;opacity:.28;transform:scaleY(-1);z-index:-1}
+.deal5-paper{width:54%;left:62.5%;bottom:1.75%;transform:translateX(-50%);filter:drop-shadow(0 .6vmin .4vmin #060518c9)}
+.deal5-rig{width:125%;aspect-ratio:3/2;left:60%;top:43%;transform:translate(-50%,-60%);isolation:isolate}
+.deal5-wrists,.deal5-sleeve,.deal5-grip,.deal5-clasp{position:absolute;display:block}
+.deal5-wrists,.deal5-sleeve{inset:0;width:100%;height:100%;max-width:none}
+.deal5-sleeve.left{transform-origin:30% 58%;clip-path:polygon(0 0,43.6% 0,20% 100%,0 100%)}
+.deal5-sleeve.right{transform-origin:72% 57%;clip-path:polygon(63% 0,100% 0,100% 100%,78.9% 100%)}
+.deal5-grip{left:31.25%;top:37.5%;width:36.458333%;height:45%}
+.deal5-clasp{width:274.285714%;height:222.222222%;max-width:none;left:-85.714286%;top:-83.333333%;clip-path:polygon(42.1% 0,64% 0,79.9% 100%,18.5% 100%)}
+.deal5-glint{left:64.9%;top:44.1%;width:3.25%;height:.7%;opacity:0;background:#fff7cf;border-radius:50%;box-shadow:0 0 .75vmin #ffd67a}
+.deal5 .deal5-card{left:31.4%;top:58%;transform:translate(-108%,-45%) rotate(-7deg) scale(.94)}
+.deal5 .deal5-card.mid{transform:translate(-100%,-50%) rotate(-3deg) scale(1.20)}
+.deal5.port .deal5-card{left:32.6%;top:57%;transform:translate(-104%,-45%) rotate(-6deg) scale(.96)}
+.deal5.port .deal5-card.mid{transform:translate(-100%,-50%) rotate(-3deg) scale(1.10)}
+.deal5.port .deal5-desk{height:29%}
+.deal5.port .deal5-rig{top:45.5%}
+.deal5.port .deal5-paper{width:62%;left:62%;bottom:3%}
+.deal5.port .deal5-panel{border-width:clamp(3px,1vw,6px)}
+.deal5.port .deal5-key{border-width:2px}
+.deal5.port .deal5-card{border-width:clamp(2px,.68vw,4px)}
+body:has(#card.cashShow:not([hidden])) #stage > :is(#logo,#hud,#side,#board,#ledge),
+body:has(#card.cashShow:not([hidden])) #loot { opacity:0; pointer-events:none; }
+#card.cashShow.full {
+  --mw:min(74vh,64vw);
+  background:linear-gradient(180deg,#080e22ba 0%,rgba(7,16,44,.47) 38%,#060f2966 65%,#040922e8 100%);
+  mask-image:none; -webkit-mask-image:none; animation:none;
+  text-align:center; isolation:isolate;
+}
+#card.cashShow.full.out { animation:cardout .19s ease-in both }
+#card.cashShow #cardPanel,#card.cashShow #cardLoot,#card.cashShow #cardFx { display:none!important }
+.m-scene,.m-mini { display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff3d6; text-align:center;
+  font:normal calc(var(--mw)*.04)/1.05 OnePct,Georgia,serif; pointer-events:none; }
+.m-scene { width:var(--mw); position:relative; left:-5vw; z-index:3; transform-origin:50% 70%; }
+.m-scene::before { content:''; z-index:-1; position:absolute; left:50%; top:calc(50% + var(--mw)*.238);
+  transform:translateX(-50%); width:140vw; bottom:-100vh;
+  border-top:1px solid #f6b46394; background:linear-gradient(#090d22d9,#212443ee 5%,#090e29 14%); }
+.m-kicker,.m-spin-label,.m-continue,.m-info,.m-result { position:relative; display:flex; align-items:center; justify-content:center; gap:.65em;
+  text-shadow:0 .09em .06em #020820,0 .03em .25em #03071c; white-space:nowrap; }
+.m-kicker { font-size:max(12px,.79em); letter-spacing:.115em; color:#fff0cf; }
+.m-kicker::before,.m-kicker::after { content:''; width:2.3em; height:2px; background:linear-gradient(90deg,transparent,#ffcd72); }
+.m-kicker::after { transform:scaleX(-1); }
+.m-title { height:calc(var(--mw)*.136); display:flex; align-items:center; justify-content:center; font-size:2.1em;
+  filter:drop-shadow(0 .052em .025em #020518) drop-shadow(0 .07em .12em #030519aa); }
+.m-title .gd { margin-top:-.09em; }
+.m-cabinet { position:relative; flex:none; width:var(--mw); aspect-ratio:1561/1008; margin-top:calc(var(--mw)*.099);
+  filter:drop-shadow(0 calc(.018 * var(--mw)) calc(.016 * var(--mw)) #03061cbf); transform-origin:50% 59%; }
+.m-cabinet::before { content:''; position:absolute; inset:89% -9% -6%; background:radial-gradient(ellipse closest-side,#000111 25%,transparent); z-index:-1; }
+.m-box { display:block; position:absolute; inset:0; width:100%; height:100%; }
+.m-notes { position:absolute; left:0; top:-17.857143%; width:100%; height:121.031746%; }
+.m-glass { position:absolute; left:14.2%; top:28.5%; width:69.6%; height:21.7%; border-radius:2.8%/13%; overflow:hidden; }
+.m-amount,#card.cashShow #cardPay { display:block; position:absolute; inset:0; width:100%; height:100%; animation:none; }
+.m-digits { position:absolute; inset:0; width:100%; height:100%; }
+.m-read { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.m-lamp { position:absolute; left:86.6%; top:33.1%; width:7.6%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(closest-side,#ffffb3,#98ff5588 36%,transparent); mix-blend-mode:screen; }
+.m-info,.m-result { font-size:max(12px,.86em); letter-spacing:.035em; margin-top:.72em; }
+.m-info:empty,.m-result:empty { display:none; }
+.m-stat,.m-cost { white-space:pre; }
+.m-stat + .m-stat { padding-left:.8em; border-left:1px solid #e5b67699; }
+.m-result { color:#f8d79a; font-size:max(13px,.92em); margin-top:.48em; }
+.m-continue { font-size:max(11px,.68em); margin-top:1.05em; color:#e4e8ff; letter-spacing:.14em; }
+.m-mini { position:fixed; transform:translate(-50%,-50%); z-index:23; width:var(--mw); }
+.m-mini::before { content:''; position:absolute; z-index:-1; inset:-25% -24%; background:radial-gradient(ellipse closest-side,#04081fe0 55%,transparent); }
+.m-mini:not(.m-slim) .m-cabinet { margin-top:calc(var(--mw)*.108); }
+.m-spin-label { text-shadow:0 2px 1px #060918,0 0 .2em #010317; letter-spacing:.07em; font-size:max(14px,1.36em); color:#fff2bd; }
+.m-slim { padding:.28em .3em .48em; --inset:calc(var(--mw)*.067); border:var(--inset) solid transparent;
+  border-image:var(--plate9) 150 fill / var(--inset) stretch; }
+.m-flat { aspect-ratio:5.5; margin:0; width:100%; filter:none; }
+.m-flat::before { display:none; }
+.m-flat .m-glass { inset:0; width:100%; height:100%; overflow:visible; }
+.m-slim .m-spin-label { font-size:max(11px,1.13em); }
+@media (min-aspect-ratio:19/10) { .m-scene { left:-3vw } }
+@media (max-aspect-ratio:11/10) {
+  #card.cashShow.full { --mw:min(71vh,89vw); }
+  .m-scene { left:0; }
+  .m-kicker { letter-spacing:.04em; }
+  .m-kicker::before,.m-kicker::after { width:.92em; }
+}
+@media (max-aspect-ratio:4/5) {
+  .m-scene { top:5vh; }
+  .m-scene::before { top:calc(50% + var(--mw)*.195); }
+  .m-kicker { margin-bottom:.45em; }
+  .m-title { margin-bottom:.35em; }
+  .m-info { margin-top:1.35em; }
+  .m-continue { margin-top:1.65em; }
+}
+@media (max-height:460px) and (orientation:landscape) {
+  #card.cashShow.full { --mw:min(65vh,61vw); }
+  .m-continue,.m-result,.m-info { margin-top:.4em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .m-scene { animation:m-deliver .28s cubic-bezier(.2,.9,.32,1.1) both; }
+  .m-mini .m-cabinet { animation:m-deliver .16s ease-out backwards; }
+  .m-paid:not(.m-flat) .m-glass::after { content:''; position:absolute; inset:0;
+    background:linear-gradient(115deg,transparent 36%,#fff6d95c 49%,transparent 61%); animation:m-glint .49s ease-out both; }
+}
+@keyframes m-glint { from { transform:translateX(-100%); } to { transform:translateX(100%); } }
+@keyframes m-deliver { from { opacity:0; transform:translateY(5%) scale(.9); } to { opacity:1; transform:none; } }
+body:has(#card.cashShow.rise:not([hidden])) #stage > :is(#logo,#hud,#side,#board,#ledge) {opacity:.48}
+body:has(#card.cashShow.rise:not([hidden])) #stage #hud,
+body:has(#card.cashShow.rise:not([hidden])) #stage #bonusBox {opacity:0}
+#card.cashShow.rise.full {
+  --mw:min(73vh,69vw); --shine:#ffdc92; --shade:24,16,9; --metal:none; --steel:none;
+  background:linear-gradient(0deg,rgba(3,6,16,.92),rgba(var(--shade),.64) 43%,rgba(2,4,12,.86));
+}
+#card.cashShow.rise.full[data-tier="1"] {--shine:#94d6ff; --shade:7,23,48; --metal:sepia(.3) hue-rotate(157deg) saturate(1.35) brightness(1.17); --steel:saturate(.65) hue-rotate(160deg) brightness(1.12)}
+#card.cashShow.rise.full[data-tier="2"] {--shine:#69ffcf; --shade:0,39,35; --metal:hue-rotate(112deg) saturate(1.2) brightness(1.09); --steel:hue-rotate(115deg) saturate(.84) brightness(1.08)}
+#card.cashShow.rise.full[data-tier="3"] {--shine:#ffda65; --shade:48,28,4; --metal:saturate(1.28) brightness(1.14); --steel:saturate(1.18) brightness(1.12)}
+#card.cashShow.rise.full[data-tier="4"] {--shine:#ffa357; --shade:55,11,5; --metal:hue-rotate(-24deg) saturate(1.6) brightness(1.21); --steel:hue-rotate(-23deg) saturate(1.36) brightness(1.16)}
+#card.cashShow.rise.full[data-tier="5"] {--shine:#fffce1; --shade:40,26,5; --metal:saturate(.25) brightness(1.52); --steel:saturate(.48) brightness(1.36)}
+#card.rise .m-scene {left:0;top:0;animation:none}
+#card.rise .m-scene::before {display:none}
+#card.rise .m-title {height:calc(var(--mw)*.145); margin:.12em 0 .18em; transform-origin:50% 55%;color:var(--shine);}
+#card.rise .m-title>.gd {filter:var(--metal)}
+#card.rise .m-digits {filter:var(--metal);transform-origin:50% 50%}
+#card.rise .m-box {filter:var(--steel)}
+#card.rise .m-cabinet {filter:drop-shadow(0 calc(var(--mw)*.028) calc(var(--mw)*.03) #010411da)}
+#card.rise .m-cabinet::before {bottom:-10%;top:86%; background:radial-gradient(ellipse closest-side,#030617ec,#03071d00)}
+#card.rise .m-cabinet::after {content:'';position:absolute;inset:0;border-radius:14%;pointer-events:none;mix-blend-mode:screen;opacity:0;background:linear-gradient(114deg,transparent 36%,#fff7d9 51%,transparent 63%);background-size:300% 100%}
+#card.rise .m-cabinet.shine::after {animation:riseSweep .53s ease-out both;}
+@keyframes riseSweep {0%{background-position:100% 0;opacity:0}30%{opacity:.36}100%{background-position:0 0;opacity:0}}
+#card.rise .m-kicker {color:#fff6dd;font-size:max(12px,.83em);letter-spacing:.1em}
+#card.rise .m-kicker::before {background:linear-gradient(90deg,transparent,var(--shine))}
+#card.rise .m-kicker::after {background:linear-gradient(-90deg,transparent,var(--shine))}
+#card.rise .m-continue {opacity:0; margin-top:.7em}
+#card.rise.m-done .m-continue {opacity:1}
+#card.rise .m-info {margin-top:.55em}
+.rise-field {position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#card.rise .m-curtain {position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2;
+  background:radial-gradient(ellipse closest-side at center,var(--shine),transparent);mix-blend-mode:screen}
+#card.rise .m-cabinet .m-glass{z-index:1}
+#card.rise .m-glass::before {content:'';position:absolute;inset:0;box-shadow:inset 0 0 .54em #0009;pointer-events:none}
+#card.rise .m-title,#card.rise .m-cabinet,#card.rise .m-digits {will-change:transform}
+#card.rise.dry .m-title {color:#ffda97}
+@media(max-aspect-ratio: 1/1){
+  #card.cashShow.rise.full {--mw:min(91vw,69vh)}
+  #card.rise .m-title{margin:.28em 0 .4em}
+  #card.rise .m-info {margin-top:1.1em}
+  #card.rise .m-kicker{letter-spacing:.045em}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #card.cashShow.rise.full {--mw:min(66vh,60vw)}
+  #card.rise .m-title {margin:0}
+  #card.rise .m-info,#card.rise .m-continue,#card.rise .m-result{margin-top:.28em}
+}
+@media(prefers-reduced-motion:reduce){#card.rise *{animation:none!important}}
+#card.rise .m-cabinet {transform-origin:50% 88%}
+#card.rise .m-ejection {position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:min(100vw,calc(var(--mw)*3.2));height:min(100vh,calc(var(--mw)*1.88));
+  z-index:4;pointer-events:none}
+#card.rise :is(.m-continue,.m-info,.m-result) {z-index:5;text-shadow:0 1px 3px #000,0 2px 9px #080b1d}

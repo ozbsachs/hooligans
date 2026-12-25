@@ -1,4 +1,5 @@
-// Tailwind Post. A D major courier call: D F# A B A.
+// Tailwind Post. Small code-made cues only: reel start and thuds, whirs, tease pulses, trigger and stamp hits, meter calls,
+// the small-win chime. The music bed and the whole win show (win loop, count, tier stingers, max win) are files, see mix.js.
 // Live and movie playback dispatch the same score, using seconds on the audio clock.
 (function(TP) {
   'use strict';
@@ -9,7 +10,9 @@
   const hz = n => 440 * Math.pow(2,(n-69)/12);
   const score = [];
   let context, instrument, muted = false, launched = false, origin, lastTime=0;
-  let songStart, subdivision=0, phase, previous=-1, played, nextTick, count, chime;
+  let phase, previous=-1, played, nextTick, count, chime;
+  let synthMaster;
+  function volume(){ if(synthMaster&&context&&!muted) synthMaster.gain.setTargetAtTime(.82*TP.vol,context.currentTime,.02); if(TP.mix) TP.mix.volume(); }
   let whir, pulse, heartbeat, seenReels, lastSound=true, resumePending=false;
 
   // Every source has its own attack, release and stop. No perpetual sources or timers.
@@ -20,9 +23,10 @@
     limiter.ratio.value=8;
     limiter.attack.value=.003;
     limiter.release.value=.12;
-    master.gain.value=.82;
+    master.gain.value=.82*(TP.vol==null?1:TP.vol);
+    synthMaster=master;
     bus.connect(limiter).connect(master).connect(ac.destination);
-    const noise=ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const noise=ac.createBuffer(1, 2*ac.sampleRate, ac.sampleRate);
     const data=noise.getChannelData(0);
     let seed=7927;
     for (let i=0;i<data.length;i++) {
@@ -31,7 +35,7 @@
     }
     return function voice(t,type,freq,end,duration,level,pan,attack) {
       if(type==='mute') {
-        master.gain.setTargetAtTime(freq?0:.82,t,.006);
+        master.gain.setTargetAtTime(freq?0:.82*(TP.vol==null?1:TP.vol),t,.006);
         return;
       }
       const gain=ac.createGain();
@@ -60,9 +64,10 @@
         stereo.pan.value=Math.max(-1,Math.min(1,pan));
         gain.connect(stereo).connect(bus);
       } else gain.connect(bus);
-      if(type==='noise') source.start(t,(t*17%1)*(1-duration));
+      if(type==='noise') source.start(t,(t*17%1)*Math.max(0,source.buffer.duration-duration));
       else source.start(t);
       source.stop(t+duration+.002);
+      if (!capture) TP.mix?.trackSpinVoice?.(source, gain, t);
     };
   }
   function send(...event) {
@@ -96,7 +101,7 @@
   // v9 F3: Night Mail build. The mood is written by game.js each frame: sup (Super Night Mail),
   // tens (0-3, rises over the last 3 free spins), beat/sting counters fire one-shot cues.
   const mood=()=>TP.mood||(TP.mood={sup:false,tens:0,beat:0,beatTier:0,sting:0});
-  let seenBeat=0, seenSting=0;
+  let seenBeat=0, seenSting=0, seenTens=0;
   function stampHit(t,i,sup,pan,n) {
     // a stamp thud of its own: wooden knock + paper slap, pitch climbing with the stamp count
     const up=Math.pow(2,Math.min(8,n)/24);
@@ -125,13 +130,6 @@
     thud(t+.5,.17);
     voice(t+.5,'noise',4800,200,.7,.09,0,.002);
   }
-  function cue(t) {
-    launched=true;
-    songStart=t+.09;
-    subdivision=0;
-    hook.forEach((note,i)=>brass(t+steps[i]*.143,note+12,.085,i===4?.72:.35,(i-2)*.14));
-    thud(t+.715,.095);
-  }
   function unlock() {
     if(silent || capture) return;
     try {
@@ -140,6 +138,7 @@
         if(!AC) return;
         context=new AC({latencyHint:'interactive'});
         instrument=synth(context);
+        if(TP.mix) TP.mix.attach(context);
       }
       if(context.state!=='running' && !resumePending){
         resumePending=true;
@@ -152,55 +151,8 @@
     if(muted===next || silent) return;
     muted=next;
     if(capture || context) send(capture?lastTime:context.currentTime,'mute',next);
+    if(TP.mix) TP.mix.mute(next);
     if(!next && !capture) unlock();
-  }
-
-  // 144 BPM. Off-beat strums, alternating bass, brush hats, a call and response.
-  function music(t,f) {
-    const step=beat/4;
-    if(songStart+step*subdivision<t-.09) subdivision=Math.ceil((t-songStart)/step);
-    while(songStart+step*subdivision<t+.09){
-      const at=Math.max(t,songStart+step*subdivision);
-      const bar=Math.floor(subdivision/16)%8, k=subdivision++%16;
-      const hidden=f.mode==='hidden', night=f.mode==='fs';
-      const root=(hidden?[35,35,31,33,35,31,28,33]:[38,33,35,31,38,35,31,33])[bar];
-      const gain=f.splash?.75:['win','trigger','outro','reveal'].includes(f.phase)?.36:.72;
-      if(k===0 || k===6 || k===8 || k===14) {
-        const p=hz(root+(k===6?12:k===14?7:0));
-        voice(at,'triangle',p,p,.26,.063*gain,-.10);
-      }
-      if(k===0 || k===8 || (night && k===10)) voice(at,'sine',118,50,.154,.058*gain);
-      if(k===4 || k===12) voice(at,'noise',2800,1150,.136,.039*gain,.20);
-      if(k%4===2 || (night && k%4===0)) voice(at,'noise',8500,5200,.062,.024*gain,-.33);
-      if(k===2 || k===10 || k===13) {
-        const minor=root===35||root===28;
-        [minor?3:4,7].forEach((n,i)=>{
-          const p=hz(root+24+n);
-          voice(at+i*.012,'triangle',p,p,.145,.022*gain,i?.28:-.37);
-        });
-      }
-      const m=mood(), tens=night?m.tens||0:0;
-      if(tens) {
-        // the last three spins: the bed leans forward (kick on every beat, eighth hats, a rising pedal)
-        if(k%4===0) voice(at,'sine',126,48,.14,.03+.016*tens);
-        if(k%2===1) voice(at,'noise',9000,6200,.04,.012+.007*tens,.3);
-        if(tens>=2 && k%4===2) voice(at,'noise',3000,1300,.09,.02*tens,.1);
-        if(tens>=3 && (k===0||k===8)) { const p=hz(root+12+(subdivision>>4)%3*2); voice(at,'triangle',p,p*1.05,.5,.034,0,.02); }
-      }
-      if(night && m.sup) {
-        if(k===0) voice(at,'sawtooth',hz(root-12),hz(root-12),.52,.02*gain,0,.04);
-        if(k===10) { const p=hz(root+19); voice(at,'sawtooth',p,p*.99,.16,.013*gain,.25,.006); }
-      }
-      if(bar===0 || bar===4 || bar===7) {
-        const i=[0,2,4,7,10].indexOf(k);
-        if(i>=0){
-          const melody=bar===7?[71,69,66,64,62]:hook;
-          const p=hz(melody[i]+(night?12:0));
-          voice(at,'triangle',p,p,i===4?.5:.29,.037*gain,.19,.011);
-          voice(at+.078,'sine',2*p,2*p,.21,.010*gain,-.25);
-        }
-      }
-    }
   }
 
   function start(f,t) {
@@ -270,6 +222,8 @@
     }
   }
   function award(f,t,rate) {
+    // Tiered wins and the bonus total are the shared win pack (mix.js). Only small wins, triggers and retriggers are code cues.
+    if(f.phase==='win'||f.phase==='outro'||(f.phase==='trigger'&&f.duration>2000)){count=f.count||0;return;}   // seller pass: win sounds are files (mix.js + the bells director in game.js)
     const tier=Math.max(0, tiers.indexOf(f.tier));
     const level=f.phase==='outro'?3:f.phase==='trigger'?2:f.phase==='retrigger'?1:tier;
     const notes=level===0?[69,74]:level===1?[62,66,69,74]:
@@ -304,8 +258,21 @@
     }
     count=f.count||0;
   }
+  function cutSpin() {
+    TP.mix?.cutSpin?.();
+    phase = seenReels = undefined;
+    previous = -1;
+    played = new Set();
+    nextTick = -1;
+    count = chime = 0;
+    // Discard any unrendered meter event from the just-completed turn.
+    const m = mood();
+    seenBeat = m.beat;
+    seenTens = m.tens || 0;
+    seenSting = m.sting;
+  }
   function frame(f) {
-    if(silent) return;
+    if(silent || f.silentSettle) return;
     if(origin===undefined) origin=f.now;
     const t=capture?Math.max(0,(f.now-origin)/1000):context?context.currentTime+.009:0;
     lastTime=t;
@@ -314,24 +281,32 @@
       mute(!lastSound);
     }
     if(muted || (!capture && (!context || context.state!=='running'))) return;
-    if(!launched) cue(t);
-    music(t,f);
     const rate=Math.max(1,f.rate||1);
     {
       const m=mood();
       if(m.sting!==seenSting){seenSting=m.sting;if(m.sting&&m.sup)superSting(t);}
+      if((m.tens||0)!==seenTens){
+        // the last three Night Mail spins: a code-made riser under the bed (the bed itself opens its filter and leans forward in mix.js)
+        if((m.tens||0)>seenTens){
+          voice(t,'noise',300,6500,1.3,.07,0,.95);
+          voice(t,'sawtooth',hz(50+4*m.tens),hz(62+4*m.tens),1.3,.022,0,.9);
+        }
+        seenTens=m.tens||0;
+      }
       if(m.beat!==seenBeat){seenBeat=m.beat;if(m.beat&&m.beatTier)tierRise(t+.2,m.beatTier-1,m.sup);}
     }
     if(f.phase!==phase || f.t<previous || (phase==='spin'&&f.reels!==seenReels)){
       phase=f.phase;
       start(f,t);
+      if(TP.mix) TP.mix.sceneStart(f,t);
     }
+    if(TP.mix) TP.mix.frame(f,t);
     switch(phase){
       case 'spin': spin(f,t,rate);break;
       case 'trigger':case 'win':case 'outro':case 'retrigger':award(f,t,rate);break;
       case 'drop':
         (f.drops||[]).forEach((_,i)=>{
-          if(f.t>=580+i*220 && !played.has(i)){
+          if(f.t>=((f.land&&f.land[i]!=null)?f.land[i]:580+i*220) && !played.has(i)){
             played.add(i);
             const pan=(i-1)*.27;
             stampHit(t,i,mood().sup,pan,(mood().chips||0)+i);
@@ -388,5 +363,5 @@
       chunks.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))));
     return chunks.join('');
   }
-  TP.audio={unlock,mute,frame,export:render};
+  TP.audio={unlock,mute,volume,frame,cutSpin,export:render};
 })(window.TP=window.TP||{});

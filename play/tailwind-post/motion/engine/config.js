@@ -1,4 +1,4 @@
-/* Tailwind Post. Rules, presentation and production reel weights (math v1, see math/MATH-SHEET.md). */
+/* Tailwind Post · math v2 display rules, labels and animation timing. */
 (function (root) {
   const CFG = {
     names: {
@@ -22,14 +22,14 @@
     },
     stage: { land: [1920, 1080], port: [1080, 1920] },
 
-    startBalance: 1000000,
-    bets: [0.20, 0.40, 1, 2, 4, 10, 20, 50, 100],
-    defaultBet: 2,           // index into bets (1.00)
+    bets: [],
+
+
     lines: 20,
     anteCost: 3,             // ante on: bet costs 3x; Night Mail about 1 in 100, richer reels, more Locked Hold
     buyCost: 100,            // bonus buy price in x bet (disabled while ante is on)
-    buyFourScatterChance: 0.07,
-    bigWinX: 20, megaWinX: 50, popWinX: 5, epicWinX: 100, maxWinX: 5000,
+
+    bigWinX: 20, megaWinX: 50, popWinX: 5, epicWinX: 100, maxWinX: 5000, specialWinX: 250, stampWinX: 1000,
 
     // 20 fixed paylines, row index (0 = top) for reels 1..5
     paylines: [
@@ -41,7 +41,7 @@
     ],
 
     symbols: ['h1','h2','h3','h4','h5','l1','l2','l3','l4','l5','wild','scatter','hidden'],
-    symbolLabels: { h1:'AIRSHIP', h2:'GOGGLES', h3:'COMPASS', h4:'SATCHEL', h5:'PARCEL', l1:'A', l2:'K', l3:'Q', l4:'J', l5:'10', wild:'WILD', scatter:'SCATTER', hidden:'???' },
+    symbolLabels: { h1:'AIRSHIP', h2:'GOGGLES', h3:'COMPASS', h4:'SATCHEL', h5:'PARCEL', l1:'A', l2:'K', l3:'Q', l4:'J', l5:'10', wild:'WILD', scatter:'SCATTER', hidden:'LOCKED PARCEL' },
     // pays for 3 / 4 / 5 of a kind, in multiples of the LINE bet (total bet / 20)
     pays: {
       h1: [65, 260, 4000], h2: [52, 195, 780], h3: [39, 130, 520], h4: [26, 104, 390], h5: [26, 78, 325],
@@ -52,49 +52,49 @@
 
     freeSpins: { spins: 10, retrigger: 2, scattersToTrigger: 3,
       tiers: [2,3,5,10], checkpoints: [3,6,9],
-      dropCountWeights: [0.94, 0.035, 0.025],     // 1, 2, 3 parcels per spin
-      tierWeights: [0.82, 0.14, 0.034, 0.006],     // drawn tier before the route minimum applies
+
+
       minAwardX: 0,
       rule: 'Each spin drops 1–3 wilds. Stamps add on each winning line. At 3, 6 and 9 stamps, raise the minimum stamp and gain two spins.' },
     hiddenBonus: { spins: 8, minAwardX: 30,       // Locked Hold always pays at least 30x bet
       rule: 'Wilds lock at x1 and gain +1 each following spin. Their values add on each winning line. Pays at least 30x.' },
 
-    // Base wilds on reels 2–4, hidden on 1/3/5. Night Mail wilds come only from parcels.
-    // order of weights: h1 h2 h3 h4 h5 l1 l2 l3 l4 l5 wild scatter hidden
-    strips: {
-      // Base: wilds on reels 2-4, hidden parcels on 1/3/5, at most one ticket and one parcel per reel.
-      base: [
-        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 0, 2, 0.99],
-        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 3, 2, 0],
-        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 3, 2, 0.99],
-        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 3, 2, 0],
-        [3, 4, 5, 6.5, 8, 12, 12, 13, 13, 13, 0, 2, 0.99]
-      ],
-      // Priority Dispatch (ante, 3x price): highs x3, wilds 10.7 on reels 2-4, more tickets and parcels.
-      ante: [
-        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 0, 4.29, 3.37],
-        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 10.7, 4.29, 0],
-        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 10.7, 4.29, 3.37],
-        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 10.7, 4.29, 0],
-        [9, 12, 15, 19.5, 24, 12, 12, 13, 13, 13, 0, 4.29, 3.37]
-      ],
-      // Night Mail: no wilds, tickets or parcels on the reels; wilds come only from the airship drops.
-      fs: [
-        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0],
-        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0],
-        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0],
-        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0],
-        [0.7, 0.6, 0.8, 1, 1.2, 2, 3, 5, 7, 9, 0, 0, 0]
-      ],
-      // Locked Hold: wilds lock and earn +1x each later spin.
-      hidden: [
-        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0],
-        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0],
-        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0],
-        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0],
-        [1.5, 2, 3, 4, 5, 5, 7, 10, 13, 16, 2.6, 0, 0]
-      ]
-    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // All timings in ms; speed in reel cells per second. turbo = half, super = reels stop together.
     timings: {

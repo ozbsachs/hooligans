@@ -1,10 +1,10 @@
 // Hooligans Studios house ident for Tailwind Post (Stake build), copied from AFTERHOURS js/loader.js with AHLoader -> HLoader, ah:shown -> hld:shown.
 // game.js (patched by build-stake.js) drives it: HLoader.prog(0..1) fills the bar from the asset loading, HLoader.logo(url)
 // swaps in the logo art, HLoader.done() says the game is set up; the ident then fades (never before the reveal has played, ~1.55 s) and
-// fires 'hld:shown', which is when the splash cards pop in. QA links (?debug ?seed ?nosplash ?splash ?noident) skip it, so the tests run as before.
+// hld:shown marks completion of the studio ident.
 (function () {
   var L = document.getElementById('hld'); if (!L) return;
-  var Q = new URLSearchParams(location.search);
+
   var now = function () { return performance.now(); };
   var gone = false, t0 = 0, ready = false, shown = 0, slow = false, start = now();
   var fill = L.querySelector('.hld-fill'), say = L.querySelector('.hld-say');
@@ -26,7 +26,7 @@
     fail: function (msg) { if (say) say.textContent = msg; },
     hide: hide
   };
-  if (['debug', 'seed', 'nosplash', 'splash', 'noident'].some(function (k) { return Q.has(k); })) { gone = true; L.parentNode.removeChild(L); return; }
+
   // wait for the page to settle (no frame gap over 100 ms for 250 ms, at most 0.7 s) so the first paint of the game behind does not eat the sweep
   function calm(cb) { var t = now(), last = t, from = t; (function f() { var n = now(); if (n - last > 100) from = n; last = n;
     if (n - from >= 250 || n - t >= 700) cb(); else requestAnimationFrame(f); })(); }

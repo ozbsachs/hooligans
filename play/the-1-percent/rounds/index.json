@@ -1,0 +1,1 @@
+{"modes":{"BASE":{"cost":1,"chunks":200},"TIP":{"cost":3,"chunks":200},"BULL":{"cost":50,"chunks":20},"T1":{"cost":100,"chunks":20},"T2":{"cost":200,"chunks":20},"BAILOUT":{"cost":1000,"chunks":20}}}

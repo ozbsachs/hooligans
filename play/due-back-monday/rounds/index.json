@@ -1,0 +1,1 @@
+{"modes":{"BASE":{"cost":1,"chunks":200},"ANTE":{"cost":3,"chunks":200},"SLAM":{"cost":200,"chunks":20},"MAX":{"cost":1000,"chunks":20},"BONUS":{"cost":100,"chunks":20},"SUPER":{"cost":250,"chunks":20}}}

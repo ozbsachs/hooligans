@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12101C">
+<title>No Extradition</title>
+<link rel="preload" as="image" href="./assets/ident/hooligans.webp" fetchpriority="high">
+<link rel="icon" type="image/png" href="./assets/ui/icon.png">
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="hud"></div>
+
+<!-- The studio ident: a spray can paints the name while the game loads. It is in the page so it shows before any script; hud.loading() drives it, game.css (section 3) moves it. -->
+<div id="ident" role="status" aria-live="polite" aria-label="Loading" data-slow="Slow connection. Press to try again.">
+  <div class="id-in">
+    <div class="id-logo">
+      <img class="id-ghost" src="./assets/ident/hooligans.webp" alt="" draggable="false">
+      <div class="id-strip id-t"><div class="id-win"><div class="id-cnt"><img src="./assets/ident/hooligans.webp" alt="Hooligans Studios" draggable="false" fetchpriority="high"></div></div></div>
+      <div class="id-strip id-b"><div class="id-win"><div class="id-cnt"><img src="./assets/ident/hooligans.webp" alt="" draggable="false"></div></div></div>
+      <div class="id-c1" aria-hidden="true"><div class="id-c2"><div class="id-c3"><div class="id-mist"></div><div class="id-c4">
+        <svg class="id-can" viewBox="0 0 120 170" aria-hidden="true">
+          <defs>
+            <linearGradient id="idBody" x1="0" x2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset=".22" stop-color="#ffd23f"/><stop offset=".42" stop-color="#ffb627"/><stop offset=".8" stop-color="#f06a12"/><stop offset="1" stop-color="#b8460a"/></linearGradient>
+            <linearGradient id="idMetal" x1="0" x2="1"><stop offset="0" stop-color="#8d97a3"/><stop offset=".3" stop-color="#eef2f6"/><stop offset=".6" stop-color="#b9c2cc"/><stop offset="1" stop-color="#5f6873"/></linearGradient>
+            <linearGradient id="idCone" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path class="id-cone" d="M33 37 L-6 122 Q6 142 26 136 L36 40 Z" fill="url(#idCone)"/>
+          <g transform="translate(70 92) rotate(-28)">
+            <rect x="-6" y="-70" width="12" height="11" rx="2.5" fill="#f4f1ea" stroke="#1b1420" stroke-width="2.5"/>
+            <circle cx="-6" cy="-64.5" r="2.2" fill="#1b1420"/>
+            <path d="M-17 -59 H17 L22 -46 H-22 Z" fill="url(#idMetal)" stroke="#1b1420" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M-22 -46 Q-22 -50 -18 -50 H18 Q22 -50 22 -46 V52 Q22 58 16 58 H-16 Q-22 58 -22 52 Z" fill="url(#idBody)" stroke="#1b1420" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="-22" y="-20" width="44" height="34" fill="#1b2a3a"/>
+            <path d="M-15 2 Q-9 -10 -2 -3 Q4 3 9 -6 Q12 -11 16 -9" fill="none" stroke="#3be3ff" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M-15 9 Q-8 3 -1 8 Q6 12 15 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+            <path d="M-22 -20 H22 M-22 14 H22" stroke="#1b1420" stroke-width="2.5"/>
+            <rect x="-15" y="-44" width="5" height="96" rx="2.5" fill="#fff" opacity=".42"/>
+            <path d="M-22 50 H22" stroke="#1b1420" stroke-width="2" opacity=".5"/>
+          </g>
+        </svg>
+      </div></div></div></div>
+    </div>
+    <div class="id-bar" aria-hidden="true"><div class="id-fill"></div></div>
+    <p class="id-say">Loading</p>
+    <i class="id-wait"></i><i class="id-hold"></i><i class="id-slow"></i>
+  </div>
+</div>
+<script src="demo-rounds.js?v=1" data-start="100000"></script><script type="module" src="./game.js"></script>
+</body>
+</html>

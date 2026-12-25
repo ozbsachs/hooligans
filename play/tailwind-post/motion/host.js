@@ -73,7 +73,7 @@
     // each returning to rest before its event ends, even on the shortest drop.
     if(!f.reduce){
       const main=id==='main', drop=main&&f.phase==='drop', held=main&&f.phase==='interest';
-      const key=drop?f.t-580:held?f.t-450:Infinity;
+      const key=drop?f.t-(f.land&&f.land[0]!=null?f.land[0]:580):held?f.t-450:Infinity;
       if(drop||held){
         const look=hump(-433,-191,38,key),hit=hump(-77,57,309,key);
         v.nod+=5.7*look-5.1*hit;v.lean-=3.6*hump(-344,-55,284,key);
@@ -250,8 +250,16 @@
     function layer(im){
       if(!im)return;
       const y1=ground*im.height;
-      c.drawImage(im,0,0,im.width,y1,x,y,w,foot-y+.55/(sc||1));
-      c.drawImage(im,0,y1,im.width,im.height-y1,x,foot,w,y+h-foot);
+      const paint=g=>{
+        g.drawImage(im,0,0,im.width,y1,x,y,w,foot-y+.55/(sc||1));
+        g.drawImage(im,0,y1,im.width,im.height-y1,x,foot,w,y+h-foot);
+      };
+      if(!TP.porchPaint)return paint(c);
+      // All six registered near sheets have fully clear pixels down to
+      // at least 87% of image height. Leave ample room for edge sampling.
+      const dock=im===near;
+      const inset=dock&&im.width===W&&im.height===H?.8*(foot-y):0;
+      TP.porchPaint(c,dock?'dock':'porch',prefix+':'+foot,x,y+inset,w,h-inset,paint);
     }
     layer(mid);if(!mid)return layer(near);
     c.save();c.translate(x,y);c.scale(w/W,sceneH/H);

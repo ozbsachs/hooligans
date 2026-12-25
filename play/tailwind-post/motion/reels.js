@@ -76,12 +76,16 @@
     g.fillStyle=r;g.fillRect(0,0,128,128);
     return discs[key]=c;
   }
-  const STAG=70;
-  // Line win (v10 H1): a damped spring to ~1.21x, settling at ~1.16x, then a slow breathe. Staggered along the line by STAG.
-  function linePop(age){
-    const sp=1-Math.exp(-age/110)*Math.cos(age*.021),hold=clamp((age-420)/160);
-    const wave=hold*Math.sin((age-420)*.011);
-    return [1+.17*sp+.018*wave,.8*sp-.1+.12*wave];
+
+  const arrival=new Float64Array(20),order=new Int8Array(20);
+  TP.deliveryTimes=function(cells){
+    const n=cells.length,step=Math.min(220,1300/Math.max(1,n-1));
+    return {first:250,step,slam:250+step*Math.max(0,n-1)+480};
+  };
+  function linePop(age,band){
+    const lift=ease(age/78)*(1-smooth((age-78)/185));
+    const rest=smooth((age-78)/185)*(1-smooth((age-425)/160));
+    return [1+(band>=2?.26:.19)*lift+.04*rest,lift];
   }
   // Ticket celebration: bounce, a few degrees of wiggle, held light.
   function ticketPop(age){
@@ -90,7 +94,7 @@
       6*rad*Math.sin(age*.03)*Math.exp(-age/650),rise-.4*fall];
   }
   // Feature trigger: a hard pop with overshoot, then a strong pulse and rock.
-  const TRIG=1380,TSTAG=90;
+  const TRIG=1380;
   function trigPop(age){
     if(age<0)return [1,0];
     const a=clamp(age/180),b=1.9,back=1+(b+1)*(a-1)**3+b*(a-1)**2; // easeOutBack
@@ -98,19 +102,7 @@
     const d=age-180;
     return [1.175+.045*Math.exp(-d/120)+.025*Math.sin(d*.0155),(.045*Math.sin(d*.012))+.02*Math.exp(-d/200)];
   }
-  // Brass ray burst and the BONUS! ribbon are drawn once and cached.
-  let rayArt=null,tagArt=null;
-  function rayBurst(){
-    if(rayArt)return rayArt;
-    const S=256,c=sheet(S),g=c.getContext('2d'),n=14,h=S/2;
-    const r=g.createRadialGradient(0,0,S*.05,0,0,h);   // v13: centred on the burst (the context is translated before the fill)
-    r.addColorStop(0,'rgba(255,244,180,.9)');r.addColorStop(.45,'rgba(255,206,96,.5)');r.addColorStop(.8,'rgba(255,170,60,.12)');r.addColorStop(1,'rgba(255,150,40,0)');
-    g.fillStyle=r;g.translate(h,h);
-    for(let i=0;i<n;i++){
-      g.beginPath();g.moveTo(0,0);g.arc(0,0,h,i*tau/n-tau/n*.27,i*tau/n+tau/n*.27);g.closePath();g.fill();
-    }
-    return rayArt=c;
-  }
+  let tagArt=null;
   function bonusTag(){
     if(tagArt)return tagArt;
     const W=384,H=112,c=sheet(W,H),g=c.getContext('2d');
@@ -145,6 +137,35 @@
     const c=document.createElement('canvas');
     c.width=w; c.height=h;
     return c;
+  }
+
+  // Display copies. Chrome rebuilds mipmaps for a canvas source on every smoothed draw, so every canvas layer is drawn from a
+  // lazily built copy at its on-screen size (bilinear, 'low'). Masters and all 512 registration geometry stay untouched.
+  const BUCKETS=[128,192,256,384],copies=new Map();
+  let DPX=1,SB=0;   // device scale of the context (read once per entry point) and the bucket of the sprite being drawn
+  const readScale=g=>{const m=g.getTransform();DPX=Math.hypot(m.a,m.b)||1;};
+  function scaled(im,sx){
+    const w=Math.max(1,Math.round(im.width*sx)),h=Math.max(1,Math.round(im.height*sx));
+    let cur=im;
+    while(cur.width>w*2||cur.height>h*2){   // halve in steps with high quality until within 2x, then the final step
+      const c=sheet(Math.max(w,Math.ceil(cur.width/2)),Math.max(h,Math.ceil(cur.height/2))),k=c.getContext('2d');
+      k.imageSmoothingQuality='high';k.drawImage(cur,0,0,c.width,c.height);cur=c;
+    }
+    const c=sheet(w,h),k=c.getContext('2d');k.imageSmoothingQuality='high';k.drawImage(cur,0,0,w,h);return c;
+  }
+  function copyOf(im,S,sx){
+    let m=copies.get(im);if(!m)copies.set(im,m={});
+    return m[S]||(m[S]=scaled(im,sx));
+  }
+  // canvas draw with an optional source rect in 512 space (null = whole layer)
+  function drawLayer(g,im,sx,sy,sw,sh,dx,dy,dw,dh){
+    if(SB&&im.getContext){
+      const S=SB,r=S/512,c=copyOf(im,S,r),q=g.imageSmoothingQuality;
+      g.imageSmoothingQuality='low';
+      if(sw==null)g.drawImage(c,0,0,512,512);else g.drawImage(c,sx*r,sy*r,sw*r,sh*r,dx,dy,dw,dh);
+      g.imageSmoothingQuality=q;return;
+    }
+    if(sw==null)g.drawImage(im,0,0,512,512);else g.drawImage(im,sx,sy,sw,sh,dx,dy,dw,dh);
   }
 
   // All cuts are made once in registration space. No getImageData, CSS filters,
@@ -293,7 +314,7 @@
   function pivot(g,x,y,angle,sx=1,sy=sx){
     g.translate(x,y);g.rotate(angle*rad);g.scale(sx,sy);g.translate(-x,-y);
   }
-  function draw(g,im){if(im)g.drawImage(im,0,0,512,512);}
+  function draw(g,im){if(im)drawLayer(g,im);}
   function part(g,im,x,y,angle,sx=1,sy=sx,dx=0,dy=0){
     g.save();g.translate(dx,dy);pivot(g,x,y,angle,sx,sy);draw(g,im);g.restore();
   }
@@ -317,10 +338,12 @@
       const level=Math.round(amount);
       if(!level){draw(g,im);return;}
       const k=bend.first+level+3;
-      // Match Chromium's filtered WebP draw on canvas-to-canvas downscales.
-      // sprite() restores the caller's setting after this one glyph.
-      g.imageSmoothingQuality='high';
-      g.drawImage(bend.atlas,(k%8)*256,(k>>3)*256,256,256,0,0,512,512);
+      // cells are 256: below that, draw a display copy of the whole atlas at S/256 with the bilinear 'low' path
+      const S=SB,q=g.imageSmoothingQuality;
+      g.imageSmoothingQuality='low';
+      if(S&&S<256)g.drawImage(copyOf(bend.atlas,S,S/256),(k%8)*S,(k>>3)*S,S,S,0,0,512,512);
+      else g.drawImage(bend.atlas,(k%8)*256,(k>>3)*256,256,256,0,0,512,512);
+      g.imageSmoothingQuality=q;
       return;
     }
     const p=pulse(age/420), kick=pulse(age/165), back=pulse((age-175)/295);
@@ -331,7 +354,6 @@
       case 'l4': part(g,im,314,112,12*kick-9*back,1+.048*p,1+.075*p,0,-22*p);break;
       case 'l5':{
         const a=pulse(age/335),b=pulse((age-90)/335);
-        g.imageSmoothingQuality='high';
         part(g,parts.l5.back,310,400,0,1,1+.037*b,0,-15*b);
         part(g,parts.l5.front,120,400,0,1,1+.03*a,0,-15*a);
         break;
@@ -418,7 +440,7 @@
         // Split the two wing tips at their covered roots under the knot.
         for(let side=0;side<2;side++){
           g.save();pivot(g,side?332:182,348,side?-flap:flap);
-          g.drawImage(a.front,side*256,0,256,512,side*256,0,256,512);g.restore();
+          drawLayer(g,a.front,side*256,0,256,512,side*256,0,256,512);g.restore();
         }
         g.save();pivot(g,247,326,1.7*hit-2.9*pop);
         const twitch=pulse((clock(4970)-.38)/.052);
@@ -455,7 +477,8 @@
     draw(g,raw);
   }
   function sprite(f,id,n,cx,cy,w,h,age,land,lit,stamped,rot=0){
-    const g=f.ctx;
+    const g=f.ctx,need=Math.max(w,h)*DPX*1.15;
+    SB=0;for(const S of BUCKETS)if(S>=need){SB=S;break;}
     g.save();g.translate(cx,cy);if(rot)g.rotate(rot);g.translate(-w/2,-h/2);g.scale(w/512,h/512);
     perform(f,id,n,age,land,lit);
     g.restore();
@@ -465,6 +488,7 @@
   }
   // Menus borrow the actual reel actors, including the registered WILD title.
   TP.idleSymbol=function(f,id,x,y,size,n=0){
+    readScale(f.ctx);
     sprite(f,id,n,x,y,size,size,Infinity,Infinity,false,false);
   };
   function spark(f,x,y,s,angle){
@@ -503,49 +527,152 @@
     g.restore();
   }
 
-  function trace(f,cells,from,to,colour,width){
-    if(to<=from||cells.length<2)return;
-    const g=f.ctx,{x,y,cell:u}=f.board;
-    const a=from*(cells.length-1),z=to*(cells.length-1);
-    function dot(t){
-      const i=Math.min(Math.floor(t),cells.length-2),n=t-i;
-      return [x+u*(.5+cells[i][0]*(1-n)+cells[i+1][0]*n),y+u*(.5+cells[i][1]*(1-n)+cells[i+1][1]*n)];
+
+  const LSPEED=14.5/1000, HOLD=400, FADE=200;
+  const routes=new WeakMap();
+  TP.lineTimeline=function(wins,rate,reduce){
+    const key=wins||empty;
+    const prev=routes.get(key);
+    if(prev&&prev.rate===rate&&prev.reduce===reduce)return prev.value;
+    const fast=rate>=3.5, stagger=rate<2&&!reduce, n=key.length;
+    const lines=key.map(({cells},i)=>{
+      const first=cells[0],last=cells[cells.length-1];
+      const pts=[[first[0]+.08,first[1]+.5]],cum=[0];
+      for(const [x,y] of cells)pts.push([x+.5,y+.5]);
+      pts.push([last[0]+.92,last[1]+.5]);
+      for(let k=1;k<pts.length;k++){
+        const a=pts[k-1],b=pts[k];
+        cum.push(cum[k-1]+Math.hypot(b[0]-a[0],b[1]-a[1]));
+      }
+      // Super still draws through every node inside its old 600 ms budget.
+      const L=cum[cum.length-1],D=reduce?0:Math.min(fast?405:Infinity,L/LSPEED);
+      const start=stagger?Math.min(i,3)*300:0;
+      // When a whole batch closes together, let one envelope own the flourish.
+      const lead=stagger?i<=3:i===0;
+      return {cells,pts,cum,L,D,start,lead,dense:n>4,mask:mask(cells),
+        end:start+(reduce?800:fast?600:D+HOLD+FADE),
+        times:cells.map((_,k)=>start+cum[k+1]*D/L)};
+    });
+    const value={lines,span:lines.reduce((m,l)=>Math.max(m,l.end),0),firstEnd:n?lines[0].D:0};
+    routes.set(key,{rate,reduce,value});
+    return value;
+  };
+
+  // One painted, sealed letter sprite. Its crease and crimson wax stay legible
+  // at phone sizes. Only the courier at the very front carries a letter.
+  let deliveryArt;
+  function delivery(){
+    if(deliveryArt)return deliveryArt;
+    const c=sheet(160,112),g=c.getContext('2d');
+    g.lineJoin='round';
+    const front=g.createLinearGradient(0,12,0,100);
+    front.addColorStop(0,'#fffce7');front.addColorStop(1,'#efa246');
+    g.fillStyle=front;g.fillRect(9,10,142,92);
+    g.beginPath();g.rect(9,10,142,92);g.lineWidth=13;g.strokeStyle='#3f1f38';g.stroke();
+    g.lineWidth=6;g.strokeStyle='#ffd569';g.stroke();
+    g.beginPath();g.moveTo(13,98);g.lineTo(80,42);g.lineTo(147,98);
+    g.fillStyle='#ffe9b3';g.fill();g.strokeStyle='#b6693c';g.stroke();
+    g.beginPath();g.moveTo(12,13);g.lineTo(80,67);g.lineTo(148,13);
+    g.fillStyle='#fffef0';g.fill();g.strokeStyle='#80402b';g.lineWidth=7;g.stroke();
+    g.beginPath();g.arc(80,61,16,0,tau);g.fillStyle='#d33129';g.fill();
+    g.lineWidth=5;g.strokeStyle='#7e2230';g.stroke();
+    g.beginPath();g.arc(76,55,5,0,tau);g.fillStyle='#ffbd71';g.fill();
+    return deliveryArt=c;
+  }
+  function routeSegment(g,ln,from,to,u,x,y){
+    const p=ln.pts,d=ln.cum;
+    let k=1,px=0,py=0;
+    function at(dist,begin){
+      const a=p[k-1],b=p[k],q=clamp((dist-d[k-1])/(d[k]-d[k-1]||1));
+      px=x+(a[0]+q*(b[0]-a[0]))*u;
+      py=y+(a[1]+q*(b[1]-a[1]))*u;
+      if(begin)g.moveTo(px,py);else g.lineTo(px,py);
     }
-    const tip=dot(z);
-    g.beginPath();g.moveTo(...dot(a));
-    for(let i=Math.floor(a)+1;i<z;i++)g.lineTo(x+u*(cells[i][0]+.5),y+u*(cells[i][1]+.5));
-    g.lineTo(...tip);g.strokeStyle=colour;g.lineWidth=width*u;g.stroke();
-    return tip;
+    while(k<d.length-1&&d[k]<=from)k++;
+    g.beginPath();at(from,true);
+    while(k<d.length-1&&d[k]<to){
+      g.lineTo(x+p[k][0]*u,y+p[k][1]*u);k++;
+    }
+    at(to,false);
+    return [px,py];
   }
-  function pointAt(f,cells,s){
-    const {x,y,cell:u}=f.board,t=clamp(s)*(cells.length-1);
-    const i=Math.min(Math.floor(t),cells.length-2),n=t-i;
-    return [x+u*(.5+cells[i][0]*(1-n)+cells[i+1][0]*n),y+u*(.5+cells[i][1]*(1-n)+cells[i+1][1]*n)];
+
+  // A double cancel mark with three wavy post-office lines. Its centre stays
+  // transparent so the paying symbol, or the ticket, can still be read.
+  function postmark(g,x,y,u,age,ticket){
+    const q=age/(ticket?490:355);
+    if(q<0||q>=1)return;
+    const e=ease(q),s=u*((ticket?.4:.18)+(ticket?.24:.38)*e);
+    g.save();g.translate(x,y);g.scale(s,s);g.rotate(-.19);
+    g.globalAlpha*=(1-smooth((q-.18)/.82))*.94;
+    g.beginPath();g.arc(0,0,1,0,tau);g.moveTo(.84,0);g.arc(0,0,.84,0,tau);
+    for(let j=-1;j<=1;j++){
+      const y=j*.23;
+      g.moveTo(-1.04,y);g.bezierCurveTo(-1.38,y+.19,-1.64,y-.21,-1.96,y);
+    }
+    g.lineCap='round';g.strokeStyle='rgba(91,38,55,.72)';g.lineWidth=.1;g.stroke();
+    g.strokeStyle='#fff1a3';g.lineWidth=.055;g.stroke();
+    g.restore();
   }
-  // The line passes through each winner as it springs up (STAG ms apart), then
-  // a glint keeps running along it for as long as the win is shown.
-  function payline(f,cells,local){
-    if(cells.length<2)return;
-    const span=STAG*(cells.length-1)+40;
-    const head=f.reduce?1:clamp(local/span);
-    if(!head)return;
-    const g=f.ctx,u=f.board.cell;
+
+  function paylineFlow(f,ln,t,band){
+    const age=t-ln.start,hit=age-ln.D;
+    if(age<0||t>=ln.end||f.skipped)return;
+    const head=ln.D?ln.L*clamp(age/ln.D):ln.L;
+    if(head<=0)return;
+    const g=f.ctx,{x,y,cell:u}=f.board;
+    const hero=ln.lead&&ln.D>0,fly=hero&&hit<0;
+    const glowIn=1-smooth((hit-10)/190);
+    const alpha=ln.D?smooth((ln.end-t)/(f.rate>=3.5?125:FADE)):1;
+    const wt=(hero?.112+.073*glowIn:ln.dense?.054:.092)*u;
     g.save();g.lineCap='round';g.lineJoin='round';
-    // v12 J2: heavier line with a dark under-stroke so overlapping lines stay readable
-    // with a floor in css pixels so a small screen keeps a followable line
-    const cu=Math.max(.01,g.getTransform().a/(window.devicePixelRatio||1))*u,wd=(r,mn)=>Math.max(r,mn/cu);
-    trace(f,cells,0,head,'rgba(22,12,36,.82)',wd(.134,9));
-    trace(f,cells,0,head,'#d9601a',wd(.098,6.8));
-    trace(f,cells,0,head,'#ffb527',wd(.076,5.2));
-    trace(f,cells,0,head,'#fff2b8',wd(.052,3.6));
-    if(!f.reduce){
-      const run=local<span?head:((local-span)/760)%1;
-      const lead=Math.max(0,run-.14);
-      trace(f,cells,lead,run,'rgba(255,255,236,.95)',.036);
-      const tip=pointAt(f,cells,run);
-      glow(g,'hot','rgba(255,255,240,1)','rgba(255,214,110,.5)',tip[0],tip[1],u*.34,1);
+    g.globalAlpha*=alpha*(hero?.73+.27*glowIn:ln.dense?.61:.83);
+    const [px,py]=routeSegment(g,ln,0,head,u,x,y);
+    const stroke=(size,col)=>{g.lineWidth=size;g.strokeStyle=col;g.stroke();};
+    if(hero)stroke(wt*2.1,'rgba(255,168,32,.24)');
+    stroke(wt*1.25,'#602535');
+    stroke(wt,'#ff9826');
+    stroke(wt*.66,'#ffd950');
+    stroke(wt*.34,'#fffde2');
+    if(fly){
+      // The luminous wake follows the actual bends. No light is drawn beyond the head.
+      routeSegment(g,ln,Math.max(0,head-1.06),head,u,x,y);
+      stroke(u*.285,'rgba(255,230,102,.55)');stroke(u*.108,'#ffffee');
+      glow(g,'hot','#fffff0','rgba(255,214,110,.55)',px,py,u*.52,.92);
+      const w=u*(band>=2?.4:.34);
+      g.save();g.translate(px,py);g.rotate(-.19+.09*Math.sin(age*.024));
+      g.drawImage(delivery(),-.54*w,-.35*w,w,.7*w);g.restore();
+    }
+    if(hero){
+      for(let j=0;j<ln.cells.length;j++){
+        const b=t-ln.times[j];
+        if(b<0||b>225)continue;
+        const cell=ln.cells[j],nx=x+(cell[0]+.5)*u,ny=y+(cell[1]+.5)*u;
+        glow(g,'hot','#fffff0','rgba(255,214,110,.55)',nx,ny,u*.5,.81*(1-b/225));
+        spark(f,nx+.25*u,ny-.27*u,u*.38*pulse(b/225),b*.004);
+      }
+      if(hit>=0&&hit<370){
+        const [c,r]=ln.cells[ln.cells.length-1],ex=x+(c+.5)*u,ey=y+(r+.5)*u;
+        glow(g,'hot','#fffff0','rgba(255,214,110,.55)',ex,ey,.76*u,1-clamp(hit/175));
+        postmark(g,ex,ey,u,hit,false);
+        const q=hit/370,e=ease(q),n=band>=2?12:8;
+        g.beginPath();g.fillStyle='#fff4a5';
+        for(let i=0;i<n;i++){
+          const a=i*2.4,d=(.34+hash(i,41)*.3)*e*u;
+          sparkPath(g,ex+d*Math.cos(a),ey+d*Math.sin(a)+q*q*u*.14,u*.087*(1-q),a+q*3);
+        }
+        g.fill();
+      }
     }
     g.restore();
+  }
+  const hash=(a,b)=>{const h=Math.sin(a*127.1+b*311.7)*43758.5453;return h-Math.floor(h);};
+  // a small rotated square appended to the current path (filled once by the caller)
+  function sparkPath(g,cx,cy,s,a){
+    if(s<=0)return;
+    const r=s*.7071;
+    for(let k=0;k<4;k++){const q=a+Math.PI/4+k*Math.PI/2,px=cx+Math.cos(q)*r,py=cy+Math.sin(q)*r;k?g.lineTo(px,py):g.moveTo(px,py);}
+    g.closePath();
   }
 
   const delay=(i,n)=>i*Math.min(90,800/Math.max(1,n-1));
@@ -568,9 +695,11 @@
     const g=f.ctx,{x,y,cell:u}=f.board,coin=f.img('feature/fx/coin');
     const gain=f.phase==='interest',drop=f.phase==='drop',sup=!!(TP.mood&&TP.mood.sup&&f.mode==='fs');
     for(const [i,d] of f.stamps.entries()){
+      if(d.mult<=1)continue;   // a plain wild carries no multiplier tag
       const cx=x+(d.col+.5)*u,cy=y+(d.row+.5)*u,tag=cy+.271*u;
       const prev=gain&&f.prior.find(b=>b.col===d.col&&b.row===d.row);
-      const lag=f.reduce?9999:gain?contact(f,i):drop?f.t-580-220*i:9999;
+      const di=drop?f.drops.findIndex(a=>a.col===d.col&&a.row===d.row):-1;
+      const lag=f.reduce?9999:gain?contact(f,i):di>=0?f.t-f.land[di]:9999;
       const punch=pulse(lag/265),roll=prev?smooth((lag+36)/204):1;
       if(gain&&!prev&&lag<0){f.text('WILD',cx,cy+.305*u,.213*u,.79*u,{});continue;}
       const w=u*.66,h=u*.31;
@@ -587,6 +716,7 @@
     }
     if(!gain||!coin||f.reduce)return;
     for(const [i,d] of f.stamps.entries()){
+      if(d.mult<=1)continue;
       const lag=contact(f,i);
       if(lag<=-450||lag>=115)continue;
       const a=clamp((lag+450)/450),curve=smooth(a);
@@ -601,29 +731,41 @@
 
   TP.reels=function(f){
     const g=f.ctx,{x,y,cell:u}=f.board,t=f.t;
+    readScale(g);
     const spin=f.phase==='spin',win=f.phase==='win',trigger=f.phase==='trigger';
     const wins=win?f.wins||empty:empty;
-    const cycle=win&&t>=830&&wins.length>1&&!f.reduce;
-    const local=cycle?(t-830)%970:t;
-    const first=cycle?Math.floor((t-830)/970)%wins.length:0,last=cycle?first+1:wins.length;
-    const tickets=trigger?mask(f.triggerCells):win?mask(f.scatterCells):0;
+
+    const TL=win&&!f.skipped?TP.lineTimeline(wins,f.rate||1,f.reduce):null;
+    const local=t,tc=trigger?f.triggerCells||empty:empty;
+    const tickets=trigger?mask(tc):win&&!f.skipped?mask(f.scatterCells):0;
     let active=tickets,lineBits=0;
-    const arrival=new Float32Array(20).fill(1e6);
-    for(let i=first;i<last;i++){
-      const cells=wins[i].cells;
-      active|=mask(cells);lineBits|=mask(cells);
-      cells.forEach(([c,r],j)=>{const n=4*c+r;arrival[n]=Math.min(arrival[n],STAG*j);});
+    if(TL){
+      arrival.fill(-Infinity);
+      for(const ln of TL.lines){
+        if(t<ln.start||t>=ln.end)continue;
+        lineBits|=ln.mask;
+        for(let j=0;j<ln.cells.length;j++){
+          const at=ln.times[j];
+          if(t<at)break;
+          const c=ln.cells[j],n=4*c[0]+c[1];
+          active|=1<<n;
+          // Shared symbols spring again only when another route reaches them.
+          if(at-arrival[n]>100)arrival[n]=at;
+        }
+      }
     }
     const top=[],under=[],tags=[];
-    // Trigger: board dim, punch-in toward the trigger cells, staggered pops.
-    const tOrder=new Int8Array(20).fill(-1);let tCount=0,zx=0,zy=0;
-    if(trigger){
-      [...f.triggerCells].sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(([c,r],i)=>{tOrder[4*c+r]=i;zx+=c+.5;zy+=r+.5;tCount++;});
-      if(tCount){zx=x+zx/tCount*u;zy=y+zy/tCount*u;}
+    let zx=0,zy=0;
+    const beat=trigger?TP.deliveryTimes(tc):null,tCount=tc.length;
+    if(tCount){
+      for(let i=0;i<tCount;i++){
+        const [c,r]=tc[i];order[4*c+r]=i;zx+=c+.5;zy+=r+.5;
+      }
+      zx=x+zx/tCount*u;zy=y+zy/tCount*u;
     }
-    const rel=trigger?smooth((TRIG-t)/160):1;
-    const zoom=trigger&&tCount&&!f.reduce?.04*ease(t/200)*rel:0;
-    const tdim=trigger?.55*(f.reduce?1:smooth(t/120))*rel:0;
+    const rel=trigger&&!f.reduce?smooth(((f.duration||TRIG)-t)/200):1;
+    const zoom=trigger&&tCount&&!f.reduce?.026*ease((t-beat.first)/215)*rel:0;
+    const tdim=trigger?.58*(f.reduce?1:smooth(t/140))*rel:0;
     const locked=mask(f.sticky),fresh=mask(f.newSticky),stamps=f.stamps||empty;
     let focus=-1,scatters=0;
     if(spin)for(let c=0;c<5;c++){
@@ -667,20 +809,19 @@
         if(rolling&&!pinned)continue;
         const id=landed||pinned?f.grid[c][r]:f.prev[c][r];
         const cy=y+(r+.5)*u,lit=focus>=0&&landed&&id==='scatter';
-        const event=trigger?t%930:local;
-        const age=active&bit&&!f.reduce?event-(arrival[n]<1e6?arrival[n]:c*41):Infinity;
-        const isLine=!!(lineBits&bit)&&!pinned,isTicket=!!(tickets&bit)&&!isLine;
+
+        const isLine=!!(lineBits&bit)&&!!(active&bit),isTicket=!!(tickets&bit)&&!isLine;
+        const age=f.reduce?Infinity:isLine?t-arrival[n]:isTicket?trigger?t-beat.first-order[n]*beat.step:t-c*41:Infinity;
         const tAge=isTicket&&!f.reduce?(trigger?t:local)-c*41:-1;
-        const accent=age>=0&&!isLine&&!isTicket?pulse(age/392):0;
-        const push=({h1:.042,h2:.066,h3:.071,h4:.039,h5:.048,scatter:.046,wild:.042,hidden:.045})[id]||0;
-        let k=size(id)+push*accent+(lit&&!f.reduce?strength*(.020+.022*Math.sin(t*.010)):0);
+
+        let k=size(id)+(lit&&!f.reduce?strength*(.020+.022*Math.sin(t*.010)):0);
         let lift=0,rot=0,halo=0,big=false,tg=-1;
         if(trigger&&isTicket){
-          big=true;tg=f.reduce?1e5:t-tOrder[n]*TSTAG;
+          big=true;tg=f.reduce?1e5:age;
           const p=f.reduce?[1.2,0]:trigPop(tg);k=size(id)*p[0];rot=p[1];
-          halo=f.reduce?1:smooth(tg/90)*(.85+.15*Math.sin(tg*.016));
+          halo=f.reduce?.72:rel*smooth(tg/65)*(.78+.22*Math.cos(tg*.012));
         }
-        else if(isLine&&age>=0&&age<1e5){const p=linePop(age);k=size(id)*p[0];lift=p[1];}
+        else if(isLine&&age>=0&&age<1e5){const p=linePop(age,f.band||0);k=size(id)*p[0];lift=p[1];}
         else if(tAge>=0){
           const p=ticketPop(tAge);k=size(id)*p[0];rot=p[1];lift=p[2]*.6;
           halo=smooth(tAge/140)*(.72+.28*Math.sin(tAge*.012));
@@ -693,31 +834,37 @@
         const action=pinned?impact:lag;
         const soften=focus>=0&&landed&&!lit&&!pinned;
         const dim=trigger?(isTicket?0:tdim):dimLines&&!isLine&&!isTicket&&!pinned?dimLines:0;
-        // v13: trigger rays and glow are painted before every trigger symbol, so no burst washes over a neighbour
-        const rays=()=>{
-            if(tg>=0){
-              const ra=.62*clamp(tg/120),rr=u*1.35*(.8+.2*ease(tg/200));
-              g.save();g.globalAlpha*=ra;g.translate(cx,cy);g.rotate(f.reduce?0:tg*.00055);
-              g.drawImage(rayBurst(),-rr,-rr,rr*2,rr*2);g.restore();
-            }
-            glow(g,'warm','rgba(255,250,214,1)','rgba(255,196,80,.85)',cx,cy,u*(.92+.07*Math.sin(t*.014)),halo*.6);
+
+        const ticketGlow=()=>{
+          glow(g,'warm','#fff8d1','rgba(255,196,80,.85)',cx,cy,u*(f.reduce?.88:.94+.06*Math.sin(t*.014)),halo*.64);
+          if(!f.reduce)postmark(g,cx,cy,u,tg,true);
         };
         const paint=()=>{
           if(!big&&halo>0)glow(g,'warm','rgba(255,244,196,1)','rgba(255,190,70,.72)',cx,cy,u*(.98+.08*Math.sin(t*.011)),halo);
           const fade=(soften?1-.24*strength:1)*(1-dim);
           if(fade<1){g.save();g.globalAlpha*=fade;}
-          sprite(f,id,n,cx,py,u*k*(1+.067*press),u*k*(1-.102*press),big&&tg>=0?tg:age,action,lit,j>=0,rot);
+          // airship drop: a landing squash that keeps the bottom edge planted, and the wild's own landing motion
+          let sqx=1,sqy=1,sdy=0,la=action;
+          const di=f.phase==='drop'&&!f.reduce&&id==='wild'?f.drops.findIndex(d=>d.col===c&&d.row===r):-1;
+          if(di>=0){
+            const dA=t-f.land[di];
+            if(dA>=0&&dA<360){const a=dA/360,e=(1-a)*(1-a)*Math.cos(a*Math.PI*3);sqx=1+.22*e;sqy=1-.26*e;sdy=u*k*.13*e;la=dA;}
+          }
+          sprite(f,id,n,cx,py+sdy,u*k*(1+.067*press)*sqx,u*k*(1-.102*press)*sqy,big&&tg>=0?tg:age,la,lit,j>=0&&!(stamps[j].mult<=1),rot);
           if(fade<1)g.restore();
           if(pinned||(landed&&(fresh&bit)))locks(f,cx,cy,u,pinned?pulse(impact/265):pulse(lag/310));
         };
         if(big){
-          under.push(rays);top.push(paint);
+          under.push(ticketGlow);top.push(paint);
+          if(!f.reduce&&tg>=0&&tg<410)tags.push(()=>{
+            spark(f,cx+u*.35,cy-u*.3,u*.51*pulse(tg/410),tg*.004);
+          });
           const ta=f.reduce?1e5:tg-110;
           if(ta>=0&&id!=='wild')tags.push(()=>{   // v13: the wild keeps its own WILD lettering clear
             const e=clamp(ta/150),sc=ta>=150?1:1+.6*(1-e)*(1-e)-.12*Math.sin(e*Math.PI)*e; // slam with a little bounce
-            const w=u*.92,h=w*112/384;
+            const w=u*.84,h=w*112/384;
             g.save();g.globalAlpha*=clamp(ta/60);
-            g.translate(cx,cy+u*.52);g.rotate(f.reduce?0:-.05*Math.exp(-ta/260)+.015*Math.sin(ta*.01));g.scale(sc,sc);
+            g.translate(cx,cy+u*.407);g.rotate(f.reduce?0:-.05*Math.exp(-ta/260)+.015*Math.sin(ta*.01));g.scale(sc,sc);
             g.drawImage(bonusTag(),-w/2,-h/2,w,h);g.restore();
           });
         }
@@ -728,7 +875,7 @@
     for(const paint of under)paint();
     for(const paint of top)paint();
     for(const paint of tags)paint();
-    for(let i=first;i<last;i++)payline(f,wins[i].cells,local);
+    if(TL)TL.lines.forEach(ln=>paylineFlow(f,ln,t,f.band||0));
     g.restore();
   };
 })(window.TP=window.TP||{});

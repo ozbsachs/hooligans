@@ -58,11 +58,15 @@
     pearl:['#FFFFFF','#FFF9DB','#FFF3C6','#FFDB8A','#FEB14B','#D8692A','#FFF9CA'],
     ice:['#F6FFFC','#C5FFED','#7EEDE2','#43D1CC','#2DA9BA','#156780','#CDFFF4'],
     coral:['#FFF7AD','#FFDA74','#FFB33D','#FF813A','#F34F29','#BC2D34','#FFEE95'],
+    sky:['#FFFFFF','#E9F7FF','#BDE5FF','#82C6F4','#4C9BDB','#245F9F','#E4F5FF'],
+    red:['#FFF4E8','#FFD0B0','#FF9468','#F4552F','#C62A1C','#7E1414','#FFE3CF'],
+    ember:['#FFFFFF','#FFE4EC','#FFA3BE','#F4487C','#B3174F','#6A0B30','#FFE9F0'],
     berry:['#FFFFEF','#FFEBD2','#FDC6B8','#FE9D86','#F95D56','#AD2E49','#FFF5CD']
   };
   const plates={
-    'NICE WIN':['pearl',3,.028,1.02], 'BIG WIN':['brass',8,.049,1.055],
-    'MEGA WIN':['coral',12,.081,1.083], 'EPIC WIN':['ice',16,.095,1.12],
+    'NICE WIN':['sky',3,.028,1.02], 'BIG WIN':['ice',8,.049,1.055],
+    'MEGA WIN':['brass',12,.081,1.083], 'EPIC WIN':['coral',16,.095,1.12],
+    'SPECIAL DELIVERY':['red',17,.085,1.14], 'RED LETTER DAY':['ember',18,.078,1.155],
     'MAX WIN':['sun',18,.072,1.17], 'TOTAL WIN':['brass',10,.05,1.07],
     'FREE SPINS':['pearl',3,.04,1.035], 'SUPER':['coral',10,.062,1.07],
     'SUPER NIGHT MAIL':['coral',7,.05,1.04], 'NIGHT MAIL':['ice',7,.04,1.045],
@@ -70,7 +74,7 @@
     'PRIORITY DISPATCH':['brass',4,.03,1.015], 'PRIORITY':['brass',3,.042,1.03],
     'PARCEL DROP':['pearl',3,.025,1.025], 'INTEREST':['brass',3,.012,1.035],
     'ROUTE UPGRADE':['ice',6,.042,1.045], 'CHOOSE A ROUTE':['pearl',6,.03,1.04],
-    'SPECIAL DELIVERY':['pearl',3,.035,1.01], 'AIR MAIL':['berry',5,.05,1.035]
+    'AIR MAIL':['berry',5,.05,1.035]
   };
   const glyphs=new Map(), layouts=new Map();
   let pixels=0;
@@ -184,8 +188,21 @@
   };
   // All page turns and emissions are sampled on the award clock. A skipped count
   // therefore lands on exactly the same title, score and motion as a natural finish.
-  const tiers=['','NICE WIN','BIG WIN','MEGA WIN','EPIC WIN','MAX WIN'];
-  const cuts=[0,0,380,790,1210,1640];
+  // Seller pass: seven named steps up to the cap. Every step has its own plate colour, number colour and burst tint,
+  // rising in heat: sky, teal, gold, orange, vermilion, rose-crimson, white-gold. Names are for display only.
+  const tiers=['','NICE WIN','BIG WIN','MEGA WIN','EPIC WIN','SPECIAL DELIVERY','RED LETTER DAY','MAX WIN'];
+  const cuts=[0,0,380,790,1210,1640,2070,2500];
+  tp.tierCuts=cuts; tp.tierNames=tiers;
+  const look=[null,
+    {num:['#FFFFFF','#F0FAFF','#D4EEFF','#8FD0FA','#4FA2E6'],dark:'#1E5C99',hi:'#F4FCFF',plate:'#2A78C4',rim:'#9ADAFF',burst:0},
+    {num:['#F7FFFD','#DDFFF6','#99F5E4','#3FD6C4','#12A6A0'],dark:'#0C6A6A',hi:'#E6FFF9',plate:'#10938F',rim:'#7CF2E0',burst:1},
+    {num:['#FFFAF0','#FFF5C8','#FFE08C','#FFBE45','#FF9632'],dark:'#9C4727',hi:'#FFF3CE',plate:'#B87A14',rim:'#FFD66A',burst:2},
+    {num:['#FFF6E4','#FFE2B0','#FFB66B','#FF8A3A','#F0601C'],dark:'#9A3412',hi:'#FFE9C8',plate:'#D5561A',rim:'#FF9C52',burst:3},
+    {num:['#FFF0E8','#FFC9B2','#FF8E6C','#F2502E','#CF2E1C'],dark:'#8A1A12',hi:'#FFE2D4',plate:'#D02A22',rim:'#FF6E52',burst:4},
+    {num:['#FFF4F8','#FFD2E0','#FF92B4','#F2457C','#C21E5A'],dark:'#7E0F3C',hi:'#FFE6EE',plate:'#C41F64',rim:'#FF86B0',burst:5},
+    {num:['#FFFFFF','#FFFFE8','#FFF6A8','#FFDC3C','#FFB01A'],dark:'#A8560E',hi:'#FFFFFF',plate:'#FFC21C',rim:'#FFF4B0',burst:6}
+  ];
+  tp.tierLook=look;
   const ease=x=>1-(1-sat(x))**3;
   function spring(x){ const t=sat(x)-1;return 1+t*t*(2.64*t+1.64) }
   const pulse=x=>Math.sin(Math.PI*sat(x));
@@ -196,8 +213,8 @@
     if(key==='show/courier'&&tp.airlift&&f.airlift)return tp.airlift(cx,cy,img.width*k,f.t+cx*.34,0,1);
     f.ctx.drawImage(img,cx-img.width*k/2,cy-img.height*k/2,img.width*k,img.height*k);
   }
-  function panel(f,x,y,w,h,hot=false){
-    if(f.plate)f.plate(x-w/2,y-h/2,w,h,hot);
+  function panel(f,x,y,w,h,hot=false,tint){
+    if(f.plate)f.plate(x-w/2,y-h/2,w,h,hot,0,tint);
     else f.pressMetal(x-w/2,y-h/2,w,h,Math.min(22,h*.1),hot);
   }
   function spark(f,x,y,r,phase){
@@ -244,6 +261,7 @@
   });
   function flotilla(f,t,level,width,height,sideOnly=false,group=0){
     if(f.reduce||t<0)return;
+    level=Math.min(level,5);
     const c=f.ctx, atlas=f.img('type/ornaments');
     const n=sideOnly?33:group?level*3+5:level*7+8;
     for(let i=0;i<n;i++){
@@ -278,8 +296,8 @@
   // Postmark and brass sun-ray burst behind every banner. Both are painted once per
   // tint and size bucket on an offscreen canvas; each frame is two rotated drawImage calls.
   const burstTints=[
-    ['255,244,206','255,224,150'], ['255,228,140','255,178,64'], ['255,204,156','255,128,76'],
-    ['198,255,242','118,232,226'], ['255,246,160','255,198,66']
+    ['205,236,255','140,200,245'], ['198,255,242','118,232,226'], ['255,236,160','255,200,80'], ['255,204,156','255,128,76'],
+    ['255,170,150','240,80,60'], ['255,176,206','240,70,130'], ['255,246,160','255,198,66']
   ];
   const burstCache=new Map();
   function burstImage(kind,tone,px){
@@ -326,14 +344,12 @@
     const L=level>1&&!reduce?level-1+ease(age/320):level;
     const ringR=(352+34*L)*k,rayR=(470+56*L)*k;
     const dev=Math.hypot(c.getTransform().a,c.getTransform().b);
-    const tone=Math.min(4,Math.max(0,Math.round(L)-1));
+    const tone=Math.min(6,Math.max(0,Math.round(L)-1));
     const fade=reduce?1:ease(t/320);
-    const rays=burstImage('rays',tone,768),ring=burstImage('ring',tone,ringR*2*dev>640?1024:512);
+    const ring=burstImage('ring',tone,ringR*2*dev>640?1024:512);   // round 3: the sun-ray fan behind banners is removed (read as AI)
     c.save();c.translate(0,cy);
-    c.save();c.globalAlpha*=fade*(.5+.07*level);
-    c.rotate(reduce?.2:t*.00007);c.drawImage(rays,-rayR,-rayR,rayR*2,rayR*2);c.restore();
     c.save();c.globalAlpha*=fade*.7;
-    c.rotate(reduce?0:-t*.00016);c.drawImage(ring,-ringR,-ringR,ringR*2,ringR*2);c.restore();
+    c.drawImage(ring,-ringR,-ringR,ringR*2,ringR*2);c.restore();
     if(!reduce){
       for(let j=0;j<level;j++){
         const th=t*.0011+j*tau/level;
@@ -369,77 +385,147 @@
     for(const dir of [-1,1]){
       c.save();c.scale(-dir,1);c.translate(-w*.45,-h*.025);
       const wave=f.reduce?0:Math.sin(t/289+dir*.16)*.053;
-      const wingWidth=[0,0,201,237,259,277][level];
+      const wingWidth=[0,0,201,237,259,272,285,300][level];
       c.rotate(-1.18*(1-swing)+wave+.03*level);
       tp.ornament(c,atlas,'wing',-wingWidth*.39,0,wingWidth);
       c.restore();
     }
   }
-  function count(f,y,size,maxW,end){
-    const c=f.ctx, q=f.reduce?0:pulse((f.t-end)/285);
+  function count(f,y,size,maxW,end,lk){
+    const c=f.ctx, q=f.reduce||f.noCount?0:pulse((f.t-end)/285);
     c.save();c.translate(0,y);c.scale(1+.067*q,1+.067*q);
-    f.text(f.money(f.count),0,0,size,maxW,{top:'#FFFDE6',bottom:'#FFBE4B',stroke:ink});
+    f.text(f.money(f.count),0,0,size,maxW,lk?{top:lk.num[0],bottom:lk.num[4],stroke:ink,face:lk.num,dark:lk.dark,hi:lk.hi}:{top:'#FFFDE6',bottom:'#FFBE4B',stroke:ink});
     c.restore();
   }
-  function total(f){
-    const {ctx:c,W,H,port,t,reduce}=f;
-    f.presentation(f.mode==='hidden',true);
-    const width=W*(port?.86:.53), z=Math.min(width/920,H/1080);
-    // v12 J1: a round that paid less than its price gets a calm card: the amount, no sun rays, coin fountain or shower.
-    if(!f.calm){
-      c.save();c.translate(W/2,H*.5);c.scale(z,z);
-      lamps(f,t,4,1.05,t,-.04*H/z);
-      flotilla(f,t,4,W/z,H/z,true);
-      c.restore();
-    }
-    // The title springs in with an overshoot, then breathes while the total counts.
-    const p=punch(t,5,reduce), ty=H*.395;
-    c.save();c.translate(W/2,ty+p.dy*z+75*z);c.rotate(p.rot);c.scale(p.s,p.s);
-    c.globalAlpha*=reduce?1:sat(t/110);
-    f.text('TOTAL WIN',0,-75*z,149*z,width*.8/1.14);
-    c.restore();
-    c.save();c.translate(W/2,H*.53);count(f,0,157*z,width*.74,1600);c.restore();
-    if(t>1750){
-      const fade=sat((t-1750)/180);
-      c.save();c.globalAlpha*=fade;
-      const p=H*.69+(reduce?0:15*z*(1-ease(fade)));
-      panel(f,W/2,p,601*z,94*z,true);
-      f.text('TAP TO CONTINUE',W/2,p,52*z,520*z);
-      c.restore();
-    }
-  }
-  function seal(f,rank,t,age){
-    if(rank<3)return;
-    const c=f.ctx, k=f.reduce?1:spring(age/320);
-    c.save();c.translate(0,190-(1-k)*54);c.scale(k,k);
-    if(rank===3){
-      tp.ornament(c,f.img('type/ornaments'),'letter',0,0,160);
-    }else{
-      const a=f.reduce?0:Math.sin(t*.0041)*.04;
-      c.rotate(a);
-      for(const side of [-1,1]){
-        c.save();c.scale(side,1);
-        for(let j=0;j<2;j++){
-          const r=j?58:81;
-          c.save();c.translate(99+j*73,10-j*13);c.rotate(a*.9+j*.31);
-          f.draw('feature/fx/star',-r/2,-r/2,r,r);c.restore();
-        }
-        c.restore();
-      }
-      fit(f,'show/jackpot',0,10,155,144);
-    }
-    c.restore();
-  }
+function letterArt(rank){
+ const key=Math.max(1,rank);
+ if(!letterArt.atlas)letterArt.atlas=[];
+ if(letterArt.atlas[key])return letterArt.atlas[key];
+ const el=document.createElement('canvas');el.width=280;el.height=194;
+ const c=el.getContext('2d');c.lineJoin='round';c.lineCap='round';
+ const ink='#361433',sea='#19779c',red='#dc3b3e';
+ function paint(fill,width=6,col=ink){c.fillStyle=fill;c.fill();c.strokeStyle=col;c.lineWidth=width;c.stroke();}
+ c.beginPath();c.roundRect(8,10,264,168,17);paint('#c37838',12);
+ c.beginPath();c.roundRect(8,5,264,162,16);paint('#fff3bf',7);
+ c.save();c.clip();
+ for(let i=-2;i<11;i++){c.fillStyle=i%2?red:sea;c.beginPath();c.moveTo(30*i,0);c.lineTo(30*i+16,0);c.lineTo(30*i+101,170);c.lineTo(30*i+85,170);c.closePath();c.fill();}
+ c.fillStyle='#fff4ce';c.fillRect(23,21,233,130);
+ c.beginPath();c.moveTo(22,151);c.lineTo(140,62);c.lineTo(257,151);paint('#f3cc82',4,'#be7a45');
+ c.beginPath();c.moveTo(15,20);c.lineTo(140,115);c.lineTo(265,20);paint('#fff8e2',5,'#a45a3c');c.restore();
+ c.beginPath();c.arc(140,101,31,0,Math.PI*2);paint(key<4?red:look[key].plate,6);
+ c.save();c.translate(140,101);c.beginPath();
+ for(let j=0;j<10;j++){let q=j*Math.PI/5,r=j%2?10:23;c.lineTo(Math.sin(q)*r,-Math.cos(q)*r);}
+ c.closePath();paint('#ffdc58',2,'#a84223');c.restore();
+ return letterArt.atlas[key]=el;
+}
+function postStack(f,x,y,k){
+ const c=f.ctx,em=letterArt(f.postRank),a=postAge(f);
+ const t=f.reduce?0:f.t,stopped=f.postSealing||f.reduce;
+ c.save();c.translate(x,y);c.scale(k,k);
+ const squash=impact(f);
+ const count=stopped?1:1+Math.min(3,Math.floor(Math.max(0,f.postAge)/300));
+ for(let j=count-1;j>=0;j--){
+   c.save();c.translate(0,j*9+squash*19);
+   c.rotate([-.07,.11,-.13,.05][j]);c.scale(1+.08*squash,1-.19*squash);
+   c.drawImage(em,-78,-51,156,108);c.restore();
+ }
+ if(!stopped){
+   const u=(Math.max(0,f.postAge)%300)/300;
+   c.save();c.translate(-132*(1-u),-32*Math.sin(Math.PI*u)-18*(1-u));
+   c.rotate(-.38*(1-u));c.globalAlpha*=.92*sat(u*3)*sat((1-u)*6);
+   c.drawImage(em,-78,-51,156,108);c.restore();
+ }
+ // A steel die on a lacquered handle. The face contacts the letter at the impact frame.
+ const next=f.postHits.find(j=>j.t>t&&(f.end-j.t)/f.rate>=360);
+ const until=((next?next.t:f.end)-t)/f.rate;
+ if(!f.reduce&&!f.calm&&!f.noCount&&((until>0&&until<205)||a<260)){
+   const down=a<260?1-a/260:1-until/205;
+   const off=a<260?1-down*down:1-down;
+   c.save();c.globalAlpha*=sat(4*down);c.translate(0,-10-82*off);c.scale(.91,.79);c.rotate(-.18*off);
+   const box=(x,y,w,h,r,fill)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.lineWidth=6;c.strokeStyle='#32152f';c.fillStyle=fill;c.fill();c.stroke();};
+   box(-19,-91,38,63,12,'#ffbc32');box(-40,-116,80,52,24,'#c02e40');
+   box(-52,-49,104,30,9,'#f09c28');box(-66,-30,132,26,7,'#642742');
+   c.fillStyle='#ffe99c';c.beginPath();c.ellipse(-16,-100,13,6,-.44,0,Math.PI*2);c.fill();
+   c.fillRect(-46,-44,92,6);c.restore();
+ }
+ c.restore();
+}
+function postAge(f){
+ if(f.reduce||f.calm||f.noCount)return Infinity;
+ if(f.postSealing)return (f.t-f.end)/f.rate;
+ if(!f.postRank)return Infinity;
+ const j=f.postHits[f.postRank-1];
+ return j&&(f.end-j.t)/f.rate>=360&&(f.rate<3.5||j.rank===f.postHits.length)?(f.t-j.t)/f.rate:Infinity;
+}
+function impact(f){const a=postAge(f);return a<0||a>370?0:Math.sin(2*Math.PI*(a+55)/360)*Math.exp(-a/124);}
+function mailSpray(f,x,y,k){
+ const a=postAge(f);if(!(a>=0&&a<1160))return;
+ const c=f.ctx,rank=f.postRank,em=letterArt(rank),n=4+Math.min(4,rank);
+ c.save();c.translate(x,y);c.scale(k,k);
+ for(let i=0;i<n;i++){
+   const side=i%2?1:-1,j=i>>1,u=(a-j*28)/1050;if(u<=0||u>=1)continue;
+   const vy=510+104*j,vel=340+j*144;
+   const X=side*(54+vel*u),Y=-vy*u+1100*u*u;
+   const w=116+22*(j%3),h=w*.69;
+   c.save();c.globalAlpha*=sat((1-u)*3);c.translate(X,Y);
+   c.rotate(side*(.12+u*(2.5+1.1*j)));c.scale(1,.53+.47*Math.cos(9*u+j*.6));
+   if(j%2===1){fit(f,'feature/fx/coin',0,0,w*.68,w*.68);}
+   else c.drawImage(em,-w*.5,-h*.5,w,h);
+   c.restore();
+ }
+ c.restore();
+}
+function total(f){
+ const {ctx:c,W,H,port,t,reduce}=f,rank=f.postRank,earned=!f.calm&&!f.noCount;
+ f.presentation(f.mode==='hidden',true);
+ const z=Math.min(W/(port?1100:1830),H/1080),x=W*.5,y=H*(port?.478:.484),press=impact(f);
+ const age=f.postAge,lk=look[rank||1],k=reduce||f.noCount?1:spring(t/390);
+ c.save();c.translate(x,y);c.scale(z,z);
+ if(earned){
+   lamps(f,t,Math.max(2,rank),1,age,-20);flotilla(f,t,Math.max(2,rank),W/z,H/z,true);
+   mailSpray(f,0,port?327:264,1.17);
+   postStack(f,0,port?324:272,port?1.19:.94);
+ }
+ if(!earned){
+   c.save();c.translate(0,port?197:168);
+   for(const side of [-1,1]){
+     c.save();c.scale(side,1);
+     c.strokeStyle='#f2bb68';c.lineWidth=4;c.lineCap='round';
+     for(let j=0;j<3;j++){c.beginPath();c.moveTo(88,j*13-12);c.lineTo(206-j*36,j*13-12);c.stroke();}
+     c.restore();
+   }
+   c.rotate(-.094);c.drawImage(letterArt(1),-71,-49,142,98);c.restore();
+ }
+ c.save();c.scale(k*(1+press*.073),k*(1-press*.087));
+ const width=port?944:902, h=port?236:211;
+ const ty=port?-220:-186,ts=port?171:163;
+ f.text('TOTAL WIN',0,ty,ts,port?954:882);
+ panel(f,0,0,width,h,rank>=6,tintFor(rank||1,age,reduce));
+ count(f,0,port?179:164,width*.79,f.end,lk);
+ if(rank>0&&earned){
+   const fade=reduce?1:ease(age/140);c.save();c.globalAlpha*=f.postSealing?1:fade;
+   f.text(tiers[rank],0,port?186:154,port?86:75,824,{top:'#fffac6',bottom:'#ffad32'});c.restore();
+ }
+ c.restore();
+ c.restore();
+ if(t>Math.max(510,f.end+220)){
+   const fade=reduce?1:sat((t-Math.max(510,f.end+220))/175);
+   c.save();c.globalAlpha*=fade;
+   const p=port?H*(earned?.716:.66):H*(earned?.858:.792);
+   panel(f,x,p,port?721*z:627*z,110*z,true);
+   f.text('TAP TO CONTINUE',x,p,port?60*z:52*z,port?605*z:514*z);c.restore();
+ }
+}
   function escort(f,rank,t,age){
     if(rank<4)return;
     const c=f.ctx;
     for(const side of [-1,1]){
       const open=f.reduce?1:ease((age-(side+1)*35)/433);
       const sway=f.reduce?0:Math.sin(t/499+side*.3);
-      const stop=rank===5?(f.port?505:572):(f.port?490:505);
+      const stop=rank===7?(f.port?505:572):(f.port?490:505);
       c.save();c.translate(side*(stop+(1-open)*260),-279+32*open+18*sway);
       c.globalAlpha*=open;c.scale(-side,1);c.rotate(.11+.043*sway);
-      if(rank===5)fit(f,'show/courier',0,-10,f.port?203:248,211);
+      if(rank===7)fit(f,'show/courier',0,-10,f.port?203:248,211);
       else fit(f,'show/parcel',0,0,154,150);
       c.restore();
     }
@@ -448,7 +534,7 @@
   // so the real text height is at least 58 device px even on a 390-wide phone at DPR 2.
   function upgrade(f,t,alpha){
     const {ctx:c,W,H,board,port,reduce}=f;
-    const scale=Math.min(port?W/1240:W/1680,H/1010), width=W/scale;
+    const scale=Math.min(port?W/1170:W/1680,H/1010), width=W/scale;
     const line1='ROUTE UPGRADE', line2='+'+f.extra+' FREE SPINS', line3=f.minStamp?'MIN STAMP NOW '+f.minStamp+'×':'';
     const maxPlate=width*.94;
     let T=Math.max(88,Math.min(150,60/scale)), S=T*1.08;
@@ -498,84 +584,102 @@
     // v13: with every row touched, a one-line plate covers the title badge completely (no stray letters either side).
     const badge=row<0;
     if(badge)cyU=Math.max(-.32,(6+.27*u-board.y)/u);
-    const p=punch(t,1,reduce), k=u/150;
+    const p=punch(t,1,reduce), k=u/150*(1+impact(f)*.091), nt=tintFor(1,1e5,true);
     c.save();c.globalAlpha*=alpha;
     c.translate(board.x+2.5*u,board.y+cyU*u+p.dy*k);
     c.scale(k*p.s,k*p.s);c.rotate(p.rot*.5);
     if(badge){
-      panel(f,0,0,330,80,false);
+      panel(f,0,0,330,80,false,nt);
       f.text('NICE WIN  '+f.money(f.count),0,2,36,290);
       c.restore();return;
     }
     const pw=470,ph=132;
-    panel(f,0,0,pw,ph,false);
+    mailSpray(f,0,0,.57);
+    panel(f,0,0,pw,ph,false,nt);
     f.text('NICE WIN',0,-28,33,pw*.5);   // v15: both lines clear the gold trim
-    count(f,17,52,pw*.72,f.end);
+    count(f,17,52,pw*.68,f.end,look[1]);
+    for(const d of [-1,1]){c.save();c.translate(d*185,1);c.rotate(d*(-.18+.14*impact(f)));c.drawImage(letterArt(1),-35,-25,70,50);c.restore();}
     c.restore();
   }
+  const mixHex=(a,b,k)=>{
+    const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));
+    return '#'+pa.map((v,j)=>Math.round(v+(pb[j]-v)*k).toString(16).padStart(2,'0')).join('');
+  };
+  // Plate tint for the compact NICE plate and the big plates: the rank's own colour, cross-fading from the rank below
+  // over the same 215 ms the panel takes to grow, so the colour is seen to climb.
+  const tintFor=(rank,age,reduce)=>{
+    const L=look[rank],P=look[Math.max(1,rank-1)],k=rank>1&&!reduce?ease(age/215):1;
+    return {c:mixHex(P.plate,L.plate,k),rim:mixHex(P.rim,L.rim,k)};
+  };
   tp.awards=function awards(f){
     const {ctx:c,phase,tier,W,H,board,port,reduce}=f;
     if(phase==='outro'){c.save();total(f);c.restore();return}
     const extra=phase==='retrigger';
-    const target=extra?1:({nice:1,big:2,mega:3,epic:4,max:5}[tier]||0);
+    const target=extra?1:({nice:1,big:2,mega:3,epic:4,special:5,stamp:6,max:7}[tier]||0);
     const lead=f.lead==null?400:f.lead;   // v12 J1: the capped spin's banner starts at once (lead 0), its lines already played
     if(!extra&&(phase!=='win'||!target||f.t<lead||f.t>=f.duration))return;
     const t=f.t-(extra?0:lead), alpha=sat(t/85)*sat((f.duration-f.t)/220);
     if(alpha<=0)return;
     if(extra){upgrade(f,t,alpha);return}
-    let rank=target;
-    if(!reduce)while(rank>1&&t<cuts[rank])rank--;
+    const rank=f.postRank||0;if(!rank)return;
     if(rank===1){compact(f,t,alpha);return}
-    const age=t-cuts[rank], beat=reduce?0:pulse(age/240);
+    const lk=look[rank];
+    const age=f.postSealing?Math.max(550,f.postAge):f.postAge,beat=impact(f);
     const grow=(values)=>rank===1||reduce?values[rank]:values[rank-1]+(values[rank]-values[rank-1])*ease(age/215);
-    const w=grow([0,561,661,693,717,748]), h=grow([0,170,191,203,214,224]);
+    const w=grow([0,561,661,693,717,740,762,790]), h=grow([0,170,191,203,214,222,230,240]);
     const scale=Math.min(port?W/1240:W/1680, H/1010);
     const width=W/scale,height=H/scale;
     c.save();c.globalAlpha*=alpha;
-    if(rank>1||extra){
-      c.save();
-      c.globalAlpha*=(extra?.45:.32+.072*rank)*(reduce?1:ease((t-(extra?0:cuts[2]))/230));
-      c.fillStyle='#1A102C';c.fillRect(-W,-H,3*W,3*H);c.restore();
-    }
-    c.translate(board.x+2.5*board.cell,board.y+2*board.cell+grow([0,0,0,0,25,25])*scale);
+    // The board dims behind every plate from BIG up, a little more at every step.
+    c.save();
+    c.globalAlpha*=Math.min(.74,.32+.062*rank)*(reduce?1:ease(age/230+.3));
+    c.fillStyle='#1A102C';c.fillRect(-W,-H,3*W,3*H);c.restore();
+    const rise=reduce?0:(1-ease(age/280))*18;       // each step up arrives from a little lower and settles
+    c.translate(board.x+2.5*board.cell,board.y+2*board.cell+grow([0,0,0,0,25,25,25,25])*scale+rise*scale);
     c.scale(scale,scale);
     lamps(f,t,rank,1,age);
-    flotilla(f,t,Math.max(1,target),width,height);
-    for(let i=3;i<=rank;i++)flotilla(f,t-cuts[i],i,width,height,false,i-2);
-    if(target>=2&&f.t>=f.end)flotilla(f,f.t-f.end,target,width,height,false,4);
-    const zoom=reduce?1:(.28+.72*spring(t/332))*(1+beat*(.029+.009*rank));
+    flotilla(f,t,rank,width,height);
+    mailSpray(f,0,246,port?1.2:1);
+    const zoom=reduce?1:(.45+.55*spring(t/285))*(1+beat*(.059+.008*rank));
     c.scale(zoom,zoom);
     escort(f,rank,t,age);
+    // A ring in the new tier's colour leaves the plate at every step.
+    if(!reduce&&rank>1&&age>=0&&age<520){
+      const u=ease(age/520),e=10+78*u;
+      c.save();c.globalAlpha*=.85*(1-u);c.strokeStyle=lk.rim;c.lineWidth=14*(1-u)+2;c.lineJoin='round';
+      c.beginPath();c.roundRect?c.roundRect(-w/2-e,47-h/2-e*.6,w+2*e,h+e*1.2,46+e*.4):c.rect(-w/2-e,47-h/2-e*.6,w+2*e,h+e*1.2);c.stroke();c.restore();
+    }
     c.save();c.translate(0,47+(reduce?0:(1-spring(t/380))*75));
+    postStack(f,0,port?267:228,port?1.25:1.02);
     trim(f,rank,t,age,w,h);
-    panel(f,0,0,w,h,rank===5);
+    panel(f,0,0,w,h,rank===7,tintFor(rank,age,reduce));
     if(extra)f.text('+'+f.extra+' FREE SPINS',0,0,79,w*.76);
-    else count(f,0,rank===5?143:rank>=3?129:rank===2?119:103,w*.7,f.end);
+    else count(f,0,[0,103,119,129,129,134,139,143][rank],w*.7,f.end,lk);
     c.restore();
-    seal(f,rank,t,age);
-    const title=extra?'ROUTE UPGRADE':tiers[rank];
-    const titleSize=extra?87:[0,106,165,174,185,211][rank];
-    const titleWidth=extra?659:[0,596,751,832,886,935][rank];
+
+    const title=tiers[rank];
+    const titleSize=[0,106,165,174,185,190,198,211][rank];
+    const titleWidth=[0,596,751,832,886,980,1000,935][rank];
     const launch=reduce?1:spring(age/275);
     if(rank>1&&!reduce&&age<110){
       c.save();c.globalAlpha*=1-ease(age/110);
-      const prevSize=[0,106,165,174,185][rank-1];
+      const prevSize=[0,106,165,174,185,190,198][rank-1];
       c.translate(0,47-h*.49-prevSize*.62-11+age*.31);
-      f.text(tiers[rank-1],0,0,prevSize,[0,596,751,832,886][rank-1]);c.restore();
+      f.text(tiers[rank-1],0,0,prevSize,[0,596,751,832,886,980,1000][rank-1]);c.restore();
     }
     // Pivot sits just above the panel edge so the overshoot grows upward, never into the panel.
-    const pop=punch(age,rank,reduce);
+    const pop=punch(age,Math.min(rank,5),reduce);
     c.save();c.translate(0,47-h*.49-24+pop.dy);c.rotate(pop.rot);
     if(rank>1&&!reduce)c.globalAlpha*=sat(age/98);
     c.scale(pop.s,pop.s);
     f.text(title,0,-titleSize*.62+11,titleSize,titleWidth/1.12);c.restore();
-    if(rank===5){
+    if(rank===7){
       // Limit plate sits below the seal on its own panel so nothing crosses it.
       const sz=50,pw=Math.min(width*.92,runWidth('5,000x LIMIT REACHED',sz)+150);
-      c.save();c.translate(0,332);
+      c.save();c.translate(0,port?458:397);
       const k=reduce?1:spring((age-220)/300);c.scale(k,k);
       c.globalAlpha*=reduce?1:sat((age-200)/120);
-      panel(f,0,0,pw,96,true);
+      panel(f,0,0,pw,96,true,{c:lk.plate,rim:lk.rim});
       f.text('5,000x LIMIT REACHED',0,0,sz,pw-110);c.restore();
     }
     if(!reduce){

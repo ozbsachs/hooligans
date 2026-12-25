@@ -2,19 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="demo-rounds.js?v=1" data-start="100000"></script><script src="space-clock.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="description" content="The 1 Percent by Hooligans Studios. The richest man in the building is asleep, and he is still winning.">
 <title>The 1 Percent</title>
 <style>
-/* The house spray, game plate and progress meter paint while the game loads.
-   Size the whole stack from the studio mark, leaving headroom for the can. */
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/Montserrat-800-latin.woff2") format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 #hld{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;
   --W:min(680px, 76vw, calc(100vh - 52px));--H:calc(var(--W) * .3542);--E:cubic-bezier(.42,0,.58,1);
-  /* the can's path, clamped so the whole can stays on screen on narrow phones (wide screens get the full sweep): --S is the
-     room beside the logo, the can reaches .1833W past the spray point, 8px spare. --cx1 = where the HOOLIGANS sweep ends,
-     --cx2 = where the STUDIOS sweep ends, --cxi = how far left the can comes in from (all from the logo's left edge) */
   --S:calc((100vw - var(--W)) / 2);--cx1:min(calc(var(--W) * 1.075), calc(var(--W) * .8167 + var(--S) - 8px));
   --cx2:max(calc(var(--W) * -.075), calc(var(--W) * .1833 + 8px - var(--S)));--cxi:max(calc(var(--W) * -.12), calc(var(--W) * .19 + 8px - var(--S)));
   --exit:max(calc(var(--W) * -.1), calc(var(--W) * .185 + 6px - var(--S) - var(--cx2)));
@@ -36,8 +32,6 @@
 #hld .hld-win{position:absolute;top:0;bottom:0;width:115%;will-change:transform}
 #hld .hld-cnt{position:absolute;inset:0;will-change:transform}
 #hld .hld-cnt img{position:absolute;width:var(--W);height:var(--H)}
-/* the window slides on, its content slides back the same amount, so the logo stays put and only the window's sprayed edge
-   moves. The edge is a soft fade with a few blotches ahead of it (mask layers add up) */
 #hld .t .hld-win{left:0;transform:translateX(-100%);
   -webkit-mask:linear-gradient(90deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 89% 22%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 92% 64%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 86.5% 88%,#0c0603 0 1.8%,transparent 4.8%),radial-gradient(circle at 94% 42%,#0c0603 0 .7%,transparent 2.4%);
   mask:linear-gradient(90deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 89% 22%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 92% 64%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 86.5% 88%,#0c0603 0 1.8%,transparent 4.8%),radial-gradient(circle at 94% 42%,#0c0603 0 .7%,transparent 2.4%)}
@@ -56,9 +50,6 @@
 @keyframes hldCntT{from{transform:translateX(100%)}to{transform:none}}
 @keyframes hldWinB{from{transform:translateX(100%)}to{transform:none}}
 @keyframes hldCntB{from{transform:translateX(-100%)}to{transform:none}}
-
-/* the can: c1..c3 are logo-sized boxes whose top-left corner is the spray point (the middle of the sprayed edge);
-   c1 sweeps the HOOLIGANS row, c2 drops to STUDIOS, c3 sweeps back; c4 (a point) brings the can in and out, c5 turns it */
 #hld .hld-c1,#hld .hld-c2,#hld .hld-c3{position:absolute;left:0;width:100%;height:100%;pointer-events:none}
 #hld .hld-c1{top:41.5%;transform:translateX(-7.5%)}
 #hld .hld-c2,#hld .hld-c3{top:0}
@@ -87,8 +78,6 @@
 @keyframes hldFlip{from{scale:1 1}to{scale:-1 1}}
 @keyframes hldSpray{0%,20.7%{opacity:0}22.4%,52.8%{opacity:1}54.5%,59.7%{opacity:0}61.7%,83.8%{opacity:1}85.5%,100%{opacity:0}}
 @keyframes hldPuff{from{transform:scale(.88)}to{transform:scale(1.1)}}
-
-
 #hld .hld-title,#hld .hld-meter{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:calc(var(--W) * .042)}
 #hld .hld-pres{margin:0 0 calc(var(--W) * .026);font:800 max(11px, calc(var(--W) * .026))/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.48em;text-indent:.48em;
   text-transform:uppercase;opacity:0}
@@ -116,9 +105,8 @@
   #hld .hld-meter{margin-top:calc(var(--W) * .035)}
   #hld:not(.failed) .hld-say{display:none}
 }
-
 </style>
-<link rel="stylesheet" href="game.css?v=a1c20603">
+<link rel="stylesheet" href="game.css?v=088519804671">
 </head>
 <body>
 <div id="hld">
@@ -162,13 +150,9 @@
 </div>
 </div>
 <script>
-// Boot and the reveal run in parallel. Only their joint completion can show Ready.
 (function(){
   const L = document.getElementById('hld');
-  const q = new URLSearchParams(location.search), local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const auto = navigator.webdriver || (local && q.has('fast'));
-  if (q.get('replay') === 'true' || (auto && !(local && q.get('ident') === '1'))) { L.remove(); return; }
-
+  const q=new URLSearchParams(location.search); if(q.get('replay')==='true'){L.remove();return;}
   const meter = L.querySelector('.hld-meter'), bar = L.querySelector('.hld-bar');
   const fill = L.querySelector('.hld-fill'), say = L.querySelector('.hld-say');
   let gone = false, failed = false, revealed = false, loaded = false, ready = false, shown = 0, timer;
@@ -191,7 +175,7 @@
     if (!ready || gone || L.classList.contains('out')) return;
     clearTimeout(timer);
     L.classList.add('out');
-    timer = setTimeout(remove, 650); // fallback if the opacity transition is suppressed
+    timer = setTimeout(remove, 650);
   }
   L.addEventListener('transitionend', e => {
     if (e.target === L && e.propertyName === 'opacity' && L.classList.contains('out')) remove();
@@ -214,7 +198,6 @@
   function scriptError(e){
     if (e.target.tagName === 'SCRIPT' && /\/game\.js(?:\?|$)/.test(e.target.src)) fail('Could not load the game. Tap to reload.');
   }
-  // Keep the first game input (including sound unlock) for the screen underneath.
   function activate(){ if (failed) location.reload(); else fade(); }
   function block(e){
     e.stopImmediatePropagation();
@@ -227,21 +210,18 @@
   addEventListener('error', scriptError, true);
   L.addEventListener('click', activate);
   window.Hld = { up: () => !gone, prog, done(){ loaded = true; showReady(); }, fail, skip: remove };
-
   function revealEnd(){
     if (gone || failed || revealed) return;
     clearTimeout(timer);
     revealed = true;
     showReady();
   }
-  // The last entrance is the meter. Busy frames during decoding must not cut it short.
   meter.addEventListener('animationend', revealEnd, { once:true });
   const logos = [L.querySelector('.t img'), L.querySelector('.hld-sign img')];
   function go(){
     if (gone || failed || L.classList.contains('go') || !logos.every(img => img.complete)) return;
     if (logos.some(img => !img.naturalWidth)) { fail('Could not load the artwork. Tap to reload.'); return; }
     L.classList.add('go');
-    // A paused or delayed entrance still owns the handoff. Only backstop a missing end event.
     timer = setTimeout(() => {
       if (meter.getAnimations && meter.getAnimations().some(a => a.playState !== 'finished')) return;
       revealEnd();
@@ -298,9 +278,7 @@
   <div id="man" class="manbox"><img id="manBase" alt="" draggable="false"></div>
   <div id="manFeet" class="manbox"><img id="manShoes" alt="" draggable="false"></div>
 </div>
-
 <div id="card" hidden>
-  <canvas id="cardRays" width="1024" height="1024"></canvas>
   <canvas id="cardFx"></canvas>
   <div id="cardLoot"></div>
   <div id="cardPanel">
@@ -314,13 +292,11 @@
   </div>
 </div>
 <div id="sess" hidden></div>
-
 <div id="modalBuy" class="modal" role="dialog" aria-modal="true" aria-label="Bonus menu"><div class="sheet wide">
   <div class="sheethd"><h2>Buy Bonus</h2><button class="close" data-close>Close</button></div>
   <p class="plain b-bar"><span>Bet <b id="buyBet"></b></span><span>Balance <b id="buyBal"></b></span></p>
   <div id="buyList"></div>
 </div></div>
-
 <div id="modalConfirm" class="modal" role="dialog" aria-modal="true" aria-label="Confirm"><div class="sheet">
   <div class="sheethd"><h2 id="cfName"></h2><button class="close" data-close>Close</button></div>
   <div id="cfPic" aria-hidden="true"></div>
@@ -330,20 +306,17 @@
   <p class="plain warn" id="cfWarn" hidden>Not enough balance for this bet.</p>
   <div class="row2"><button class="chunk" id="cfNo" data-close>Never Mind</button><button class="chunk go" id="cfYes">Buy</button></div>
 </div></div>
-
 <div id="modalBet" class="modal" role="dialog" aria-modal="true" aria-label="Choose the bet"><div class="sheet">
   <div class="sheethd"><h2>Bet</h2><button class="close" data-close>Close</button></div>
   <p class="plain">Balance <b id="betBal"></b></p>
   <div id="betPick"></div>
 </div></div>
-
 <div id="modalAuto" class="modal" role="dialog" aria-modal="true" aria-label="Autoplay"><div class="sheet">
   <div class="sheethd"><h2>Autoplay</h2><button class="close" data-close>Close</button></div>
   <p class="plain">Play automatically at <b id="autoCost"></b> per spin. Autoplay stops when a bonus starts, when you press Stop, or when the balance runs low.</p>
   <p class="plain">How many spins?</p>
   <div id="autoPick"></div>
 </div></div>
-
 <div id="modalRules" class="modal" role="dialog" aria-modal="true" aria-label="Menu, rules and paytable"><div class="sheet wide tall">
   <div class="sheethd"><h2>Menu And Rules</h2><button class="close" data-close>Close</button></div>
   <div id="settings">
@@ -354,10 +327,9 @@
   </div>
   <div id="rules"></div>
 </div></div>
-
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="fatal" hidden><div id="fatalCard"><div id="fatalText"></div><button id="fatalBtn" class="chunk go">Reload</button></div></div>
 <div id="loader"><div id="loaderIn"><img id="loaderLogo" alt="The 1 Percent" draggable="false" src="assets/logo.webp?v=9955b864"><div id="loaderBar"><i id="loaderFill"></i></div><div id="loaderMsg">Loading</div><div id="splash" hidden><div id="splashCards"></div><div id="splashFoot"><button id="splashGo" type="button"><span class="pt">CLICK TO CONTINUE</span></button><label id="splashSkip"><input type="checkbox" id="splashSkipBox"><span>Don't show again</span></label></div></div></div></div>
-<script src="game.js?v=0ec0a627"></script>
+<script src="game.js?v=e770ca072ed9"></script>
 </body>
 </html>

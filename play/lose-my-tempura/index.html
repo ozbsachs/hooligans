@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<script src="demo-rounds.js?v=1" data-start="100000"></script><script src="motion/space-clock.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#101932">
+<title>Lose My Tempura · Hooligans Studios</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:"Tempura Brush";src:url("fonts/tempura-brush.woff2") format("woff2");font-display:block}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#101932;color:#fff1cc;font-family:"Tempura Brush"}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+</style></head>
+<body>
+<style>
+#hld{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  --W:min(680px, 76vw, calc((100vh - 120px) * 1.3));--H:calc(var(--W) * .3542);--E:cubic-bezier(.42,0,.58,1);
+  /* the can's path, clamped so the whole can stays on screen on narrow phones (wide screens get the full sweep): --S is the
+     room beside the logo, the can reaches .1833W past the spray point, 8px spare. --cx1 = where the HOOLIGANS sweep ends,
+     --cx2 = where the STUDIOS sweep ends, --cxi = how far left the can comes in from (all from the logo's left edge) */
+  --S:calc((100vw - var(--W)) / 2);--cx1:min(calc(var(--W) * 1.075), calc(var(--W) * .8167 + var(--S) - 8px));
+  --cx2:max(calc(var(--W) * -.075), calc(var(--W) * .1833 + 8px - var(--S)));--cxi:max(calc(var(--W) * -.12), calc(var(--W) * .19 + 8px - var(--S)));
+  background:radial-gradient(ellipse 70% 55% at 50% 42%, rgba(255,191,56,.14), rgba(16,25,50,0) 70%),
+    linear-gradient(180deg, #16244a 0%, #101932 55%, #0a1020 100%);
+  color:#fff;opacity:1;transition:opacity .5s ease;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:default;
+  font-family:"Tempura Brush",system-ui,sans-serif;contain:strict}
+#hld.out{opacity:0;pointer-events:none}
+#hld.out .hld-in{transform:scale(1.03);transition:transform .5s ease}
+#hld *{box-sizing:border-box}
+#hld img{display:block;max-width:none;-webkit-user-drag:none}
+#hld .hld-in{display:flex;flex-direction:column;align-items:center;width:var(--W)}
+#hld .hld-art{position:relative;width:var(--W);display:flex;flex-direction:column;align-items:center}
+#hld .hld-logo{position:relative;width:var(--W);height:var(--H)}
+#hld .hld-ghost{position:absolute;left:0;top:0;width:var(--W);height:var(--H);opacity:.07}
+#hld .hld-strip{position:absolute;left:0;right:0;overflow:hidden}
+#hld .hld-strip.t{top:0;height:72.7%}
+#hld .hld-strip.b{top:72.7%;bottom:0}
+#hld .hld-win{position:absolute;top:0;bottom:0;width:115%;will-change:transform}
+#hld .hld-cnt{position:absolute;inset:0;will-change:transform}
+#hld .hld-cnt img{position:absolute;width:var(--W);height:var(--H)}
+/* the window slides on, its content slides back the same amount, so the logo stays put and only the window's sprayed edge
+   moves. The edge is a soft fade with a few blotches ahead of it (mask layers add up) */
+#hld .t .hld-win{left:0;transform:translateX(-100%);
+  -webkit-mask:linear-gradient(90deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 89% 22%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 92% 64%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 86.5% 88%,#0c0603 0 1.8%,transparent 4.8%),radial-gradient(circle at 94% 42%,#0c0603 0 .7%,transparent 2.4%);
+  mask:linear-gradient(90deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 89% 22%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 92% 64%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 86.5% 88%,#0c0603 0 1.8%,transparent 4.8%),radial-gradient(circle at 94% 42%,#0c0603 0 .7%,transparent 2.4%)}
+#hld .t .hld-cnt{transform:translateX(100%)}
+#hld .t img{left:0;top:0}
+#hld .b .hld-win{right:0;transform:translateX(100%);
+  -webkit-mask:linear-gradient(270deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 11% 30%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 8% 75%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 13% 55%,#0c0603 0 .9%,transparent 3%);
+  mask:linear-gradient(270deg,#0c0603 84%,transparent 99%),radial-gradient(circle at 11% 30%,#0c0603 0 1.6%,transparent 4.5%),radial-gradient(circle at 8% 75%,#0c0603 0 1.2%,transparent 3.8%),radial-gradient(circle at 13% 55%,#0c0603 0 .9%,transparent 3%)}
+#hld .b .hld-cnt{transform:translateX(-100%)}
+#hld .b img{left:calc(var(--W) * .15);top:calc(var(--H) * -.727)}
+#hld.go .t .hld-win{animation:hldWinT .48s var(--E) .3s both}
+#hld.go .t .hld-cnt{animation:hldCntT .48s var(--E) .3s both}
+#hld.go .b .hld-win{animation:hldWinB .36s var(--E) .88s both}
+#hld.go .b .hld-cnt{animation:hldCntB .36s var(--E) .88s both}
+@keyframes hldWinT{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes hldCntT{from{transform:translateX(100%)}to{transform:none}}
+@keyframes hldWinB{from{transform:translateX(100%)}to{transform:none}}
+@keyframes hldCntB{from{transform:translateX(-100%)}to{transform:none}}
+
+/* the can: c1..c3 are logo-sized boxes whose top-left corner is the spray point (the middle of the sprayed edge);
+   c1 sweeps the HOOLIGANS row, c2 drops to STUDIOS, c3 sweeps back; c4 (a point) brings the can in and out, c5 turns it */
+#hld .hld-c1,#hld .hld-c2,#hld .hld-c3{position:absolute;left:0;width:100%;height:100%;pointer-events:none}
+#hld .hld-c1{top:41.5%;transform:translateX(-7.5%)}
+#hld .hld-c2,#hld .hld-c3{top:0}
+#hld .hld-c4{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+#hld .hld-can{position:absolute;overflow:visible;width:calc(var(--W) * .2);height:calc(var(--W) * .2833);
+  left:calc(var(--W) * -.01667);top:calc(var(--W) * -.2167);transform-origin:58% 54%}
+#hld .hld-cone{opacity:0}
+#hld .hld-mist{position:absolute;left:calc(var(--W) * -.08);top:calc(var(--W) * -.08);width:calc(var(--W) * .16);height:calc(var(--W) * .16);opacity:0;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75) 0,rgba(255,240,215,.42) 30%,rgba(255,255,255,.12) 55%,rgba(255,255,255,0) 70%)}
+#hld.go .hld-c1{animation:hldC1 .48s var(--E) .3s both}
+#hld.go .hld-c2{animation:hldC2 .1s ease-in-out .78s both}
+#hld.go .hld-c3{animation:hldC3 .36s var(--E) .88s both}
+#hld.go .hld-c4{animation:hldC4 1.45s linear both,hldFlip .14s ease-in-out .76s both}
+#hld.go .hld-can{animation:hldRattle .09s linear .03s 3 both}
+#hld.go .hld-cone,#hld.go .hld-mist{animation:hldSpray 1.45s linear both}
+#hld.go .hld-mist::before{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:hldPuff .12s ease-in-out infinite alternate}
+@keyframes hldC1{from{transform:translateX(-7.5%)}to{transform:translateX(var(--cx1))}}
+@keyframes hldC2{from{transform:none}to{transform:translateY(45.4%)}}
+@keyframes hldC3{from{transform:none}to{transform:translateX(calc(var(--cx2) - var(--cx1)))}}
+@keyframes hldC4{
+  0%{opacity:0;transform:translate(var(--cxi),calc(var(--W) * .2)) rotate(-25deg)}
+  17.2%{opacity:1;transform:none}
+  85.5%{opacity:1;transform:none;animation-timing-function:ease-in}
+  100%{opacity:0;transform:translate(calc(var(--W) * -.1),calc(var(--W) * -.28)) rotate(-30deg)}}
+@keyframes hldRattle{0%,100%{transform:none}25%{transform:rotate(-14deg) translateY(-4%)}75%{transform:rotate(14deg) translateY(4%)}}
+@keyframes hldFlip{from{scale:1 1}to{scale:-1 1}}
+@keyframes hldSpray{0%,20.7%{opacity:0}22.4%,52.8%{opacity:1}54.5%,59.7%{opacity:0}61.7%,83.8%{opacity:1}85.5%,100%{opacity:0}}
+@keyframes hldPuff{from{transform:scale(.88)}to{transform:scale(1.1)}}
+
+/* presents + the game's own logo + a bar that follows the real loading */
+#hld .hld-title{display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--W) * .045)}
+#hld .hld-pres{margin:0 0 calc(var(--W) * .014);font:400 max(11px, calc(var(--W) * .03))/1 "Tempura Brush",system-ui,sans-serif;letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:rgba(255,255,255,.7);opacity:0}
+#hld .hld-sign{height:calc(var(--W) * .2);display:flex;align-items:center;justify-content:center;opacity:0}
+#hld .hld-sign img{height:100%;width:auto;max-width:calc(var(--W) * 1.05);filter:drop-shadow(0 0 10px rgba(255,191,56,.35))}
+#hld.go .hld-pres{animation:hldUp .3s ease-out 1.1s both}
+#hld.go .hld-sign{animation:hldPop .35s cubic-bezier(.3,1.5,.5,1) 1.18s both}
+@keyframes hldUp{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+@keyframes hldPop{from{opacity:0;transform:scale(.8) rotate(-3deg)}to{opacity:1;transform:none}}
+#hld .hld-bar{position:relative;width:calc(var(--W) * .56);height:8px;margin-top:calc(var(--W) * .06);border-radius:99px;background:#071225;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+#hld .hld-fill{position:absolute;inset:0;border-radius:99px;transform-origin:0 50%;transform:scaleX(.02);transition:transform .45s cubic-bezier(.25,.8,.35,1);background:#ffbf38}
+#hld .hld-say{margin:12px 0 0;font:400 12px/1.2 "Tempura Brush",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);min-height:1.2em}
+#hld.ready .hld-say{color:#ffbf38}
+@media (max-height:420px){ #hld .hld-say{display:none} #hld .hld-bar{margin-top:calc(var(--W) * .035)} }
+</style>
+<div id="hld" role="status" aria-live="polite" aria-label="Loading Lose My Tempura">
+<div class="hld-in">
+<div class="hld-art">
+<div class="hld-logo">
+<img class="hld-ghost" src="assets/ident/hooligans.webp" alt="" draggable="false">
+<div class="hld-strip t"><div class="hld-win"><div class="hld-cnt"><img src="assets/ident/hooligans.webp" alt="Hooligans Studios" draggable="false" fetchpriority="high"></div></div></div>
+<div class="hld-strip b"><div class="hld-win"><div class="hld-cnt"><img src="assets/ident/hooligans.webp" alt="" draggable="false"></div></div></div>
+<div class="hld-c1" aria-hidden="true"><div class="hld-c2"><div class="hld-c3"><div class="hld-mist"></div><div class="hld-c4">
+<svg class="hld-can" viewBox="0 0 120 170" aria-hidden="true">
+<defs>
+<linearGradient id="hldBody" x1="0" x2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset=".22" stop-color="#ffd23f"/><stop offset=".42" stop-color="#ffb627"/><stop offset=".8" stop-color="#f06a12"/><stop offset="1" stop-color="#b8460a"/></linearGradient>
+<linearGradient id="hldMetal" x1="0" x2="1"><stop offset="0" stop-color="#8d97a3"/><stop offset=".3" stop-color="#eef2f6"/><stop offset=".6" stop-color="#b9c2cc"/><stop offset="1" stop-color="#5f6873"/></linearGradient>
+<linearGradient id="hldCone" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path class="hld-cone" d="M33 37 L-6 122 Q6 142 26 136 L36 40 Z" fill="url(#hldCone)"/>
+<g transform="translate(70 92) rotate(-28)">
+<rect x="-6" y="-70" width="12" height="11" rx="2.5" fill="#f4f1ea" stroke="#1b1420" stroke-width="2.5"/>
+<circle cx="-6" cy="-64.5" r="2.2" fill="#1b1420"/>
+<path d="M-17 -59 H17 L22 -46 H-22 Z" fill="url(#hldMetal)" stroke="#1b1420" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M-22 -46 Q-22 -50 -18 -50 H18 Q22 -50 22 -46 V52 Q22 58 16 58 H-16 Q-22 58 -22 52 Z" fill="url(#hldBody)" stroke="#1b1420" stroke-width="3" stroke-linejoin="round"/>
+<rect x="-22" y="-20" width="44" height="34" fill="#1b2a3a"/>
+<path d="M-15 2 Q-9 -10 -2 -3 Q4 3 9 -6 Q12 -11 16 -9" fill="none" stroke="#3be3ff" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M-15 9 Q-8 3 -1 8 Q6 12 15 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+<path d="M-22 -20 H22 M-22 14 H22" stroke="#1b1420" stroke-width="2.5"/>
+<rect x="-15" y="-44" width="5" height="96" rx="2.5" fill="#fff" opacity=".42"/>
+<path d="M-22 50 H22" stroke="#1b1420" stroke-width="2" opacity=".5"/>
+</g>
+</svg>
+</div></div></div></div>
+</div>
+<div class="hld-title"><p class="hld-pres">presents</p><div class="hld-sign"><img src="assets/logo.png" alt="Lose My Tempura"></div></div>
+</div>
+<div class="hld-bar" aria-hidden="true"><div class="hld-fill"></div></div>
+<p class="hld-say">HEATING THE FRYER</p>
+</div>
+</div>
+<script>
+// Hooligans Studios house ident (the spray-can open), then "presents", the game's logo and a bar that follows the real loading.
+// game.js drives it: HLoader.prog(0..1) fills the bar, HLoader.done() says the game is set up; the ident then fades (never before the reveal
+// has played) and fires 'hl:shown'.
+(function () {
+  var L = document.getElementById('hld'); if (!L) return;
+
+  var now = function () { return performance.now(); };
+  var gone = false, t0 = 0, ready = false, shown = 0, slow = false, start = now();
+  var fill = L.querySelector('.hld-fill'), say = L.querySelector('.hld-say');
+  function hide() {
+    if (gone) return; gone = true; clearInterval(timer);
+    if (fill) fill.style.transform = 'scaleX(1)';
+    L.classList.add('out'); L.setAttribute('aria-hidden', 'true'); L.removeAttribute('role');
+    removeEventListener('keydown', keys, true);
+    try { dispatchEvent(new Event('hl:shown')); } catch (e) {}
+    setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, 650);
+  }
+  window.HLoader = {
+    up: function () { return !gone; },
+    prog: function (f) { if (gone || !(f > shown)) return; shown = Math.min(ready ? 1 : 0.98, f); if (fill) fill.style.transform = 'scaleX(' + shown.toFixed(3) + ')'; },
+    logo: function (url) { var s = L.querySelector('.hld-sign'); if (!s || !url) return; var i = new Image(); i.alt = 'Lose My Tempura'; i.draggable = false;
+      i.onload = function () { s.innerHTML = ''; s.appendChild(i); }; i.src = url; },
+    done: function () { if (ready) return; ready = true; this.prog(1); L.classList.add('ready'); if (say) say.textContent = 'READY';
+      if(!gone)calm(goWhenIn); },
+    fail: function (msg) { if (say) say.textContent = msg; },
+    hide: hide
+  };
+
+  // wait for the page to settle (no frame gap over 100 ms for 250 ms, at most 0.7 s) so the first paint of the game behind does not eat the sweep
+  function calm(cb) { var t = now(), last = t, from = t; (function f() { var n = now(); if (n - last > 100) from = n; last = n;
+    if (n - from >= 250 || n - t >= 700) cb(); else requestAnimationFrame(f); })(); }
+  function go() { if (t0 || gone) return; t0 = now(); L.classList.add('go'); }
+  // the spray plays once the game is set up: its loading blocks the page for a second or two at a time (art decode, the rigs warming), which
+  // froze the spray mid-sweep. While it loads the ghost logo and the bar show; then the can sprays, presents, the logo, the fade.
+  var logo = L.querySelector('.hld-strip.t img');
+  function goWhenIn() { if (!logo || (logo.complete && logo.naturalWidth)) go(); else { logo.addEventListener('load', go); logo.addEventListener('error', go); setTimeout(go, 1200); } }
+  // the ident is seen whole: it fades only once the logo has popped in (its animation ended) and held 0.8 s, so a busy first second
+  // (the game decoding its art) can delay the spray but never cut it. A 7 s fallback if the animation never reports.
+  var REVEAL = 1250, HOLD = 800, signAt = 0;
+  L.addEventListener('animationend', function (e) { if (e.animationName === 'hldPop' && !signAt) signAt = now(); });
+  var seen = function () { return signAt ? now() - signAt >= HOLD : t0 && now() - t0 >= 7000; };
+  function tick() {
+    if (gone) return;
+    if (!ready && !slow && now() - start > 25000) { slow = true; if (say) say.textContent = 'SLOW CONNECTION. TAP TO RETRY'; }
+    if (ready && seen()) hide();
+  }
+  // no key reaches the game while the ident is up; Space / Enter skip the rest once everything is in
+  function keys(e) {
+    if (gone) return;
+    if (e.key === ' ' || e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); e.stopImmediatePropagation(); if (ready && signAt) hide(); }
+  }
+  addEventListener('keydown', keys, true);
+  L.addEventListener('click', function () { if (slow && !ready) location.reload(); else if (ready && signAt) hide(); });
+  var timer = setInterval(tick, 100);
+})();
+
+</script>
+<canvas id="c" tabindex="0" aria-label="Lose My Tempura. Space to spin or stop. Escape closes menus."></canvas>
+<script src="motion/engine/config.js"></script><script src="motion/engine/book.js"></script><script src="motion/engine/stake.js"></script>
+<script src="motion/count.js"></script><script src="motion/master.js"></script><script src="motion/host.js"></script><script src="motion/reels.js"></script>
+<script src="motion/sound.js"></script><script src="motion/scene.js"></script><script src="motion/press.js"></script>
+<script src="motion/fire.js"></script><script src="motion/menu.js"></script><script src="motion/printer.js"></script><script src="motion/awards.js"></script><script src="motion/game.js"></script>
+</body></html>
